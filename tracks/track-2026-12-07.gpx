@@ -1,0 +1,914 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="CellGPX" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk><name>CellGPX</name><trkseg>
+    <trkpt lat="45.6025638" lon="10.4537038">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T12:15:39.483+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="100" state="still" tsMs="1796642124311"/>
+        <radio op="vodafone IT" rat="LTE" q="8.00" rsrp="-109" sinr="0" rsrq="-14"/>
+        <radio op="I TIM" rat="LTE" q="10.80" rsrp="-107" sinr="1" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025561" lon="10.4536916">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T12:16:10.875+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="100" state="still" tsMs="1796642160522"/>
+        <radio op="vodafone IT" rat="LTE" q="13.60" rsrp="-108" sinr="3" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" rsrp="-108" rsrq="-14"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025633" lon="10.4537058">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T12:16:42.236+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796642185961"/>
+        <radio op="vodafone IT" rat="LTE" q="12.00" rsrp="-110" sinr="3" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" rsrp="-111" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025506" lon="10.4536737">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T12:17:13.675+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796642224360"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-122" rsrq="-14"/>
+        <radio op="I TIM" rat="LTE" q="4.00" rsrp="-120" sinr="3" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025492" lon="10.4536683">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T12:17:45.003+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796642249529"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-121" rsrq="-14"/>
+        <radio op="I TIM" rat="LTE" q="2.50" rsrp="-120" sinr="0" rsrq="-13"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025502" lon="10.4536765">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T12:18:26.856+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="95" state="moving" tsMs="1796642309757"/>
+        <radio op="vodafone IT" rat="LTE" q="18.00" rsrp="-110" sinr="7" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="38.00" rsrp="-105" sinr="14" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6012364" lon="10.4539464">
+      <ele>260.20001220703125</ele>
+      <time>2026-12-07T12:18:57.603+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="92" state="moving" tsMs="1796642322671"/>
+        <radio op="vodafone IT" rat="LTE" q="36.00" rsrp="-105" sinr="13" rsrq="-12"/>
+        <radio op="I TIM" rat="LTE" q="46.20" rsrp="-104" sinr="17" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6019001" lon="10.4542603">
+      <ele>260.5</ele>
+      <time>2026-12-07T12:19:34.018+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="97" state="moving" tsMs="1796642373926"/>
+        <radio op="vodafone IT" rat="LTE" q="33.60" rsrp="-104" sinr="11" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" rsrp="-99" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6018986" lon="10.4542575">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T12:20:11.657+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="91" state="moving" tsMs="1796642396034"/>
+        <radio op="vodafone IT" rat="LTE" q="30.80" rsrp="-103" sinr="9" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="18.40" rsrp="-102" sinr="3" rsrq="-14"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6021473" lon="10.4552409">
+      <ele>260.9000244140625</ele>
+      <time>2026-12-07T12:20:49.047+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="88" state="moving" tsMs="1796642448459"/>
+        <radio op="vodafone IT" rat="LTE" q="2.40" rsrp="-122" sinr="3" rsrq="-12"/>
+        <radio op="I TIM" rat="LTE" rsrp="-123" rsrq="-14"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6021975" lon="10.4552538">
+      <ele>260.9000244140625</ele>
+      <time>2026-12-07T12:21:22.629+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796642464994"/>
+        <radio op="vodafone IT" rat="LTE" q="11.00" rsrp="-103" sinr="0" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="18.00" rsrp="-110" sinr="7" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6021951" lon="10.4552562">
+      <ele>260.9000244140625</ele>
+      <time>2026-12-07T12:21:53.297+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="98" state="still" tsMs="1796642505709"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-104" rsrq="-12"/>
+        <radio op="I TIM" rat="LTE" q="20.80" rsrp="-109" sinr="8" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6021935" lon="10.4552469">
+      <ele>260.9000244140625</ele>
+      <time>2026-12-07T12:22:23.336+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="100" state="still" tsMs="1796642542405"/>
+        <radio op="vodafone IT" rat="LTE" q="11.00" rsrp="-103" sinr="0" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="20.80" rsrp="-109" sinr="8" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6021834" lon="10.4552418">
+      <ele>260.9000244140625</ele>
+      <time>2026-12-07T12:22:56.618+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="99" state="still" tsMs="1796642571239"/>
+        <radio op="vodafone IT" rat="LTE" q="16.80" rsrp="-104" sinr="3" rsrq="-14"/>
+        <radio op="I TIM" rat="LTE" q="24.00" rsrp="-110" sinr="11" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6021724" lon="10.4552388">
+      <ele>260.9000244140625</ele>
+      <time>2026-12-07T12:23:27.565+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796642589022"/>
+        <radio op="vodafone IT" rat="LTE" q="14.00" rsrp="-105" sinr="2" rsrq="-14"/>
+        <radio op="I TIM" rat="LTE" q="9.80" rsrp="-111" sinr="2" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6021709" lon="10.4552257">
+      <ele>260.9000244140625</ele>
+      <time>2026-12-07T12:23:58.643+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="100" state="still" tsMs="1796642623948"/>
+        <radio op="vodafone IT" rat="LTE" q="15.40" rsrp="-103" sinr="2" rsrq="-13"/>
+        <radio op="I TIM" rat="LTE" q="8.00" rsrp="-109" sinr="0" rsrq="-13"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025014" lon="10.4551002">
+      <ele>260.9000244140625</ele>
+      <time>2026-12-07T12:34:25.017+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796643260387"/>
+        <radio op="vodafone IT" rat="LTE" q="13.50" rsrp="-98" sinr="0" rsrq="-13"/>
+        <radio op="I TIM" rat="LTE" rsrp="-109" rsrq="-13"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6024038" lon="10.4553235">
+      <ele>260.8000183105469</ele>
+      <time>2026-12-07T12:34:58.256+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796643285637"/>
+        <radio op="vodafone IT" rat="LTE" q="28.60" rsrp="-99" sinr="6" rsrq="-8"/>
+        <radio op="I TIM" rat="LTE" q="30.80" rsrp="-103" sinr="9" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025532" lon="10.4559189">
+      <ele>260.9000244140625</ele>
+      <time>2026-12-07T12:35:39.225+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="96" state="moving" tsMs="1796643338474"/>
+        <radio op="vodafone IT" rat="LTE" q="100.00" rsrp="-84" sinr="24" rsrq="-9"/>
+        <radio op="I TIM" rat="LTE" q="55.80" rsrp="-94" sinr="13" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6028386" lon="10.4568231">
+      <ele>264.08505067248626</ele>
+      <time>2026-12-07T12:36:24.113+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="93" state="moving" tsMs="1796643383501"/>
+        <radio op="vodafone IT" rat="LTE" q="80.00" rsrp="-84" sinr="15" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="25.20" rsrp="-111" sinr="13" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6028617" lon="10.4568482">
+      <ele>264.08505067248626</ele>
+      <time>2026-12-07T12:36:33.017+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="89" state="moving" tsMs="1796643387345"/>
+        <radio op="vodafone IT" rat="LTE" q="100.00" rsrp="-71" sinr="26" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="97.50" rsrp="-86" sinr="21" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6028617" lon="10.4568482">
+      <ele>261.5</ele>
+      <time>2026-12-07T12:37:03.483+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="95" state="moving" tsMs="1796643418243"/>
+        <radio op="vodafone IT" rat="LTE" q="89.70" rsrp="-86" sinr="18" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="55.50" rsrp="-88" sinr="10" rsrq="-8"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6032048" lon="10.457511">
+      <ele>262.0</ele>
+      <time>2026-12-07T12:37:46.289+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="96" state="moving" tsMs="1796643463233"/>
+        <radio op="vodafone IT" rat="LTE" q="100.00" rsrp="-70" sinr="28" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="92.00" rsrp="-81" sinr="18" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6040678" lon="10.4586609">
+      <ele>265.4142800984063</ele>
+      <time>2026-12-07T12:38:50.486+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="93" state="moving" tsMs="1796643526151"/>
+        <radio op="vodafone IT" rat="LTE" q="77.00" rsrp="-90" sinr="17" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="61.60" rsrp="-97" sinr="17" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041235" lon="10.4587447">
+      <ele>265.4142800984063</ele>
+      <time>2026-12-07T12:39:00.017+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796643533803"/>
+        <radio op="vodafone IT" rat="LTE" q="42.00" rsrp="-90" sinr="7" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="61.60" rsrp="-97" sinr="17" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041373" lon="10.4593118">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T12:39:31.683+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="98" state="moving" tsMs="1796643559568"/>
+        <radio op="vodafone IT" rat="LTE" q="73.60" rsrp="-93" sinr="18" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="17.60" rsrp="-109" sinr="6" rsrq="-13"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.604224" lon="10.4594784">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T12:40:09.345+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796643595269"/>
+        <radio op="vodafone IT" rat="LTE" q="70.00" rsrp="-97" sinr="23" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="11.70" rsrp="-116" sinr="8" rsrq="-13"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6042159" lon="10.4594604">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T12:40:40.337+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796643620939"/>
+        <radio op="vodafone IT" rat="LTE" q="60.00" rsrp="-101" sinr="24" rsrq="-8"/>
+        <radio op="I TIM" rat="LTE" q="50.40" rsrp="-104" sinr="19" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041871" lon="10.4594701">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T12:41:11.316+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796643656847"/>
+        <radio op="vodafone IT" rat="LTE" q="47.50" rsrp="-106" sinr="23" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="36.00" rsrp="-105" sinr="13" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041975" lon="10.4594599">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T12:41:42.264+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796643692009"/>
+        <radio op="vodafone IT" rat="LTE" q="62.50" rsrp="-100" sinr="21" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="55.00" rsrp="-103" sinr="20" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6042027" lon="10.4594775">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T12:42:17.417+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796643726750"/>
+        <radio op="vodafone IT" rat="LTE" q="52.50" rsrp="-104" sinr="20" rsrq="-6"/>
+        <radio op="I TIM" rat="LTE" q="48.30" rsrp="-102" sinr="16" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041967" lon="10.4594859">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T12:43:10.671+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="95" state="still" tsMs="1796643784502"/>
+        <radio op="vodafone IT" rat="LTE" q="62.50" rsrp="-100" sinr="23" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="48.00" rsrp="-105" sinr="19" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041138" lon="10.4593627">
+      <ele>263.20001220703125</ele>
+      <time>2026-12-07T12:45:32.543+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796643935716"/>
+        <radio op="vodafone IT" rat="LTE" q="46.00" rsrp="-102" sinr="15" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="13.00" rsrp="-115" sinr="8" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041215" lon="10.4593955">
+      <ele>263.20001220703125</ele>
+      <time>2026-12-07T12:46:03.78+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="29" state="still" tsMs="1796643962674"/>
+        <radio op="vodafone IT" rat="LTE" q="48.40" rsrp="-103" sinr="17" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="13.00" rsrp="-115" sinr="8" rsrq="-13"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041166" lon="10.4593572">
+      <ele>263.20001220703125</ele>
+      <time>2026-12-07T12:46:40.432+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="57" state="still" tsMs="1796644001583"/>
+        <radio op="vodafone IT" rat="LTE" q="62.10" rsrp="-98" sinr="18" rsrq="-12"/>
+        <radio op="I TIM" rat="LTE" q="77.70" rsrp="-88" sinr="16" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041185" lon="10.4593518">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T12:47:10.42+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="67" state="still" tsMs="1796644018816"/>
+        <radio op="vodafone IT" rat="LTE" q="72.50" rsrp="-96" sinr="23" rsrq="-8"/>
+        <radio op="I TIM" rat="LTE" q="75.00" rsrp="-95" sinr="21" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041643" lon="10.4593429">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T12:47:43.77+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796644056311"/>
+        <radio op="vodafone IT" rat="LTE" q="72.00" rsrp="-95" sinr="19" rsrq="-12"/>
+        <radio op="I TIM" rat="LTE" q="77.50" rsrp="-94" sinr="22" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041343" lon="10.4593504">
+      <ele>263.20001220703125</ele>
+      <time>2026-12-07T12:48:14.802+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796644079409"/>
+        <radio op="vodafone IT" rat="LTE" q="77.50" rsrp="-94" sinr="23" rsrq="-12"/>
+        <radio op="I TIM" rat="LTE" q="80.00" rsrp="-93" sinr="21" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6043462" lon="10.4596248">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:07:57.34+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796648880608"/>
+        <radio op="vodafone IT" rat="LTE" q="70.00" rsrp="-97" sinr="25" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="75.00" rsrp="-95" sinr="27" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6042891" lon="10.4596268">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:08:28.74+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="97" state="still" tsMs="1796648903187"/>
+        <radio op="vodafone IT" rat="LTE" q="72.50" rsrp="-96" sinr="27" rsrq="-9"/>
+        <radio op="I TIM" rat="LTE" q="72.50" rsrp="-96" sinr="20" rsrq="-13"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6044153" lon="10.4598356">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:09:11.408+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="81" state="moving" tsMs="1796648947585"/>
+        <radio op="vodafone IT" rat="LTE" q="87.50" rsrp="-90" sinr="29" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="90.00" rsrp="-89" sinr="20" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6044097" lon="10.4598298">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:09:42.161+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796648980529"/>
+        <radio op="vodafone IT" rat="LTE" q="60.00" rsrp="-101" sinr="26" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="70.00" rsrp="-97" sinr="20" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6044071" lon="10.4598344">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:10:19.404+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649017977"/>
+        <radio op="vodafone IT" rat="LTE" q="82.50" rsrp="-92" sinr="26" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="63.80" rsrp="-96" sinr="17" rsrq="-8"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6044137" lon="10.4598787">
+      <ele>261.63698276473025</ele>
+      <time>2026-12-07T14:10:57.7+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="69" state="still" tsMs="1796649052577"/>
+        <radio op="vodafone IT" rat="LTE" q="72.50" rsrp="-96" sinr="27" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="72.00" rsrp="-95" sinr="19" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6045274" lon="10.4597481">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:11:28.508+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649087604"/>
+        <radio op="vodafone IT" rat="LTE" q="62.50" rsrp="-100" sinr="23" rsrq="-9"/>
+        <radio op="I TIM" rat="LTE" q="50.60" rsrp="-102" sinr="17" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6045131" lon="10.4597613">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:12:02.074+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="99" state="still" tsMs="1796649116951"/>
+        <radio op="vodafone IT" rat="LTE" q="55.00" rsrp="-103" sinr="21" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="45.00" rsrp="-100" sinr="13" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6045178" lon="10.4597592">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:12:52.165+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649171328"/>
+        <radio op="vodafone IT" rat="LTE" q="47.50" rsrp="-106" sinr="23" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="45.60" rsrp="-101" sinr="14" rsrq="-8"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6045082" lon="10.4597464">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:13:23.452+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="100" state="still" tsMs="1796649194573"/>
+        <radio op="vodafone IT" rat="LTE" q="57.50" rsrp="-102" sinr="23" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="62.50" rsrp="-100" sinr="27" rsrq="-8"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6045032" lon="10.4597595">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:13:54.71+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="37" state="still" tsMs="1796649216897"/>
+        <radio op="vodafone IT" rat="LTE" q="72.50" rsrp="-96" sinr="28" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="60.00" rsrp="-101" sinr="25" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6045139" lon="10.4597413">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:14:25.803+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="41" state="still" tsMs="1796649254578"/>
+        <radio op="vodafone IT" rat="LTE" q="65.00" rsrp="-99" sinr="23" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="72.50" rsrp="-96" sinr="26" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6045302" lon="10.459714">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:16:18.729+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="96" state="moving" tsMs="1796649388477"/>
+        <radio op="vodafone IT" rat="LTE" q="77.50" rsrp="-94" sinr="25" rsrq="-9"/>
+        <radio op="I TIM" rat="LTE" q="77.50" rsrp="-94" sinr="30" rsrq="-6"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6043929" lon="10.4595787">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:16:49.947+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="96" state="moving" tsMs="1796649397718"/>
+        <radio op="vodafone IT" rat="LTE" q="80.00" rsrp="-93" sinr="28" rsrq="-8"/>
+        <radio op="I TIM" rat="LTE" rsrp="-92" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.604318" lon="10.4594381">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:17:21.172+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649432594"/>
+        <radio op="vodafone IT" rat="LTE" q="67.50" rsrp="-98" sinr="24" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="57.50" rsrp="-102" sinr="26" rsrq="-8"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6044913" lon="10.4594874">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:17:52.425+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="97" state="moving" tsMs="1796649457297"/>
+        <radio op="vodafone IT" rat="LTE" q="52.50" rsrp="-104" sinr="20" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="50.40" rsrp="-104" sinr="19" rsrq="-6"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6045204" lon="10.459455">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:18:23.638+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="42" state="still" tsMs="1796649496238"/>
+        <radio op="vodafone IT" rat="LTE" q="50.60" rsrp="-102" sinr="17" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="65.00" rsrp="-99" sinr="25" rsrq="-8"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6044155" lon="10.459229">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:18:54.871+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="94" state="moving" tsMs="1796649519761"/>
+        <radio op="vodafone IT" rat="LTE" q="80.00" rsrp="-93" sinr="26" rsrq="-8"/>
+        <radio op="I TIM" rat="LTE" q="80.00" rsrp="-93" sinr="24" rsrq="-13"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6044137" lon="10.4591976">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:19:26.306+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="93" state="still" tsMs="1796649558728"/>
+        <radio op="vodafone IT" rat="LTE" q="67.50" rsrp="-98" sinr="21" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="77.50" rsrp="-94" sinr="26" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6044203" lon="10.4592383">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:20:03.509+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649598355"/>
+        <radio op="vodafone IT" rat="LTE" q="27.00" rsrp="-95" sinr="4" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="77.50" rsrp="-94" sinr="28" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6044227" lon="10.4592315">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:20:36.81+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="97" state="still" tsMs="1796649631114"/>
+        <radio op="vodafone IT" rat="LTE" q="92.50" rsrp="-88" sinr="25" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="75.00" rsrp="-95" sinr="28" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6044096" lon="10.4592384">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:21:08.001+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="100" state="still" tsMs="1796649662106"/>
+        <radio op="vodafone IT" rat="LTE" q="77.50" rsrp="-94" sinr="23" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="82.50" rsrp="-92" sinr="24" rsrq="-8"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6043865" lon="10.4592178">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:21:39.429+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649683728"/>
+        <radio op="vodafone IT" rat="LTE" q="92.50" rsrp="-88" sinr="24" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="95.00" rsrp="-87" sinr="25" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6046999" lon="10.4591226">
+      <ele>263.4000244140625</ele>
+      <time>2026-12-07T14:23:27.123+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="91" state="moving" tsMs="1796649821606"/>
+        <radio op="vodafone IT" rat="LTE" q="37.80" rsrp="-107" sinr="16" rsrq="-8"/>
+        <radio op="I TIM" rat="LTE" q="46.00" rsrp="-105" sinr="18" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6046993" lon="10.4590495">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:24:04.114+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649831681"/>
+        <radio op="vodafone IT" rat="LTE" q="23.40" rsrp="-112" sinr="13" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="31.50" rsrp="-110" sinr="16" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6046815" lon="10.4590392">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:24:35.379+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649857536"/>
+        <radio op="vodafone IT" rat="LTE" q="20.80" rsrp="-112" sinr="11" rsrq="-12"/>
+        <radio op="I TIM" rat="LTE" q="33.60" rsrp="-109" sinr="16" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6047137" lon="10.4590664">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:25:06.679+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649893066"/>
+        <radio op="vodafone IT" rat="LTE" q="9.10" rsrp="-118" sinr="8" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="30.00" rsrp="-110" sinr="15" rsrq="-13"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6047229" lon="10.4591267">
+      <ele>263.4000244140625</ele>
+      <time>2026-12-07T14:25:38.084+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649919085"/>
+        <radio op="vodafone IT" rat="LTE" q="10.50" rsrp="-118" sinr="10" rsrq="-12"/>
+        <radio op="I TIM" rat="LTE" q="23.40" rsrp="-112" sinr="13" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6047026" lon="10.4591136">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:26:09.432+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649958127"/>
+        <radio op="vodafone IT" rat="LTE" q="25.50" rsrp="-108" sinr="10" rsrq="-13"/>
+        <radio op="I TIM" rat="LTE" q="28.80" rsrp="-109" sinr="13" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6047147" lon="10.4591131">
+      <ele>263.4000244140625</ele>
+      <time>2026-12-07T14:26:40.768+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796649984191"/>
+        <radio op="vodafone IT" rat="LTE" q="33.60" rsrp="-109" sinr="16" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="24.00" rsrp="-110" sinr="11" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6047529" lon="10.4592974">
+      <ele>263.4000244140625</ele>
+      <time>2026-12-07T14:37:12.525+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796650634874"/>
+        <radio op="vodafone IT" rat="LTE" q="57.50" rsrp="-102" sinr="27" rsrq="-12"/>
+        <radio op="I TIM" rat="LTE" q="29.40" rsrp="-104" sinr="9" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6047671" lon="10.4592457">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:37:43.714+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796650647892"/>
+        <radio op="vodafone IT" rat="LTE" q="45.60" rsrp="-106" sinr="19" rsrq="-6"/>
+        <radio op="I TIM" rat="LTE" q="50.40" rsrp="-101" sinr="16" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6049175" lon="10.4594249">
+      <ele>263.20001220703125</ele>
+      <time>2026-12-07T14:38:14.992+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796650686935"/>
+        <radio op="vodafone IT" rat="LTE" q="35.20" rsrp="-109" sinr="17" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="38.00" rsrp="-105" sinr="14" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6047326" lon="10.4591759">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:38:46.279+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="76" state="moving" tsMs="1796650711186"/>
+        <radio op="vodafone IT" rat="LTE" q="37.80" rsrp="-107" sinr="16" rsrq="-12"/>
+        <radio op="I TIM" rat="LTE" q="40.00" rsrp="-105" sinr="15" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6047583" lon="10.4593268">
+      <ele>263.4000244140625</ele>
+      <time>2026-12-07T14:39:17.624+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796650750263"/>
+        <radio op="vodafone IT" rat="LTE" q="28.50" rsrp="-110" sinr="14" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="30.40" rsrp="-109" sinr="14" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6048021" lon="10.4593643">
+      <ele>265.7835045994042</ele>
+      <time>2026-12-07T14:39:48.959+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796650770239"/>
+        <radio op="vodafone IT" rat="LTE" q="35.20" rsrp="-109" sinr="17" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="34.00" rsrp="-105" sinr="12" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6048399" lon="10.4594091">
+      <ele>263.4000244140625</ele>
+      <time>2026-12-07T14:40:20.122+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="100" state="still" tsMs="1796650809187"/>
+        <radio op="vodafone IT" rat="LTE" q="30.60" rsrp="-108" sinr="13" rsrq="-9"/>
+        <radio op="I TIM" rat="LTE" q="37.80" rsrp="-107" sinr="16" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6047477" lon="10.4592927">
+      <ele>263.4000244140625</ele>
+      <time>2026-12-07T14:40:51.385+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796650831779"/>
+        <radio op="vodafone IT" rat="LTE" q="34.00" rsrp="-108" sinr="15" rsrq="-8"/>
+        <radio op="I TIM" rat="LTE" q="34.00" rsrp="-108" sinr="15" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.604725" lon="10.4592418">
+      <ele>263.4000244140625</ele>
+      <time>2026-12-07T14:41:22.691+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796650868073"/>
+        <radio op="vodafone IT" rat="LTE" q="21.60" rsrp="-113" sinr="13" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="23.80" rsrp="-108" sinr="9" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6047101" lon="10.4591122">
+      <ele>263.3000183105469</ele>
+      <time>2026-12-07T14:41:53.999+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796650903602"/>
+        <radio op="vodafone IT" rat="LTE" q="23.80" rsrp="-111" sinr="12" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="45.60" rsrp="-106" sinr="19" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6045603" lon="10.4590062">
+      <ele>263.4000244140625</ele>
+      <time>2026-12-07T14:42:25.302+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796650929574"/>
+        <radio op="vodafone IT" rat="LTE" q="50.00" rsrp="-105" sinr="20" rsrq="-8"/>
+        <radio op="I TIM" rat="LTE" q="42.00" rsrp="-104" sinr="15" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6042856" lon="10.4584294">
+      <ele>263.4000244140625</ele>
+      <time>2026-12-07T14:42:56.407+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796650968190"/>
+        <radio op="vodafone IT" rat="LTE" q="48.60" rsrp="-98" sinr="13" rsrq="-9"/>
+        <radio op="I TIM" rat="LTE" q="65.00" rsrp="-99" sinr="22" rsrq="-13"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6041063" lon="10.4582109">
+      <ele>263.5</ele>
+      <time>2026-12-07T14:43:31.126+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="57" state="moving" tsMs="1796651006712"/>
+        <radio op="vodafone IT" rat="LTE" q="25.90" rsrp="-88" sinr="2" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="60.00" rsrp="-100" sinr="19" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6031825" lon="10.4573841">
+      <ele>261.4000244140625</ele>
+      <time>2026-12-07T14:44:14.997+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="96" state="moving" tsMs="1796651054640"/>
+        <radio op="vodafone IT" rat="LTE" q="92.00" rsrp="-83" sinr="18" rsrq="-9"/>
+        <radio op="I TIM" rat="LTE" q="90.00" rsrp="-89" sinr="20" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6034838" lon="10.4566415">
+      <ele>260.9000244140625</ele>
+      <time>2026-12-07T14:44:57.42+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="96" state="moving" tsMs="1796651092375"/>
+        <radio op="vodafone IT" rat="LTE" q="96.00" rsrp="-84" sinr="19" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="97.50" rsrp="-86" sinr="26" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.603335" lon="10.4559815">
+      <ele>260.20001220703125</ele>
+      <time>2026-12-07T14:45:30.759+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="90" state="moving" tsMs="1796651129615"/>
+        <radio op="vodafone IT" rat="LTE" q="91.20" rsrp="-87" sinr="19" rsrq="-9"/>
+        <radio op="I TIM" rat="LTE" q="77.50" rsrp="-94" sinr="24" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6033252" lon="10.4558718">
+      <ele>260.20001220703125</ele>
+      <time>2026-12-07T14:45:41.013+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="98" state="moving" tsMs="1796651133990"/>
+        <radio op="vodafone IT" rat="LTE" q="43.50" rsrp="-96" sinr="10" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="58.00" rsrp="-96" sinr="15" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6033105" lon="10.4558749">
+      <ele>260.20001220703125</ele>
+      <time>2026-12-07T14:45:44.013+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796651143567"/>
+        <radio op="vodafone IT" rat="LTE" q="35.00" rsrp="-100" sinr="9" rsrq="-8"/>
+        <radio op="I TIM" rat="LTE" q="59.80" rsrp="-99" sinr="18" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.603549" lon="10.4554068">
+      <ele>260.0</ele>
+      <time>2026-12-07T14:46:17.382+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="96" state="moving" tsMs="1796651172220"/>
+        <radio op="vodafone IT" rat="LTE" q="60.90" rsrp="-96" sinr="16" rsrq="-7"/>
+        <radio op="I TIM" rat="LTE" q="52.70" rsrp="-94" sinr="12" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6033007" lon="10.4546922">
+      <ele>260.4000244140625</ele>
+      <time>2026-12-07T14:47:00.202+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="96" state="moving" tsMs="1796651218824"/>
+        <radio op="vodafone IT" rat="LTE" q="36.40" rsrp="-97" sinr="8" rsrq="-8"/>
+        <radio op="I TIM" rat="LTE" q="58.90" rsrp="-94" sinr="14" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6029311" lon="10.453226">
+      <ele>260.0</ele>
+      <time>2026-12-07T14:47:45.778+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="96" state="moving" tsMs="1796651260182"/>
+        <radio op="vodafone IT" rat="LTE" q="42.00" rsrp="-95" sinr="9" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="68.20" rsrp="-94" sinr="17" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.603016" lon="10.4536477">
+      <ele>260.0</ele>
+      <time>2026-12-07T14:47:54.011+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="97" state="moving" tsMs="1796651269081"/>
+        <radio op="vodafone IT" rat="LTE" q="54.40" rsrp="-93" sinr="12" rsrq="-8"/>
+        <radio op="I TIM" rat="LTE" q="60.80" rsrp="-93" sinr="14" rsrq="-7"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.602539" lon="10.4536888">
+      <ele>260.4000244140625</ele>
+      <time>2026-12-07T14:48:30.266+01:00</time>
+      <extensions>
+        <activity type="ON_FOOT" conf="96" state="moving" tsMs="1796651309930"/>
+        <radio op="vodafone IT" rat="LTE" q="18.40" rsrp="-102" sinr="3" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" rsrp="-104" rsrq="-14"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025497" lon="10.4536823">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T14:49:09.343+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796651338075"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-115" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" rsrp="-116" rsrq="-14"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025535" lon="10.4536851">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T14:49:50.003+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796651385634"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-117" rsrq="-13"/>
+        <radio op="I TIM" rat="LTE" q="12.00" rsrp="-113" sinr="5" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.602561" lon="10.4537011">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T14:50:24.238+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796651417488"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-117" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" q="1.80" rsrp="-122" sinr="1" rsrq="-12"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025578" lon="10.4536946">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T14:50:56.284+01:00</time>
+      <extensions>
+        <activity type="UNKNOWN" conf="40" state="unknown" tsMs="1796651440395"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-117" rsrq="-11"/>
+        <radio op="I TIM" rat="LTE" rsrp="-123" rsrq="-14"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025518" lon="10.4536814">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T14:51:27.861+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="100" state="still" tsMs="1796651479234"/>
+        <radio op="vodafone IT" rat="LTE" q="10.40" rsrp="-112" sinr="3" rsrq="-10"/>
+        <radio op="I TIM" rat="LTE" q="13.00" rsrp="-112" sinr="5" rsrq="-14"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.602562" lon="10.4537084">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T16:36:44.151+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="100" state="still" tsMs="1796657803452"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-118" rsrq="-13"/>
+        <radio op="I TIM" rat="LTE" q="29.40" rsrp="-104" sinr="9" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025619" lon="10.4536999">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T16:37:22.538+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="99" state="still" tsMs="1796657834756"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-117" rsrq="-13"/>
+        <radio op="I TIM" rat="LTE" q="25.20" rsrp="-104" sinr="7" rsrq="-9"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025662" lon="10.4537067">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T16:37:58.978+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="99" state="still" tsMs="1796657877700"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-117" rsrq="-13"/>
+        <radio op="I TIM" rat="LTE" q="27.30" rsrp="-104" sinr="8" rsrq="-11"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025619" lon="10.4537072">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T16:38:46.475+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="99" state="still" tsMs="1796657924372"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-117" rsrq="-14"/>
+        <radio op="I TIM" rat="LTE" q="37.80" rsrp="-104" sinr="13" rsrq="-10"/>
+      </extensions>
+    </trkpt>
+    <trkpt lat="45.6025612" lon="10.4537021">
+      <ele>260.6000061035156</ele>
+      <time>2026-12-07T16:39:31.716+01:00</time>
+      <extensions>
+        <activity type="STILL" conf="99" state="still" tsMs="1796657954577"/>
+        <radio op="vodafone IT" rat="LTE" rsrp="-118" rsrq="-14"/>
+        <radio op="I TIM" rat="LTE" q="30.00" rsrp="-105" sinr="10" rsrq="-8"/>
+      </extensions>
+    </trkpt>
+  </trkseg></trk>
+</gpx>
