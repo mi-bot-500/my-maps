@@ -1,0 +1,939 @@
+<?xml version="1.0"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:wptx1="http://www.garmin.com/xmlschemas/WaypointExtension/v1" xmlns:gpxtrx="http://www.garmin.com/xmlschemas/GpxExtensions/v3" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1" xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3" xmlns:trp="http://www.garmin.com/xmlschemas/TripExtensions/v1" xmlns:adv="http://www.garmin.com/xmlschemas/AdventuresExtensions/v1" xmlns:prs="http://www.garmin.com/xmlschemas/PressureExtension/v1" xmlns:tmd="http://www.garmin.com/xmlschemas/TripMetaDataExtensions/v1" xmlns:vptm="http://www.garmin.com/xmlschemas/ViaPointTransportationModeExtensions/v1" xmlns:ctx="http://www.garmin.com/xmlschemas/CreationTimeExtension/v1" xmlns:gpxacc="http://www.garmin.com/xmlschemas/AccelerationExtension/v1" xmlns:gpxpx="http://www.garmin.com/xmlschemas/PowerExtension/v1" xmlns:vidx1="http://www.garmin.com/xmlschemas/VideoExtension/v1" creator="Garmin Desktop App" version="1.1" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd http://www.garmin.com/xmlschemas/WaypointExtension/v1 http://www8.garmin.com/xmlschemas/WaypointExtensionv1.xsd http://www.garmin.com/xmlschemas/TrackPointExtension/v1 http://www.garmin.com/xmlschemas/TrackPointExtensionv1.xsd http://www.garmin.com/xmlschemas/GpxExtensions/v3 http://www8.garmin.com/xmlschemas/GpxExtensionsv3.xsd http://www.garmin.com/xmlschemas/ActivityExtension/v1 http://www8.garmin.com/xmlschemas/ActivityExtensionv1.xsd http://www.garmin.com/xmlschemas/AdventuresExtensions/v1 http://www8.garmin.com/xmlschemas/AdventuresExtensionv1.xsd http://www.garmin.com/xmlschemas/PressureExtension/v1 http://www.garmin.com/xmlschemas/PressureExtensionv1.xsd http://www.garmin.com/xmlschemas/TripExtensions/v1 http://www.garmin.com/xmlschemas/TripExtensionsv1.xsd http://www.garmin.com/xmlschemas/TripMetaDataExtensions/v1 http://www.garmin.com/xmlschemas/TripMetaDataExtensionsv1.xsd http://www.garmin.com/xmlschemas/ViaPointTransportationModeExtensions/v1 http://www.garmin.com/xmlschemas/ViaPointTransportationModeExtensionsv1.xsd http://www.garmin.com/xmlschemas/CreationTimeExtension/v1 http://www.garmin.com/xmlschemas/CreationTimeExtensionsv1.xsd http://www.garmin.com/xmlschemas/AccelerationExtension/v1 http://www.garmin.com/xmlschemas/AccelerationExtensionv1.xsd http://www.garmin.com/xmlschemas/PowerExtension/v1 http://www.garmin.com/xmlschemas/PowerExtensionv1.xsd http://www.garmin.com/xmlschemas/VideoExtension/v1 http://www.garmin.com/xmlschemas/VideoExtensionv1.xsd">
+  <metadata>
+    <link href="http://www.garmin.com">
+      <text>Garmin International</text>
+    </link>
+    <time>2020-05-19T14:51:07Z</time>
+    <bounds maxlat="45.749387741088867" maxlon="10.721540451049805" minlat="45.739860534667969" minlon="10.696885585784912"/>
+  </metadata>
+  <wpt lat="45.742000266909599" lon="10.718114851042628">
+    <ele>610.33984375</ele>
+    <time>2020-05-18T19:10:41Z</time>
+    <name>1 Santella del Pisanpè</name>
+    <cmt>Via San Lorenzo and [Bridleway]</cmt>
+    <desc>Via San Lorenzo and [Bridleway]</desc>
+    <sym>Flag, Blue</sym>
+    <type>user</type>
+    <extensions>
+      <gpxx:WaypointExtension>
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+      <wptx1:WaypointExtension>
+        <wptx1:DisplayMode>SymbolAndName</wptx1:DisplayMode>
+      </wptx1:WaypointExtension>
+      <ctx:CreationTimeExtension>
+        <ctx:CreationTime>2020-05-18T19:10:41Z</ctx:CreationTime>
+      </ctx:CreationTimeExtension>
+    </extensions>
+  </wpt>
+  <wpt lat="45.740048959851265" lon="10.70582052692771">
+    <ele>746.15234375</ele>
+    <time>2020-05-15T10:03:00Z</time>
+    <name>2 Croce del Gùmer (Gristol)</name>
+    <cmt>[Bridleway]</cmt>
+    <desc>[Bridleway]</desc>
+    <sym>Flag, Blue</sym>
+    <type>user</type>
+    <extensions>
+      <gpxx:WaypointExtension>
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+      <wptx1:WaypointExtension>
+        <wptx1:DisplayMode>SymbolAndName</wptx1:DisplayMode>
+      </wptx1:WaypointExtension>
+      <ctx:CreationTimeExtension>
+        <ctx:CreationTime>2020-05-15T10:03:00Z</ctx:CreationTime>
+      </ctx:CreationTimeExtension>
+    </extensions>
+  </wpt>
+  <wpt lat="45.746253663673997" lon="10.714668212458491">
+    <ele>841</ele>
+    <time>2020-05-15T10:04:10Z</time>
+    <name>3 Croce di Consèl (Dosso dei Frassini)</name>
+    <cmt>Croce Di Conseul (Incrocio (Storico))</cmt>
+    <desc>Croce Di Conseul (Incrocio (Storico))</desc>
+    <sym>Flag, Blue</sym>
+    <type>user</type>
+    <extensions>
+      <gpxx:WaypointExtension>
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+      <wptx1:WaypointExtension>
+        <wptx1:DisplayMode>SymbolAndName</wptx1:DisplayMode>
+      </wptx1:WaypointExtension>
+      <ctx:CreationTimeExtension>
+        <ctx:CreationTime>2020-05-15T10:04:10Z</ctx:CreationTime>
+      </ctx:CreationTimeExtension>
+    </extensions>
+  </wpt>
+  <wpt lat="45.742086349055171" lon="10.718110324814916">
+    <ele>612</ele>
+    <time>2020-05-15T11:23:27Z</time>
+    <name>Fontanella Via San Lorenzo</name>
+    <cmt>Via San Lorenzo</cmt>
+    <desc>Via San Lorenzo</desc>
+    <sym>Drinking Water</sym>
+    <type>user</type>
+    <extensions>
+      <gpxx:WaypointExtension>
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+      <wptx1:WaypointExtension>
+        <wptx1:DisplayMode>SymbolAndName</wptx1:DisplayMode>
+      </wptx1:WaypointExtension>
+      <ctx:CreationTimeExtension>
+        <ctx:CreationTime>2020-05-15T11:23:27Z</ctx:CreationTime>
+      </ctx:CreationTimeExtension>
+    </extensions>
+  </wpt>
+  <wpt lat="45.745002664625645" lon="10.701319864019752">
+    <ele>797</ele>
+    <time>2020-05-15T10:05:20Z</time>
+    <name>Torrente Valle Di Bosco</name>
+    <cmt>Torrente Valle Di Bosco</cmt>
+    <desc>Torrente Valle Di Bosco</desc>
+    <sym>Drinking Water</sym>
+    <type>user</type>
+    <extensions>
+      <gpxx:WaypointExtension>
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+      <wptx1:WaypointExtension>
+        <wptx1:DisplayMode>SymbolAndName</wptx1:DisplayMode>
+      </wptx1:WaypointExtension>
+      <ctx:CreationTimeExtension>
+        <ctx:CreationTime>2020-05-15T10:05:20Z</ctx:CreationTime>
+      </ctx:CreationTimeExtension>
+    </extensions>
+  </wpt>
+  <rte>
+    <name>Via Ventiquattro Maggio to Via Ventiquattro Maggio</name>
+    <extensions>
+      <gpxx:RouteExtension>
+        <gpxx:IsAutoNamed>true</gpxx:IsAutoNamed>
+        <gpxx:DisplayColor>Magenta</gpxx:DisplayColor>
+      </gpxx:RouteExtension>
+      <trp:Trip>
+        <trp:TransportationMode>MountainBiking</trp:TransportationMode>
+      </trp:Trip>
+    </extensions>
+    <rtept lat="45.740450117737055" lon="10.720354663208127">
+      <ele>580.38671875</ele>
+      <time>2020-05-15T09:57:44Z</time>
+      <name>Via Ventiquattro Maggio</name>
+      <cmt>Via Ventiquattro Maggio</cmt>
+      <desc>Via Ventiquattro Maggio</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ViaPoint>
+          <trp:CalculationMode>FasterTime</trp:CalculationMode>
+          <trp:ElevationMode>Standard</trp:ElevationMode>
+        </trp:ViaPoint>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>05008883CD031200D8030D200700CB86949F</gpxx:Subclass>
+          <gpxx:rpt lat="45.740450201556087" lon="10.720354579389095">
+            <gpxx:Subclass>05008883CD03C7430000211600000D000200</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.740482807159424" lon="10.720317363739014"/>
+          <gpxx:rpt lat="45.740482807159424" lon="10.720317363739014"/>
+          <gpxx:rpt lat="45.740482807159424" lon="10.720317363739014"/>
+          <gpxx:rpt lat="45.740482807159424" lon="10.720317363739014">
+            <gpxx:Subclass>05008883CD03C74380001F0001002BC10A00</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.740482807159424" lon="10.720317363739014"/>
+          <gpxx:rpt lat="45.740525722503662" lon="10.720274448394775"/>
+          <gpxx:rpt lat="45.740611553192139" lon="10.720210075378418"/>
+          <gpxx:rpt lat="45.740675926208496" lon="10.720102787017822">
+            <gpxx:Subclass>05008883CD03700680001F0003001A991800</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.740675926208496" lon="10.720102787017822"/>
+          <gpxx:rpt lat="45.740997791290283" lon="10.719630718231201"/>
+          <gpxx:rpt lat="45.741040706634521" lon="10.719609260559082">
+            <gpxx:Subclass>06008883CD034E4380001F0001001EBE2000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.741040706634521" lon="10.719609260559082"/>
+          <gpxx:rpt lat="45.741190910339355" lon="10.719566345214844"/>
+          <gpxx:rpt lat="45.741255283355713" lon="10.719437599182129"/>
+          <gpxx:rpt lat="45.74131965637207" lon="10.719265937805176"/>
+          <gpxx:rpt lat="45.741362571716309" lon="10.719180107116699"/>
+          <gpxx:rpt lat="45.741491317749023" lon="10.719094276428223"/>
+          <gpxx:rpt lat="45.741555690765381" lon="10.718986988067627">
+            <gpxx:Subclass>06008883CD03774300001F000100CEBC2400</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.741555690765381" lon="10.718986988067627"/>
+          <gpxx:rpt lat="45.741620063781738" lon="10.71890115737915"/>
+          <gpxx:rpt lat="45.741641521453857" lon="10.718858242034912"/>
+          <gpxx:rpt lat="45.741727352142334" lon="10.718750953674316"/>
+          <gpxx:rpt lat="45.741877555847168" lon="10.718386173248291"/>
+          <gpxx:rpt lat="45.741984844207764" lon="10.718128681182861"/>
+          <gpxx:rpt lat="45.742006301879883" lon="10.718107223510742">
+            <gpxx:Subclass>0B008883CD03A7CF00001F000100D0B60000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.742006301879883" lon="10.718107223510742"/>
+          <gpxx:rpt lat="45.742006301879883" lon="10.718107223510742"/>
+          <gpxx:rpt lat="45.742006301879883" lon="10.718107223510742"/>
+          <gpxx:rpt lat="45.742006301879883" lon="10.718107223510742">
+            <gpxx:Subclass>0B008883CD03A7CF00002117000000000000</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.742006301879883" lon="10.718107223510742">
+      <ele>610.4296875</ele>
+      <time>2020-05-15T09:58:38Z</time>
+      <name>Via San Lorenzo and [Bridleway]1</name>
+      <cmt>Via San Lorenzo and [Bridleway]</cmt>
+      <desc>Via San Lorenzo and [Bridleway]</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ShapingPoint/>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>00008883CD030900DB030F20070014872C9F</gpxx:Subclass>
+          <gpxx:rpt lat="45.742006301879883" lon="10.718107223510742">
+            <gpxx:Subclass>0B008883CD03A7CF00002116000000000000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.742006301879883" lon="10.718107223510742"/>
+          <gpxx:rpt lat="45.742006301879883" lon="10.718107223510742"/>
+          <gpxx:rpt lat="45.742006301879883" lon="10.718107223510742"/>
+          <gpxx:rpt lat="45.742006301879883" lon="10.718107223510742">
+            <gpxx:Subclass>06008883CD03774300001F000100D0B61200</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.742006301879883" lon="10.718107223510742"/>
+          <gpxx:rpt lat="45.742135047912598" lon="10.718107223510742"/>
+          <gpxx:rpt lat="45.742220878601074" lon="10.718128681182861"/>
+          <gpxx:rpt lat="45.742392539978027" lon="10.7181715965271">
+            <gpxx:Subclass>05008883CD03700680001F000100FAB65201</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.742392539978027" lon="10.7181715965271"/>
+          <gpxx:rpt lat="45.742542743682861" lon="10.718128681182861"/>
+          <gpxx:rpt lat="45.742628574371338" lon="10.718085765838623"/>
+          <gpxx:rpt lat="45.742714405059814" lon="10.718021392822266"/>
+          <gpxx:rpt lat="45.742778778076172" lon="10.717957019805908"/>
+          <gpxx:rpt lat="45.74282169342041" lon="10.717892646789551"/>
+          <gpxx:rpt lat="45.742843151092529" lon="10.717785358428955"/>
+          <gpxx:rpt lat="45.742843151092529" lon="10.717699527740479"/>
+          <gpxx:rpt lat="45.742800235748291" lon="10.717613697052002"/>
+          <gpxx:rpt lat="45.74256420135498" lon="10.717377662658691"/>
+          <gpxx:rpt lat="45.742521286010742" lon="10.717291831970215"/>
+          <gpxx:rpt lat="45.742521286010742" lon="10.717098712921143"/>
+          <gpxx:rpt lat="45.7425856590271" lon="10.71666955947876"/>
+          <gpxx:rpt lat="45.742692947387695" lon="10.716218948364258"/>
+          <gpxx:rpt lat="45.742692947387695" lon="10.715854167938232"/>
+          <gpxx:rpt lat="45.742607116699219" lon="10.715489387512207"/>
+          <gpxx:rpt lat="45.742478370666504" lon="10.71516752243042"/>
+          <gpxx:rpt lat="45.742199420928955" lon="10.714652538299561"/>
+          <gpxx:rpt lat="45.742156505584717" lon="10.714459419250488"/>
+          <gpxx:rpt lat="45.742113590240479" lon="10.714008808135986"/>
+          <gpxx:rpt lat="45.742135047912598" lon="10.713579654693604"/>
+          <gpxx:rpt lat="45.742177963256836" lon="10.713322162628174"/>
+          <gpxx:rpt lat="45.742285251617432" lon="10.713107585906982"/>
+          <gpxx:rpt lat="45.742521286010742" lon="10.712807178497314"/>
+          <gpxx:rpt lat="45.742650032043457" lon="10.712528228759766"/>
+          <gpxx:rpt lat="45.742778778076172" lon="10.711991786956787"/>
+          <gpxx:rpt lat="45.742886066436768" lon="10.711820125579834"/>
+          <gpxx:rpt lat="45.743143558502197" lon="10.711691379547119"/>
+          <gpxx:rpt lat="45.743186473846436" lon="10.711627006530762"/>
+          <gpxx:rpt lat="45.743186473846436" lon="10.711541175842285"/>
+          <gpxx:rpt lat="45.743186473846436" lon="10.711498260498047"/>
+          <gpxx:rpt lat="45.74307918548584" lon="10.711369514465332"/>
+          <gpxx:rpt lat="45.74307918548584" lon="10.711240768432617"/>
+          <gpxx:rpt lat="45.743165016174316" lon="10.71091890335083"/>
+          <gpxx:rpt lat="45.743143558502197" lon="10.710833072662354"/>
+          <gpxx:rpt lat="45.74307918548584" lon="10.710790157318115"/>
+          <gpxx:rpt lat="45.742928981781006" lon="10.71091890335083"/>
+          <gpxx:rpt lat="45.742800235748291" lon="10.711026191711426"/>
+          <gpxx:rpt lat="45.742714405059814" lon="10.711026191711426"/>
+          <gpxx:rpt lat="45.742650032043457" lon="10.71091890335083"/>
+          <gpxx:rpt lat="45.742542743682861" lon="10.71042537689209"/>
+          <gpxx:rpt lat="45.742521286010742" lon="10.710232257843018">
+            <gpxx:Subclass>07008883CD038B0600001F00010084B02400</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.742521286010742" lon="10.710232257843018"/>
+          <gpxx:rpt lat="45.742478370666504" lon="10.710146427154541"/>
+          <gpxx:rpt lat="45.742371082305908" lon="10.710039138793945"/>
+          <gpxx:rpt lat="45.74232816696167" lon="10.709974765777588"/>
+          <gpxx:rpt lat="45.742199420928955" lon="10.709609985351562"/>
+          <gpxx:rpt lat="45.742156505584717" lon="10.709309577941895">
+            <gpxx:Subclass>07008883CD038B0600001F0001001EAF0000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.742156505584717" lon="10.709309577941895"/>
+          <gpxx:rpt lat="45.742156505584717" lon="10.709309577941895"/>
+          <gpxx:rpt lat="45.742156505584717" lon="10.709309577941895"/>
+          <gpxx:rpt lat="45.742156505584717" lon="10.709309577941895">
+            <gpxx:Subclass>07008883CD038B0600002117000024000000</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.742156505584717" lon="10.709309577941895">
+      <ele>667.23046875</ele>
+      <time>2020-05-15T09:58:51Z</time>
+      <name>[Residential Street] and [Unclassified Road]2</name>
+      <cmt>[Residential Street] and [Unclassified Road]</cmt>
+      <desc>[Residential Street] and [Unclassified Road]</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ShapingPoint/>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>00008883CD032400D5030F2007001B87929D</gpxx:Subclass>
+          <gpxx:rpt lat="45.742156505584717" lon="10.709309577941895">
+            <gpxx:Subclass>07008883CD038B0600002116000024000000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.742156505584717" lon="10.709309577941895"/>
+          <gpxx:rpt lat="45.742156505584717" lon="10.709309577941895"/>
+          <gpxx:rpt lat="45.742156505584717" lon="10.709309577941895"/>
+          <gpxx:rpt lat="45.742156505584717" lon="10.709309577941895">
+            <gpxx:Subclass>06008883CD03B6C800001F0301001EAFBE00</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.742156505584717" lon="10.709309577941895"/>
+          <gpxx:rpt lat="45.742413997650146" lon="10.709824562072754"/>
+          <gpxx:rpt lat="45.742456912994385" lon="10.709888935089111"/>
+          <gpxx:rpt lat="45.742607116699219" lon="10.709953308105469"/>
+          <gpxx:rpt lat="45.742671489715576" lon="10.709996223449707"/>
+          <gpxx:rpt lat="45.742843151092529" lon="10.710146427154541"/>
+          <gpxx:rpt lat="45.742907524108887" lon="10.710146427154541"/>
+          <gpxx:rpt lat="45.742950439453125" lon="10.710103511810303"/>
+          <gpxx:rpt lat="45.743036270141602" lon="10.709953308105469"/>
+          <gpxx:rpt lat="45.743293762207031" lon="10.709116458892822"/>
+          <gpxx:rpt lat="45.743293762207031" lon="10.709009170532227"/>
+          <gpxx:rpt lat="45.742864608764648" lon="10.709009170532227"/>
+          <gpxx:rpt lat="45.742800235748291" lon="10.708987712860107"/>
+          <gpxx:rpt lat="45.742735862731934" lon="10.70892333984375"/>
+          <gpxx:rpt lat="45.742499828338623" lon="10.708558559417725"/>
+          <gpxx:rpt lat="45.74232816696167" lon="10.708386898040771"/>
+          <gpxx:rpt lat="45.742285251617432" lon="10.708301067352295"/>
+          <gpxx:rpt lat="45.742242336273193" lon="10.708129405975342"/>
+          <gpxx:rpt lat="45.742113590240479" lon="10.707442760467529"/>
+          <gpxx:rpt lat="45.741984844207764" lon="10.707013607025146">
+            <gpxx:Subclass>0B008883CD0341CF80001F0001003EAC0000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.741984844207764" lon="10.707013607025146"/>
+          <gpxx:rpt lat="45.741984844207764" lon="10.707013607025146"/>
+          <gpxx:rpt lat="45.741984844207764" lon="10.707013607025146"/>
+          <gpxx:rpt lat="45.741984844207764" lon="10.707013607025146">
+            <gpxx:Subclass>0B008883CD0341CF00002117000042010000</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.741984844207764" lon="10.707013607025146">
+      <ele>719.80859375</ele>
+      <time>2020-05-15T09:59:01Z</time>
+      <name>[Residential Street] and [Bridleway]3</name>
+      <cmt>[Residential Street] and [Bridleway]</cmt>
+      <desc>[Residential Street] and [Bridleway]</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ShapingPoint/>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>00008883CD032400D5030F2007001387279D</gpxx:Subclass>
+          <gpxx:rpt lat="45.741984844207764" lon="10.707013607025146">
+            <gpxx:Subclass>0B008883CD0341CF00002116000042010000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.741984844207764" lon="10.707013607025146"/>
+          <gpxx:rpt lat="45.741984844207764" lon="10.707013607025146"/>
+          <gpxx:rpt lat="45.741984844207764" lon="10.707013607025146"/>
+          <gpxx:rpt lat="45.741984844207764" lon="10.707013607025146">
+            <gpxx:Subclass>0B008883CD0341CF80001F0001003EAC8800</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.741984844207764" lon="10.707013607025146"/>
+          <gpxx:rpt lat="45.741984844207764" lon="10.706477165222168"/>
+          <gpxx:rpt lat="45.741877555847168" lon="10.706112384796143"/>
+          <gpxx:rpt lat="45.741813182830811" lon="10.706026554107666"/>
+          <gpxx:rpt lat="45.741727352142334" lon="10.706155300140381"/>
+          <gpxx:rpt lat="45.7415771484375" lon="10.706241130828857"/>
+          <gpxx:rpt lat="45.741147994995117" lon="10.706627368927002"/>
+          <gpxx:rpt lat="45.740869045257568" lon="10.706713199615479"/>
+          <gpxx:rpt lat="45.740740299224854" lon="10.706648826599121"/>
+          <gpxx:rpt lat="45.740611553192139" lon="10.706455707550049"/>
+          <gpxx:rpt lat="45.740396976470947" lon="10.706198215484619"/>
+          <gpxx:rpt lat="45.740225315093994" lon="10.706048011779785"/>
+          <gpxx:rpt lat="45.740160942077637" lon="10.705940723419189"/>
+          <gpxx:rpt lat="45.740053653717041" lon="10.705876350402832"/>
+          <gpxx:rpt lat="45.740039153024554" lon="10.705745760351419">
+            <gpxx:Subclass>0B008883CD0341CF000021170000BA008800</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.740032196044922" lon="10.705747604370117">
+      <ele>746.921875</ele>
+      <time>2020-05-15T09:59:08Z</time>
+      <name>Area Picnic</name>
+      <cmt>Area Picnic</cmt>
+      <desc>Area Picnic</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ViaPoint>
+          <trp:CalculationMode>FasterTime</trp:CalculationMode>
+          <trp:ElevationMode>Standard</trp:ElevationMode>
+        </trp:ViaPoint>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>4A008883CD030200D1031200000000000000</gpxx:Subclass>
+          <gpxx:rpt lat="45.740039153024554" lon="10.705745760351419">
+            <gpxx:Subclass>0B008883CD0341CF000021160000BA000200</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.740032196044922" lon="10.70568323135376"/>
+          <gpxx:rpt lat="45.740032196044922" lon="10.70568323135376"/>
+          <gpxx:rpt lat="45.740032196044922" lon="10.70568323135376"/>
+          <gpxx:rpt lat="45.740032196044922" lon="10.70568323135376">
+            <gpxx:Subclass>0B008883CD032FD000001F00010073AA7C00</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.740032196044922" lon="10.70568323135376"/>
+          <gpxx:rpt lat="45.739967823028564" lon="10.705339908599854"/>
+          <gpxx:rpt lat="45.739967823028564" lon="10.70518970489502"/>
+          <gpxx:rpt lat="45.739881992340088" lon="10.705039501190186"/>
+          <gpxx:rpt lat="45.739860534667969" lon="10.704803466796875"/>
+          <gpxx:rpt lat="45.739881992340088" lon="10.704610347747803"/>
+          <gpxx:rpt lat="45.739924907684326" lon="10.704503059387207"/>
+          <gpxx:rpt lat="45.739967823028564" lon="10.704374313354492"/>
+          <gpxx:rpt lat="45.740375518798828" lon="10.703966617584229"/>
+          <gpxx:rpt lat="45.740375518798828" lon="10.703837871551514"/>
+          <gpxx:rpt lat="45.740225315093994" lon="10.703451633453369"/>
+          <gpxx:rpt lat="45.740010738372803" lon="10.703001022338867"/>
+          <gpxx:rpt lat="45.739989280700684" lon="10.702807903289795"/>
+          <gpxx:rpt lat="45.740053653717041" lon="10.702593326568604"/>
+          <gpxx:rpt lat="45.740139484405518" lon="10.702464580535889">
+            <gpxx:Subclass>0B008883CD0340D000001F18010026A85200</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.740139484405518" lon="10.702464580535889"/>
+          <gpxx:rpt lat="45.740268230438232" lon="10.702035427093506"/>
+          <gpxx:rpt lat="45.740418434143066" lon="10.701777935028076"/>
+          <gpxx:rpt lat="45.740740299224854" lon="10.701348781585693"/>
+          <gpxx:rpt lat="45.741062164306641" lon="10.701327323913574"/>
+          <gpxx:rpt lat="45.74131965637207" lon="10.701327323913574"/>
+          <gpxx:rpt lat="45.741512775421143" lon="10.701241493225098">
+            <gpxx:Subclass>0B008883CD0340D080001F00010074A70000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.741512775421143" lon="10.701241493225098"/>
+          <gpxx:rpt lat="45.741512775421143" lon="10.701241493225098"/>
+          <gpxx:rpt lat="45.741512775421143" lon="10.701241493225098"/>
+          <gpxx:rpt lat="45.741512775421143" lon="10.701241493225098">
+            <gpxx:Subclass>0B008883CD0340D000002117000053000000</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.741512775421143" lon="10.701241493225098">
+      <ele>779.30859375</ele>
+      <time>2020-05-15T09:59:28Z</time>
+      <name>245 and [Bridleway]</name>
+      <cmt>245 and [Bridleway]</cmt>
+      <desc>245 and [Bridleway]</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ShapingPoint/>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>00008883CD031100D1030F200700FD861A9C</gpxx:Subclass>
+          <gpxx:rpt lat="45.741512775421143" lon="10.701241493225098">
+            <gpxx:Subclass>0B008883CD0340D000002116000053000000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.741512775421143" lon="10.701241493225098"/>
+          <gpxx:rpt lat="45.741512775421143" lon="10.701241493225098"/>
+          <gpxx:rpt lat="45.741512775421143" lon="10.701241493225098"/>
+          <gpxx:rpt lat="45.741512775421143" lon="10.701241493225098">
+            <gpxx:Subclass>0B008883CD0373D000001F00010074A76600</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.741512775421143" lon="10.701241493225098"/>
+          <gpxx:rpt lat="45.741791725158691" lon="10.701112747192383"/>
+          <gpxx:rpt lat="45.742156505584717" lon="10.70117712020874"/>
+          <gpxx:rpt lat="45.742392539978027" lon="10.701327323913574"/>
+          <gpxx:rpt lat="45.742800235748291" lon="10.701541900634766"/>
+          <gpxx:rpt lat="45.743379592895508" lon="10.701649188995361"/>
+          <gpxx:rpt lat="45.74357271194458" lon="10.701649188995361"/>
+          <gpxx:rpt lat="45.743615627288818" lon="10.701563358306885">
+            <gpxx:Subclass>07008883CD038B0600001F000100C5A77C00</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.743615627288818" lon="10.701563358306885"/>
+          <gpxx:rpt lat="45.744752883911133" lon="10.701262950897217"/>
+          <gpxx:rpt lat="45.744988918304443" lon="10.701348781585693"/>
+          <gpxx:rpt lat="45.745096206665039" lon="10.701048374176025"/>
+          <gpxx:rpt lat="45.744903087615967" lon="10.700490474700928"/>
+          <gpxx:rpt lat="45.744516849517822" lon="10.699803829193115">
+            <gpxx:Subclass>07008883CD038B0600001F02010035A71100</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.744516849517822" lon="10.699803829193115"/>
+          <gpxx:rpt lat="45.744516849517822" lon="10.699803829193115"/>
+          <gpxx:rpt lat="45.744516849517822" lon="10.699803829193115"/>
+          <gpxx:rpt lat="45.744516849517822" lon="10.699270321056247">
+            <gpxx:Subclass>07008883CD038B060000211700004F031100</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.744516849517822" lon="10.699270321056247">
+      <ele>787.0078125</ele>
+      <time>2020-05-15T09:59:36Z</time>
+      <name>[Unclassified Road]4</name>
+      <cmt>[Unclassified Road]</cmt>
+      <desc>[Unclassified Road]</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ShapingPoint/>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>07008883CD031100D4030D2007008987BE9B</gpxx:Subclass>
+          <gpxx:rpt lat="45.744516849517822" lon="10.699270321056247">
+            <gpxx:Subclass>07008883CD038B060000211600004F039300</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.744516849517822" lon="10.699117183685303"/>
+          <gpxx:rpt lat="45.744516849517822" lon="10.699117183685303"/>
+          <gpxx:rpt lat="45.744667053222656" lon="10.698451995849609"/>
+          <gpxx:rpt lat="45.744946002960205" lon="10.697851181030273"/>
+          <gpxx:rpt lat="45.745053291320801" lon="10.697851181030273"/>
+          <gpxx:rpt lat="45.745375156402588" lon="10.698001384735107"/>
+          <gpxx:rpt lat="45.745589733123779" lon="10.697915554046631"/>
+          <gpxx:rpt lat="45.745739936828613" lon="10.697529315948486"/>
+          <gpxx:rpt lat="45.746126174926758" lon="10.697228908538818"/>
+          <gpxx:rpt lat="45.746769905090332" lon="10.697271823883057">
+            <gpxx:Subclass>07008883CD038B0600001F000100CBA4E000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.746769905090332" lon="10.697271823883057"/>
+          <gpxx:rpt lat="45.747005939483643" lon="10.697121620178223"/>
+          <gpxx:rpt lat="45.747220516204834" lon="10.696885585784912"/>
+          <gpxx:rpt lat="45.747370719909668" lon="10.696885585784912"/>
+          <gpxx:rpt lat="45.748121738433838" lon="10.697207450866699"/>
+          <gpxx:rpt lat="45.748271942138672" lon="10.697593688964844"/>
+          <gpxx:rpt lat="45.74831485748291" lon="10.698022842407227"/>
+          <gpxx:rpt lat="45.748379230499268" lon="10.698173046112061"/>
+          <gpxx:rpt lat="45.748507976531982" lon="10.698237419128418"/>
+          <gpxx:rpt lat="45.748529434204102" lon="10.698323249816895"/>
+          <gpxx:rpt lat="45.748465061187744" lon="10.698409080505371"/>
+          <gpxx:rpt lat="45.748379230499268" lon="10.698516368865967"/>
+          <gpxx:rpt lat="45.748379230499268" lon="10.698580741882324"/>
+          <gpxx:rpt lat="45.748400688171387" lon="10.698623657226562"/>
+          <gpxx:rpt lat="45.748443603515625" lon="10.698645114898682"/>
+          <gpxx:rpt lat="45.748636722564697" lon="10.698559284210205"/>
+          <gpxx:rpt lat="45.748786926269531" lon="10.698387622833252"/>
+          <gpxx:rpt lat="45.748851299285889" lon="10.69819450378418"/>
+          <gpxx:rpt lat="45.748958587646484" lon="10.698022842407227"/>
+          <gpxx:rpt lat="45.749194622039795" lon="10.698001384735107"/>
+          <gpxx:rpt lat="45.749366283416748" lon="10.698065757751465"/>
+          <gpxx:rpt lat="45.749387741088867" lon="10.698151588439941"/>
+          <gpxx:rpt lat="45.749151706695557" lon="10.698280334472656"/>
+          <gpxx:rpt lat="45.748937129974365" lon="10.698516368865967"/>
+          <gpxx:rpt lat="45.748851299285889" lon="10.698709487915039"/>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699009895324707">
+            <gpxx:Subclass>07008883CD038B0680001F000100FCA60000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699009895324707"/>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699009895324707"/>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699009895324707"/>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699009895324707">
+            <gpxx:Subclass>07008883CD038B06000021170000C2040000</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.74882984161377" lon="10.699009895324707">
+      <ele>884.4609375</ele>
+      <time>2020-05-15T09:59:45Z</time>
+      <name>[Unclassified Road] and [Bridleway]5</name>
+      <cmt>[Unclassified Road] and [Bridleway]</cmt>
+      <desc>[Unclassified Road] and [Bridleway]</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ShapingPoint/>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>00008883CD031100D4030F2007005288B29B</gpxx:Subclass>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699009895324707">
+            <gpxx:Subclass>07008883CD038B06000021160000C2040000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699009895324707"/>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699009895324707"/>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699009895324707"/>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699009895324707">
+            <gpxx:Subclass>0B008883CD03EC4B00001F000100FCA6B000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699009895324707"/>
+          <gpxx:rpt lat="45.74882984161377" lon="10.699203014373779"/>
+          <gpxx:rpt lat="45.748615264892578" lon="10.699653625488281"/>
+          <gpxx:rpt lat="45.748250484466553" lon="10.699610710144043"/>
+          <gpxx:rpt lat="45.748014450073242" lon="10.699245929718018"/>
+          <gpxx:rpt lat="45.747714042663574" lon="10.699374675750732"/>
+          <gpxx:rpt lat="45.747349262237549" lon="10.699396133422852"/>
+          <gpxx:rpt lat="45.747048854827881" lon="10.699653625488281"/>
+          <gpxx:rpt lat="45.747091770172119" lon="10.700018405914307"/>
+          <gpxx:rpt lat="45.747134685516357" lon="10.700232982635498"/>
+          <gpxx:rpt lat="45.747156143188477" lon="10.700747966766357"/>
+          <gpxx:rpt lat="45.747241973876953" lon="10.700962543487549"/>
+          <gpxx:rpt lat="45.747306346893311" lon="10.701262950897217"/>
+          <gpxx:rpt lat="45.747435092926025" lon="10.701735019683838">
+            <gpxx:Subclass>0B008883CD03EC4B00001F000100F5A70000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.747435092926025" lon="10.701735019683838"/>
+          <gpxx:rpt lat="45.747435092926025" lon="10.701735019683838"/>
+          <gpxx:rpt lat="45.747435092926025" lon="10.701735019683838"/>
+          <gpxx:rpt lat="45.747435092926025" lon="10.701735019683838">
+            <gpxx:Subclass>0B008883CD03EC4B000021170000B0000000</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.747435092926025" lon="10.701735019683838">
+      <ele>909.84375</ele>
+      <time>2020-05-15T10:00:34Z</time>
+      <name>[Bridleway]80</name>
+      <cmt>[Bridleway]</cmt>
+      <desc>[Bridleway]</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ShapingPoint/>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>00008883CD031300D4030F2007001188319C</gpxx:Subclass>
+          <gpxx:rpt lat="45.747435092926025" lon="10.701735019683838">
+            <gpxx:Subclass>0B008883CD03EC4B000021160000B0000000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.747435092926025" lon="10.701735019683838"/>
+          <gpxx:rpt lat="45.747435092926025" lon="10.701735019683838"/>
+          <gpxx:rpt lat="45.747435092926025" lon="10.701735019683838"/>
+          <gpxx:rpt lat="45.747435092926025" lon="10.701735019683838">
+            <gpxx:Subclass>0B008883CD03EC4B00001F020100F5A78A00</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.747435092926025" lon="10.701735019683838"/>
+          <gpxx:rpt lat="45.747220516204834" lon="10.70192813873291"/>
+          <gpxx:rpt lat="45.747048854827881" lon="10.702121257781982"/>
+          <gpxx:rpt lat="45.747048854827881" lon="10.702915191650391"/>
+          <gpxx:rpt lat="45.746726989746094" lon="10.703215599060059"/>
+          <gpxx:rpt lat="45.746490955352783" lon="10.703301429748535"/>
+          <gpxx:rpt lat="45.745782852172852" lon="10.704138278961182"/>
+          <gpxx:rpt lat="45.745697021484375" lon="10.704138278961182"/>
+          <gpxx:rpt lat="45.745675563812256" lon="10.704159736633301"/>
+          <gpxx:rpt lat="45.745525360107422" lon="10.704331398010254"/>
+          <gpxx:rpt lat="45.745482444763184" lon="10.704395771026611"/>
+          <gpxx:rpt lat="45.745503902435303" lon="10.70443868637085">
+            <gpxx:Subclass>0B008883CD03EC4B80001F000100E2A80000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.745503902435303" lon="10.70443868637085"/>
+          <gpxx:rpt lat="45.745503902435303" lon="10.70443868637085"/>
+          <gpxx:rpt lat="45.745503902435303" lon="10.70443868637085"/>
+          <gpxx:rpt lat="45.745503902435303" lon="10.70443868637085">
+            <gpxx:Subclass>0B008883CD03EC4B0000211700003B010000</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.745503902435303" lon="10.70443868637085">
+      <ele>901.83203125</ele>
+      <time>2020-05-15T10:00:45Z</time>
+      <name>[Bridleway]81</name>
+      <cmt>[Bridleway]</cmt>
+      <desc>[Bridleway]</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ShapingPoint/>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>00008883CD031300D4030F200700B787AF9C</gpxx:Subclass>
+          <gpxx:rpt lat="45.745503902435303" lon="10.70443868637085">
+            <gpxx:Subclass>0B008883CD03EC4B0000211600003B010000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.745503902435303" lon="10.70443868637085"/>
+          <gpxx:rpt lat="45.745503902435303" lon="10.70443868637085"/>
+          <gpxx:rpt lat="45.745503902435303" lon="10.70443868637085"/>
+          <gpxx:rpt lat="45.745503902435303" lon="10.70443868637085">
+            <gpxx:Subclass>0B008883CD03EC4B00001F060100E2A81801</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.745503902435303" lon="10.70443868637085"/>
+          <gpxx:rpt lat="45.745589733123779" lon="10.704481601715088"/>
+          <gpxx:rpt lat="45.745718479156494" lon="10.704545974731445"/>
+          <gpxx:rpt lat="45.74582576751709" lon="10.704567432403564"/>
+          <gpxx:rpt lat="45.746040344238281" lon="10.704739093780518"/>
+          <gpxx:rpt lat="45.746297836303711" lon="10.705211162567139"/>
+          <gpxx:rpt lat="45.746726989746094" lon="10.70542573928833"/>
+          <gpxx:rpt lat="45.746898651123047" lon="10.705661773681641"/>
+          <gpxx:rpt lat="45.747156143188477" lon="10.706112384796143"/>
+          <gpxx:rpt lat="45.747220516204834" lon="10.706841945648193"/>
+          <gpxx:rpt lat="45.747478008270264" lon="10.707035064697266"/>
+          <gpxx:rpt lat="45.747542381286621" lon="10.707292556762695"/>
+          <gpxx:rpt lat="45.747778415679932" lon="10.707507133483887"/>
+          <gpxx:rpt lat="45.748229026794434" lon="10.707721710205078"/>
+          <gpxx:rpt lat="45.748271942138672" lon="10.70791482925415"/>
+          <gpxx:rpt lat="45.748014450073242" lon="10.708537101745605"/>
+          <gpxx:rpt lat="45.748379230499268" lon="10.709073543548584"/>
+          <gpxx:rpt lat="45.748722553253174" lon="10.70941686630249"/>
+          <gpxx:rpt lat="45.748701095581055" lon="10.709609985351562"/>
+          <gpxx:rpt lat="45.748250484466553" lon="10.70991039276123">
+            <gpxx:Subclass>0B008883CD03EC4B00001F00010011B00000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.748250484466553" lon="10.70991039276123"/>
+          <gpxx:rpt lat="45.748250484466553" lon="10.70991039276123"/>
+          <gpxx:rpt lat="45.748250484466553" lon="10.70991039276123"/>
+          <gpxx:rpt lat="45.748250484466553" lon="10.70991039276123">
+            <gpxx:Subclass>0B008883CD03EC4B00002117000055020000</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.748250484466553" lon="10.70991039276123">
+      <ele>942.515625</ele>
+      <time>2020-05-15T10:01:02Z</time>
+      <name>[Bridleway]82</name>
+      <cmt>[Bridleway]</cmt>
+      <desc>[Bridleway]</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ShapingPoint/>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>00008883CD031300D4030F2007003788AE9D</gpxx:Subclass>
+          <gpxx:rpt lat="45.748250484466553" lon="10.70991039276123">
+            <gpxx:Subclass>0B008883CD03EC4B00002116000055020000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.748250484466553" lon="10.70991039276123"/>
+          <gpxx:rpt lat="45.748250484466553" lon="10.70991039276123"/>
+          <gpxx:rpt lat="45.748250484466553" lon="10.70991039276123"/>
+          <gpxx:rpt lat="45.748250484466553" lon="10.70991039276123">
+            <gpxx:Subclass>0B008883CD0314AD01001F22010011B05600</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.748250484466553" lon="10.70991039276123"/>
+          <gpxx:rpt lat="45.748164653778076" lon="10.709824562072754"/>
+          <gpxx:rpt lat="45.748035907745361" lon="10.709824562072754"/>
+          <gpxx:rpt lat="45.74782133102417" lon="10.709760189056396"/>
+          <gpxx:rpt lat="45.747628211975098" lon="10.709695816040039"/>
+          <gpxx:rpt lat="45.747520923614502" lon="10.709588527679443"/>
+          <gpxx:rpt lat="45.747113227844238" lon="10.709481239318848"/>
+          <gpxx:rpt lat="45.746726989746094" lon="10.709309577941895"/>
+          <gpxx:rpt lat="45.746448040008545" lon="10.709266662597656">
+            <gpxx:Subclass>0B008883CD0326AD01001F000100DBAE8C00</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.746448040008545" lon="10.709266662597656"/>
+          <gpxx:rpt lat="45.746598243713379" lon="10.709631443023682"/>
+          <gpxx:rpt lat="45.746855735778809" lon="10.70993185043335"/>
+          <gpxx:rpt lat="45.746963024139404" lon="10.710446834564209"/>
+          <gpxx:rpt lat="45.747349262237549" lon="10.710833072662354"/>
+          <gpxx:rpt lat="45.747456550598145" lon="10.711519718170166"/>
+          <gpxx:rpt lat="45.747799873352051" lon="10.712056159973145"/>
+          <gpxx:rpt lat="45.747435092926025" lon="10.712614059448242">
+            <gpxx:Subclass>16008883CD03DEB101001F00010001B26C00</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.747435092926025" lon="10.712614059448242"/>
+          <gpxx:rpt lat="45.747349262237549" lon="10.712785720825195"/>
+          <gpxx:rpt lat="45.747199058532715" lon="10.712893009185791"/>
+          <gpxx:rpt lat="45.747156143188477" lon="10.713150501251221"/>
+          <gpxx:rpt lat="45.747199058532715" lon="10.713622570037842"/>
+          <gpxx:rpt lat="45.747199058532715" lon="10.713880062103271"/>
+          <gpxx:rpt lat="45.747156143188477" lon="10.714223384857178"/>
+          <gpxx:rpt lat="45.746941566467285" lon="10.714631080627441"/>
+          <gpxx:rpt lat="45.746791362762451" lon="10.714716911315918"/>
+          <gpxx:rpt lat="45.746490955352783" lon="10.714716911315918"/>
+          <gpxx:rpt lat="45.746233463287354" lon="10.71467399597168">
+            <gpxx:Subclass>16008883CD03F0B101001F0001003FB30000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.746233463287354" lon="10.71467399597168"/>
+          <gpxx:rpt lat="45.746233463287354" lon="10.71467399597168"/>
+          <gpxx:rpt lat="45.746233463287354" lon="10.71467399597168"/>
+          <gpxx:rpt lat="45.746233463287354" lon="10.71467399597168">
+            <gpxx:Subclass>16008883CD03F0B101002117000000000000</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.746233463287354" lon="10.71467399597168">
+      <ele>840</ele>
+      <time>2020-05-15T10:01:10Z</time>
+      <name>Croce Di Conseul (Incrocio (Storico))</name>
+      <cmt>Croce Di Conseul (Incrocio (Storico))</cmt>
+      <desc>Croce Di Conseul (Incrocio (Storico))</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ViaPoint>
+          <trp:CalculationMode>FasterTime</trp:CalculationMode>
+          <trp:ElevationMode>Standard</trp:ElevationMode>
+        </trp:ViaPoint>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>66008883CD030D00D5031200000000000000</gpxx:Subclass>
+          <gpxx:rpt lat="45.746233463287354" lon="10.71467399597168">
+            <gpxx:Subclass>16008883CD03F0B101002116000000000000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.746233463287354" lon="10.71467399597168"/>
+          <gpxx:rpt lat="45.746233463287354" lon="10.71467399597168"/>
+          <gpxx:rpt lat="45.746233463287354" lon="10.71467399597168"/>
+          <gpxx:rpt lat="45.746233463287354" lon="10.71467399597168">
+            <gpxx:Subclass>16008883CD03F0B101001F0001003FB31A00</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.746233463287354" lon="10.71467399597168"/>
+          <gpxx:rpt lat="45.746791362762451" lon="10.714716911315918">
+            <gpxx:Subclass>16008883CD03DEB181001F00010050B35200</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.746791362762451" lon="10.714716911315918"/>
+          <gpxx:rpt lat="45.746941566467285" lon="10.714631080627441"/>
+          <gpxx:rpt lat="45.747156143188477" lon="10.714223384857178"/>
+          <gpxx:rpt lat="45.747199058532715" lon="10.713880062103271"/>
+          <gpxx:rpt lat="45.747199058532715" lon="10.713622570037842"/>
+          <gpxx:rpt lat="45.747156143188477" lon="10.713150501251221"/>
+          <gpxx:rpt lat="45.747199058532715" lon="10.712893009185791"/>
+          <gpxx:rpt lat="45.747349262237549" lon="10.712785720825195"/>
+          <gpxx:rpt lat="45.747435092926025" lon="10.712614059448242">
+            <gpxx:Subclass>0B008883CD0326AD01001F06010001B29000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.747435092926025" lon="10.712614059448242"/>
+          <gpxx:rpt lat="45.74657678604126" lon="10.712592601776123"/>
+          <gpxx:rpt lat="45.746469497680664" lon="10.713472366333008"/>
+          <gpxx:rpt lat="45.74531078338623" lon="10.713214874267578"/>
+          <gpxx:rpt lat="45.744903087615967" lon="10.71342945098877">
+            <gpxx:Subclass>0B008883CD03EA6200001F00010075B20000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.744903087615967" lon="10.71342945098877"/>
+          <gpxx:rpt lat="45.744903087615967" lon="10.71342945098877"/>
+          <gpxx:rpt lat="45.744903087615967" lon="10.71342945098877"/>
+          <gpxx:rpt lat="45.744903087615967" lon="10.71342945098877">
+            <gpxx:Subclass>0B008883CD03EA6200002117000000000000</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.744903087615967" lon="10.71342945098877">
+      <ele>782.86328125</ele>
+      <time>2020-05-15T10:01:41Z</time>
+      <name>[Bridleway] and Sentiero Alpino (T2)</name>
+      <cmt>[Bridleway] and Sentiero Alpino (T2)</cmt>
+      <desc>[Bridleway] and Sentiero Alpino (T2)</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ShapingPoint/>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>00008883CD031E00D5030F2007009B87529E</gpxx:Subclass>
+          <gpxx:rpt lat="45.744903087615967" lon="10.71342945098877">
+            <gpxx:Subclass>0B008883CD03EA6200002116000000000000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.744903087615967" lon="10.71342945098877"/>
+          <gpxx:rpt lat="45.744903087615967" lon="10.71342945098877"/>
+          <gpxx:rpt lat="45.744903087615967" lon="10.71342945098877"/>
+          <gpxx:rpt lat="45.744903087615967" lon="10.71342945098877">
+            <gpxx:Subclass>0B008883CD0326AD01001F07010075B2F800</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.744903087615967" lon="10.71342945098877"/>
+          <gpxx:rpt lat="45.744559764862061" lon="10.713708400726318"/>
+          <gpxx:rpt lat="45.744559764862061" lon="10.713965892791748"/>
+          <gpxx:rpt lat="45.744452476501465" lon="10.713944435119629"/>
+          <gpxx:rpt lat="45.744431018829346" lon="10.714373588562012"/>
+          <gpxx:rpt lat="45.744602680206299" lon="10.715339183807373"/>
+          <gpxx:rpt lat="45.744795799255371" lon="10.715618133544922"/>
+          <gpxx:rpt lat="45.74507474899292" lon="10.716497898101807"/>
+          <gpxx:rpt lat="45.744860172271729" lon="10.7171630859375"/>
+          <gpxx:rpt lat="45.744688510894775" lon="10.71815013885498"/>
+          <gpxx:rpt lat="45.744602680206299" lon="10.718300342559814"/>
+          <gpxx:rpt lat="45.74458122253418" lon="10.718514919281006"/>
+          <gpxx:rpt lat="45.744516849517822" lon="10.718600749969482"/>
+          <gpxx:rpt lat="45.744516849517822" lon="10.718750953674316"/>
+          <gpxx:rpt lat="45.74458122253418" lon="10.718858242034912"/>
+          <gpxx:rpt lat="45.744559764862061" lon="10.718986988067627"/>
+          <gpxx:rpt lat="45.744538307189941" lon="10.719029903411865"/>
+          <gpxx:rpt lat="45.744409561157227" lon="10.718986988067627"/>
+          <gpxx:rpt lat="45.744366645812988" lon="10.719008445739746"/>
+          <gpxx:rpt lat="45.744109153747559" lon="10.71890115737915"/>
+          <gpxx:rpt lat="45.743980407714844" lon="10.718944072723389"/>
+          <gpxx:rpt lat="45.743765830993652" lon="10.71890115737915">
+            <gpxx:Subclass>06008883CD0380C180001F0001003FD50000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.743765830993652" lon="10.71890115737915"/>
+          <gpxx:rpt lat="45.743765830993652" lon="10.71890115737915"/>
+          <gpxx:rpt lat="45.743765830993652" lon="10.71890115737915"/>
+          <gpxx:rpt lat="45.743765830993652" lon="10.71890115737915">
+            <gpxx:Subclass>06008883CD0380C10000211700005C000000</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.743765830993652" lon="10.71890115737915">
+      <ele>669.046875</ele>
+      <time>2020-05-15T10:01:50Z</time>
+      <name>Via Pineta and Sentiero Alpino (T2)</name>
+      <cmt>Via Pineta and Sentiero Alpino (T2)</cmt>
+      <desc>Via Pineta and Sentiero Alpino (T2)</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ShapingPoint/>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>00008883CD031500DB030F2007006687519F</gpxx:Subclass>
+          <gpxx:rpt lat="45.743765830993652" lon="10.71890115737915">
+            <gpxx:Subclass>06008883CD0380C10000211600005C000000</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.743765830993652" lon="10.71890115737915"/>
+          <gpxx:rpt lat="45.743765830993652" lon="10.71890115737915"/>
+          <gpxx:rpt lat="45.743765830993652" lon="10.71890115737915"/>
+          <gpxx:rpt lat="45.743765830993652" lon="10.71890115737915">
+            <gpxx:Subclass>06008883CD0380C180001F0101003FD53C00</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.743765830993652" lon="10.71890115737915"/>
+          <gpxx:rpt lat="45.743722915649414" lon="10.718858242034912"/>
+          <gpxx:rpt lat="45.743594169616699" lon="10.718815326690674"/>
+          <gpxx:rpt lat="45.743508338928223" lon="10.718815326690674"/>
+          <gpxx:rpt lat="45.743358135223389" lon="10.71890115737915"/>
+          <gpxx:rpt lat="45.743293762207031" lon="10.719180107116699"/>
+          <gpxx:rpt lat="45.743229389190674" lon="10.719244480133057"/>
+          <gpxx:rpt lat="45.742843151092529" lon="10.719373226165771"/>
+          <gpxx:rpt lat="45.742650032043457" lon="10.719480514526367">
+            <gpxx:Subclass>06008883CD0380C180001F020100A3D51E00</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.742650032043457" lon="10.719480514526367"/>
+          <gpxx:rpt lat="45.742413997650146" lon="10.719137191772461"/>
+          <gpxx:rpt lat="45.742135047912598" lon="10.71892261505127">
+            <gpxx:Subclass>05008883CD03700600001F0601009ABCA600</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.742135047912598" lon="10.71892261505127"/>
+          <gpxx:rpt lat="45.742135047912598" lon="10.718965530395508"/>
+          <gpxx:rpt lat="45.742113590240479" lon="10.719180107116699"/>
+          <gpxx:rpt lat="45.742113590240479" lon="10.719952583312988"/>
+          <gpxx:rpt lat="45.742092132568359" lon="10.720059871673584"/>
+          <gpxx:rpt lat="45.74207067489624" lon="10.720124244689941"/>
+          <gpxx:rpt lat="45.742027759552002" lon="10.720188617706299"/>
+          <gpxx:rpt lat="45.741856098175049" lon="10.720317363739014"/>
+          <gpxx:rpt lat="45.741791725158691" lon="10.720381736755371"/>
+          <gpxx:rpt lat="45.741705894470215" lon="10.720489025115967"/>
+          <gpxx:rpt lat="45.741534233093262" lon="10.720875263214111"/>
+          <gpxx:rpt lat="45.741491317749023" lon="10.721046924591064"/>
+          <gpxx:rpt lat="45.741426944732666" lon="10.721454620361328"/>
+          <gpxx:rpt lat="45.741405487060547" lon="10.721518993377686"/>
+          <gpxx:rpt lat="45.741384029388428" lon="10.721540451049805"/>
+          <gpxx:rpt lat="45.741362571716309" lon="10.721540451049805"/>
+          <gpxx:rpt lat="45.741341114044189" lon="10.721518993377686"/>
+          <gpxx:rpt lat="45.74131965637207" lon="10.721454620361328"/>
+          <gpxx:rpt lat="45.74131965637207" lon="10.721175670623779"/>
+          <gpxx:rpt lat="45.741276741027832" lon="10.720961093902588"/>
+          <gpxx:rpt lat="45.741126537322998" lon="10.720446109771729"/>
+          <gpxx:rpt lat="45.741040706634521" lon="10.719974040985107"/>
+          <gpxx:rpt lat="45.741040706634521" lon="10.719888210296631"/>
+          <gpxx:rpt lat="45.741105079650879" lon="10.719716548919678"/>
+          <gpxx:rpt lat="45.74108362197876" lon="10.71965217590332"/>
+          <gpxx:rpt lat="45.741040706634521" lon="10.719609260559082">
+            <gpxx:Subclass>05008883CD03700600001F0601001EBE1800</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.741040706634521" lon="10.719609260559082"/>
+          <gpxx:rpt lat="45.740997791290283" lon="10.719630718231201"/>
+          <gpxx:rpt lat="45.740675926208496" lon="10.720102787017822">
+            <gpxx:Subclass>05008883CD03C74300001F0003001A990A00</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.740675926208496" lon="10.720102787017822"/>
+          <gpxx:rpt lat="45.740611553192139" lon="10.720210075378418"/>
+          <gpxx:rpt lat="45.740525722503662" lon="10.720274448394775"/>
+          <gpxx:rpt lat="45.740482807159424" lon="10.720317363739014">
+            <gpxx:Subclass>05008883CD03C74300001F0001002BC10200</gpxx:Subclass>
+          </gpxx:rpt>
+          <gpxx:rpt lat="45.740482807159424" lon="10.720317363739014"/>
+          <gpxx:rpt lat="45.740482807159424" lon="10.720317363739014"/>
+          <gpxx:rpt lat="45.740482807159424" lon="10.720317363739014"/>
+          <gpxx:rpt lat="45.740450201556087" lon="10.720354579389095">
+            <gpxx:Subclass>05008883CD03C7430000211700000D000200</gpxx:Subclass>
+          </gpxx:rpt>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+    <rtept lat="45.740450117737055" lon="10.720354663208127">
+      <ele>580.38671875</ele>
+      <time>2020-05-15T09:57:44Z</time>
+      <name>Via Ventiquattro Maggio</name>
+      <cmt>Via Ventiquattro Maggio</cmt>
+      <desc>Via Ventiquattro Maggio</desc>
+      <sym>Waypoint</sym>
+      <extensions>
+        <trp:ViaPoint>
+          <trp:CalculationMode>FasterTime</trp:CalculationMode>
+          <trp:ElevationMode>Standard</trp:ElevationMode>
+        </trp:ViaPoint>
+        <gpxx:RoutePointExtension>
+          <gpxx:Subclass>05008883CD031200D8030D200700CB86949F</gpxx:Subclass>
+        </gpxx:RoutePointExtension>
+      </extensions>
+    </rtept>
+  </rte>
+</gpx>

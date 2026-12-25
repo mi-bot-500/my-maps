@@ -1,0 +1,4810 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:geotracker="http://ilyabogdanovich.com/gpx/extensions/geotracker" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" creator="Recorded in Geo Tracker for Android from Ilya Bogdanovich">
+  <metadata>
+    <name>2 Apr 2025 17:36:46</name>
+    <author>
+      <name>Registrato da Geo Tracker per Android di Ilya Bogdanovich</name>
+      <link href="https://play.google.com/store/apps/details?id=com.ilyabogdanovich.geotracker" />
+    </author>
+    <link href="https://play.google.com/store/apps/details?id=com.ilyabogdanovich.geotracker" />
+    <time>2025-04-02T15:36:46Z</time>
+  </metadata>
+  <wpt lat="45.56396366" lon="10.56571693">
+    <ele>110</ele>
+    <time>2025-04-02T15:40:45Z</time>
+    <name>Sosta di ~2 min</name>
+    <desc>Altezza: 110 m
+Tempo dall’inizio: 00:03:58
+Distanza percorsa: 154 m</desc>
+    <extensions>
+      <geotracker:meta visited="1" />
+    </extensions>
+  </wpt>
+  <wpt lat="45.56264275" lon="10.56284772">
+    <ele>108</ele>
+    <time>2025-04-02T15:46:06Z</time>
+    <name>Sosta di ~6 min</name>
+    <desc>Altezza: 108 m
+Tempo dall’inizio: 00:09:19
+Distanza percorsa: 434 m</desc>
+    <extensions>
+      <geotracker:meta visited="1" />
+    </extensions>
+  </wpt>
+  <wpt lat="45.55514527" lon="10.56477816">
+    <ele>162</ele>
+    <time>2025-04-02T16:36:57Z</time>
+    <name>Sosta di ~2 min</name>
+    <desc>Altezza: 162 m
+Tempo dall’inizio: 01:00:10
+Distanza percorsa: 1,66 km</desc>
+    <extensions>
+      <geotracker:meta visited="1" />
+    </extensions>
+  </wpt>
+  <wpt lat="45.55654089" lon="10.56888076">
+    <ele>185</ele>
+    <time>2025-04-02T16:42:05Z</time>
+    <name>Sosta di ~2 min</name>
+    <desc>Altezza: 185 m
+Tempo dall’inizio: 01:05:18
+Distanza percorsa: 2,08 km</desc>
+    <extensions>
+      <geotracker:meta visited="1" />
+    </extensions>
+  </wpt>
+  <trk>
+    <name>2 Apr 2025 17:36:46</name>
+    <src>Registrato da Geo Tracker per Android di Ilya Bogdanovich</src>
+    <link href="https://play.google.com/store/apps/details?id=com.ilyabogdanovich.geotracker" /><type>foot</type>
+    <extensions>
+      <geotracker:meta>
+        <geotracker:length>7106.54</geotracker:length>
+        <geotracker:duration>7957849</geotracker:duration>
+        <geotracker:creationtime>2025-04-02T15:36:46Z</geotracker:creationtime>
+        <geotracker:activity>0</geotracker:activity>
+      </geotracker:meta>
+    </extensions>
+    <trkseg>
+      <trkpt lat="45.56319533" lon="10.56433291">
+        <ele>111</ele>
+        <time>2025-04-02T15:36:51Z</time>
+        <extensions>
+          <geotracker:meta c="1.42" s="1.03" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56321" lon="10.56446711">
+        <ele>111</ele>
+        <time>2025-04-02T15:36:59Z</time>
+        <extensions>
+          <geotracker:meta c="1.27" s="1.04" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56325392" lon="10.56458646">
+        <ele>109</ele>
+        <time>2025-04-02T15:37:07Z</time>
+        <extensions>
+          <geotracker:meta c="0.91" s="1.06" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56331364" lon="10.56469635">
+        <ele>111</ele>
+        <time>2025-04-02T15:37:14Z</time>
+        <extensions>
+          <geotracker:meta c="0.77" s="1.76" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56336477" lon="10.56481361">
+        <ele>110</ele>
+        <time>2025-04-02T15:37:22Z</time>
+        <extensions>
+          <geotracker:meta c="0.95" s="1.71" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5634066" lon="10.56492895">
+        <ele>110</ele>
+        <time>2025-04-02T15:37:31Z</time>
+        <extensions>
+          <geotracker:meta c="0.57" s="0.5" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5634765" lon="10.56501755">
+        <ele>111</ele>
+        <time>2025-04-02T15:37:39Z</time>
+        <extensions>
+          <geotracker:meta c="0.95" s="1.16" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56352922" lon="10.56512609">
+        <ele>110</ele>
+        <time>2025-04-02T15:37:48Z</time>
+        <extensions>
+          <geotracker:meta c="0.84" s="0.98" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56359678" lon="10.56523003">
+        <ele>107</ele>
+        <time>2025-04-02T15:37:59Z</time>
+        <extensions>
+          <geotracker:meta c="0.78" s="0.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56366103" lon="10.56532072">
+        <ele>107</ele>
+        <time>2025-04-02T15:38:07Z</time>
+        <extensions>
+          <geotracker:meta c="1" s="0.93" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56374258" lon="10.56540437">
+        <ele>106</ele>
+        <time>2025-04-02T15:38:14Z</time>
+        <extensions>
+          <geotracker:meta c="0.64" s="0.81" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56381328" lon="10.56548492">
+        <ele>106</ele>
+        <time>2025-04-02T15:38:20Z</time>
+        <extensions>
+          <geotracker:meta c="0.77" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56389124" lon="10.56556673">
+        <ele>108</ele>
+        <time>2025-04-02T15:38:27Z</time>
+        <extensions>
+          <geotracker:meta c="0.62" s="1.71" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56395586" lon="10.56566647">
+        <ele>108</ele>
+        <time>2025-04-02T15:38:35Z</time>
+        <extensions>
+          <geotracker:meta c="0.89" s="1.18" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56400934" lon="10.5657751">
+        <ele>107</ele>
+        <time>2025-04-02T15:38:44Z</time>
+        <extensions>
+          <geotracker:meta c="0.94" s="1.41" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56396366" lon="10.56571693">
+        <ele>110</ele>
+        <time>2025-04-02T15:40:45Z</time>
+        <extensions>
+          <geotracker:meta c="4.01" s="1.78" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56384694" lon="10.56556706">
+        <ele>112</ele>
+        <time>2025-04-02T15:40:57Z</time>
+        <extensions>
+          <geotracker:meta c="3.83" s="1.57" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56376727" lon="10.56548257">
+        <ele>113</ele>
+        <time>2025-04-02T15:41:04Z</time>
+        <extensions>
+          <geotracker:meta c="3.84" s="1.6" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56369476" lon="10.56538928">
+        <ele>112</ele>
+        <time>2025-04-02T15:41:12Z</time>
+        <extensions>
+          <geotracker:meta c="3.74" s="1.48" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56362897" lon="10.56530027">
+        <ele>110</ele>
+        <time>2025-04-02T15:41:18Z</time>
+        <extensions>
+          <geotracker:meta c="3.81" s="0.96" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56355919" lon="10.56521343">
+        <ele>109</ele>
+        <time>2025-04-02T15:41:28Z</time>
+        <extensions>
+          <geotracker:meta c="4.28" s="0.69" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5635063" lon="10.56510908">
+        <ele>109</ele>
+        <time>2025-04-02T15:41:38Z</time>
+        <extensions>
+          <geotracker:meta c="3.93" s="1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5634449" lon="10.5649955">
+        <ele>109</ele>
+        <time>2025-04-02T15:41:49Z</time>
+        <extensions>
+          <geotracker:meta c="4.1" s="1.03" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56338204" lon="10.56489601">
+        <ele>108</ele>
+        <time>2025-04-02T15:41:57Z</time>
+        <extensions>
+          <geotracker:meta c="4.01" s="1.01" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56332734" lon="10.5647769">
+        <ele>108</ele>
+        <time>2025-04-02T15:42:05Z</time>
+        <extensions>
+          <geotracker:meta c="4.35" s="1.21" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56327462" lon="10.56465629">
+        <ele>107</ele>
+        <time>2025-04-02T15:42:13Z</time>
+        <extensions>
+          <geotracker:meta c="4.22" s="1.42" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5632211" lon="10.56455327">
+        <ele>107</ele>
+        <time>2025-04-02T15:42:20Z</time>
+        <extensions>
+          <geotracker:meta c="4.36" s="1.37" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56321679" lon="10.56441321">
+        <ele>108</ele>
+        <time>2025-04-02T15:42:27Z</time>
+        <extensions>
+          <geotracker:meta c="4.6" s="1.12" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56318485" lon="10.56427684">
+        <ele>109</ele>
+        <time>2025-04-02T15:42:34Z</time>
+        <extensions>
+          <geotracker:meta c="4.42" s="1.56" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56315707" lon="10.56415329">
+        <ele>109</ele>
+        <time>2025-04-02T15:42:42Z</time>
+        <extensions>
+          <geotracker:meta c="4.34" s="1.41" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56313251" lon="10.56401767">
+        <ele>109</ele>
+        <time>2025-04-02T15:42:49Z</time>
+        <extensions>
+          <geotracker:meta c="4.26" s="1.67" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56307534" lon="10.56390208">
+        <ele>109</ele>
+        <time>2025-04-02T15:42:58Z</time>
+        <extensions>
+          <geotracker:meta c="3.76" s="1.56" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5629896" lon="10.56382782">
+        <ele>109</ele>
+        <time>2025-04-02T15:43:05Z</time>
+        <extensions>
+          <geotracker:meta c="3.81" s="1.55" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56292782" lon="10.56371734">
+        <ele>110</ele>
+        <time>2025-04-02T15:43:13Z</time>
+        <extensions>
+          <geotracker:meta c="3.95" s="1.38" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5628598" lon="10.56362581">
+        <ele>112</ele>
+        <time>2025-04-02T15:43:20Z</time>
+        <extensions>
+          <geotracker:meta c="4.05" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56278835" lon="10.56353445">
+        <ele>110</ele>
+        <time>2025-04-02T15:43:27Z</time>
+        <extensions>
+          <geotracker:meta c="4.19" s="1.39" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56272812" lon="10.56342473">
+        <ele>111</ele>
+        <time>2025-04-02T15:43:35Z</time>
+        <extensions>
+          <geotracker:meta c="3.98" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56266828" lon="10.56331057">
+        <ele>110</ele>
+        <time>2025-04-02T15:43:43Z</time>
+        <extensions>
+          <geotracker:meta c="4.03" s="0.92" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56265034" lon="10.56318493">
+        <ele>109</ele>
+        <time>2025-04-02T15:43:50Z</time>
+        <extensions>
+          <geotracker:meta c="4.26" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5626477" lon="10.56304512">
+        <ele>109</ele>
+        <time>2025-04-02T15:43:57Z</time>
+        <extensions>
+          <geotracker:meta c="4.8" s="1.43" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56263986" lon="10.56290606">
+        <ele>110</ele>
+        <time>2025-04-02T15:44:05Z</time>
+        <extensions>
+          <geotracker:meta c="4.47" s="1.37" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56264275" lon="10.56284772">
+        <ele>108</ele>
+        <time>2025-04-02T15:46:06Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56263504" lon="10.56285778">
+        <ele>107</ele>
+        <time>2025-04-02T15:50:10Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56263399" lon="10.56285175">
+        <ele>106</ele>
+        <time>2025-04-02T15:52:11Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56263378" lon="10.56284848">
+        <ele>106</ele>
+        <time>2025-04-02T15:54:12Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56263378" lon="10.56284848">
+        <ele>106</ele>
+        <time>2025-04-02T15:56:13Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56263378" lon="10.56284848">
+        <ele>106</ele>
+        <time>2025-04-02T15:58:14Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56263269" lon="10.5628432">
+        <ele>108</ele>
+        <time>2025-04-02T16:00:15Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56263508" lon="10.56284219">
+        <ele>109</ele>
+        <time>2025-04-02T16:02:16Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56262896" lon="10.56285175">
+        <ele>108</ele>
+        <time>2025-04-02T16:04:17Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56262896" lon="10.56285175">
+        <ele>108</ele>
+        <time>2025-04-02T16:06:18Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56262813" lon="10.5628546">
+        <ele>108</ele>
+        <time>2025-04-02T16:08:19Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56262813" lon="10.56284814">
+        <ele>107</ele>
+        <time>2025-04-02T16:10:20Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56262092" lon="10.56285518">
+        <ele>106</ele>
+        <time>2025-04-02T16:12:21Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56261731" lon="10.56285619">
+        <ele>106</ele>
+        <time>2025-04-02T16:14:22Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56261731" lon="10.56285619">
+        <ele>106</ele>
+        <time>2025-04-02T16:16:23Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56261119" lon="10.56285962">
+        <ele>105</ele>
+        <time>2025-04-02T16:18:24Z</time>
+        <extensions>
+          <geotracker:meta s="0" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56252834" lon="10.56292417">
+        <ele>106</ele>
+        <time>2025-04-02T16:19:04Z</time>
+        <extensions>
+          <geotracker:meta c="3.06" s="0.86" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56243802" lon="10.56289542">
+        <ele>107</ele>
+        <time>2025-04-02T16:19:13Z</time>
+        <extensions>
+          <geotracker:meta c="3.76" s="0.86" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56239025" lon="10.56277379">
+        <ele>112</ele>
+        <time>2025-04-02T16:19:22Z</time>
+        <extensions>
+          <geotracker:meta c="4.58" s="1.01" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56235622" lon="10.5626417">
+        <ele>108</ele>
+        <time>2025-04-02T16:19:30Z</time>
+        <extensions>
+          <geotracker:meta c="4.37" s="1.46" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56231213" lon="10.56250809">
+        <ele>108</ele>
+        <time>2025-04-02T16:19:38Z</time>
+        <extensions>
+          <geotracker:meta c="3.99" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56224599" lon="10.56239669">
+        <ele>112</ele>
+        <time>2025-04-02T16:19:47Z</time>
+        <extensions>
+          <geotracker:meta c="4.15" s="1.1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56218263" lon="10.56229862">
+        <ele>113</ele>
+        <time>2025-04-02T16:19:55Z</time>
+        <extensions>
+          <geotracker:meta c="3.67" s="0.88" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56211641" lon="10.56220693">
+        <ele>112</ele>
+        <time>2025-04-02T16:20:02Z</time>
+        <extensions>
+          <geotracker:meta c="4.02" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56203993" lon="10.56212948">
+        <ele>113</ele>
+        <time>2025-04-02T16:20:10Z</time>
+        <extensions>
+          <geotracker:meta c="3.78" s="1.22" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56197974" lon="10.56202797">
+        <ele>114</ele>
+        <time>2025-04-02T16:20:18Z</time>
+        <extensions>
+          <geotracker:meta c="4.09" s="1.23" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56191378" lon="10.56193745">
+        <ele>114</ele>
+        <time>2025-04-02T16:20:25Z</time>
+        <extensions>
+          <geotracker:meta c="3.93" s="1.25" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56183025" lon="10.5618574">
+        <ele>114</ele>
+        <time>2025-04-02T16:20:33Z</time>
+        <extensions>
+          <geotracker:meta c="3.61" s="1.33" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56175649" lon="10.56176495">
+        <ele>113</ele>
+        <time>2025-04-02T16:20:40Z</time>
+        <extensions>
+          <geotracker:meta c="3.78" s="1.44" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56167326" lon="10.56170552">
+        <ele>113</ele>
+        <time>2025-04-02T16:20:50Z</time>
+        <extensions>
+          <geotracker:meta c="3.62" s="1.21" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56160503" lon="10.56161231">
+        <ele>115</ele>
+        <time>2025-04-02T16:20:58Z</time>
+        <extensions>
+          <geotracker:meta c="4.13" s="1.11" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56152997" lon="10.56153201">
+        <ele>115</ele>
+        <time>2025-04-02T16:21:06Z</time>
+        <extensions>
+          <geotracker:meta c="3.9" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56146074" lon="10.56144761">
+        <ele>112</ele>
+        <time>2025-04-02T16:21:14Z</time>
+        <extensions>
+          <geotracker:meta c="3.83" s="1.07" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56137612" lon="10.56137217">
+        <ele>111</ele>
+        <time>2025-04-02T16:21:22Z</time>
+        <extensions>
+          <geotracker:meta c="3.93" s="1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56130391" lon="10.56128249">
+        <ele>109</ele>
+        <time>2025-04-02T16:21:30Z</time>
+        <extensions>
+          <geotracker:meta c="4.36" s="1.15" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56123744" lon="10.56117537">
+        <ele>108</ele>
+        <time>2025-04-02T16:22:01Z</time>
+        <extensions>
+          <geotracker:meta c="3.77" s="1.06" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56114683" lon="10.56112591">
+        <ele>110</ele>
+        <time>2025-04-02T16:22:08Z</time>
+        <extensions>
+          <geotracker:meta c="3.44" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56105174" lon="10.56108166">
+        <ele>109</ele>
+        <time>2025-04-02T16:22:16Z</time>
+        <extensions>
+          <geotracker:meta c="3.49" s="1.89" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56096608" lon="10.56100748">
+        <ele>111</ele>
+        <time>2025-04-02T16:22:24Z</time>
+        <extensions>
+          <geotracker:meta c="3.49" s="1.59" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56088511" lon="10.56092659">
+        <ele>112</ele>
+        <time>2025-04-02T16:22:32Z</time>
+        <extensions>
+          <geotracker:meta c="3.71" s="0.93" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56080163" lon="10.56086984">
+        <ele>109</ele>
+        <time>2025-04-02T16:22:42Z</time>
+        <extensions>
+          <geotracker:meta c="3.24" s="1.84" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56072937" lon="10.56079231">
+        <ele>110</ele>
+        <time>2025-04-02T16:22:49Z</time>
+        <extensions>
+          <geotracker:meta c="4.18" s="1.28" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56064698" lon="10.56071201">
+        <ele>113</ele>
+        <time>2025-04-02T16:22:58Z</time>
+        <extensions>
+          <geotracker:meta c="3.83" s="1.11" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5605552" lon="10.56068217">
+        <ele>113</ele>
+        <time>2025-04-02T16:23:06Z</time>
+        <extensions>
+          <geotracker:meta c="3.2" s="1.15" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56060306" lon="10.56079558">
+        <ele>109</ele>
+        <time>2025-04-02T16:23:15Z</time>
+        <extensions>
+          <geotracker:meta c="0.93" s="1.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56066043" lon="10.56089516">
+        <ele>109</ele>
+        <time>2025-04-02T16:23:22Z</time>
+        <extensions>
+          <geotracker:meta c="0.86" s="1.44" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56071764" lon="10.561012">
+        <ele>111</ele>
+        <time>2025-04-02T16:23:31Z</time>
+        <extensions>
+          <geotracker:meta c="1.02" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56078939" lon="10.56110278">
+        <ele>113</ele>
+        <time>2025-04-02T16:23:39Z</time>
+        <extensions>
+          <geotracker:meta c="1.07" s="1.75" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5608396" lon="10.56122934">
+        <ele>113</ele>
+        <time>2025-04-02T16:23:48Z</time>
+        <extensions>
+          <geotracker:meta c="1.17" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56089341" lon="10.56134443">
+        <ele>114</ele>
+        <time>2025-04-02T16:23:56Z</time>
+        <extensions>
+          <geotracker:meta c="1.78" s="1.74" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5609235" lon="10.56146991">
+        <ele>116</ele>
+        <time>2025-04-02T16:24:07Z</time>
+        <extensions>
+          <geotracker:meta c="0.71" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5609577" lon="10.56160351">
+        <ele>121</ele>
+        <time>2025-04-02T16:24:16Z</time>
+        <extensions>
+          <geotracker:meta c="0.97" s="1.2" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56098251" lon="10.56172949">
+        <ele>122</ele>
+        <time>2025-04-02T16:24:46Z</time>
+        <extensions>
+          <geotracker:meta c="1.42" s="1.08" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56100111" lon="10.5618595">
+        <ele>122</ele>
+        <time>2025-04-02T16:24:55Z</time>
+        <extensions>
+          <geotracker:meta c="1.58" s="1.05" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56103577" lon="10.5619786">
+        <ele>126</ele>
+        <time>2025-04-02T16:25:04Z</time>
+        <extensions>
+          <geotracker:meta c="1.21" s="0.94" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56098531" lon="10.56208824">
+        <ele>125</ele>
+        <time>2025-04-02T16:25:24Z</time>
+        <extensions>
+          <geotracker:meta c="2.06" s="1.37" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56094822" lon="10.56220827">
+        <ele>126</ele>
+        <time>2025-04-02T16:25:32Z</time>
+        <extensions>
+          <geotracker:meta c="2.08" s="1.07" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5608989" lon="10.56231908">
+        <ele>127</ele>
+        <time>2025-04-02T16:25:39Z</time>
+        <extensions>
+          <geotracker:meta c="1.63" s="2.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56085871" lon="10.56243575">
+        <ele>124</ele>
+        <time>2025-04-02T16:25:46Z</time>
+        <extensions>
+          <geotracker:meta c="1.93" s="1.13" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56080569" lon="10.56254421">
+        <ele>122</ele>
+        <time>2025-04-02T16:25:54Z</time>
+        <extensions>
+          <geotracker:meta c="2.34" s="0.67" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56073872" lon="10.56263667">
+        <ele>121</ele>
+        <time>2025-04-02T16:26:01Z</time>
+        <extensions>
+          <geotracker:meta c="2.4" s="1.96" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56069819" lon="10.56275728">
+        <ele>123</ele>
+        <time>2025-04-02T16:26:09Z</time>
+        <extensions>
+          <geotracker:meta c="2.12" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5606404" lon="10.56287589">
+        <ele>125</ele>
+        <time>2025-04-02T16:26:17Z</time>
+        <extensions>
+          <geotracker:meta c="2.2" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56055641" lon="10.56294043">
+        <ele>125</ele>
+        <time>2025-04-02T16:26:24Z</time>
+        <extensions>
+          <geotracker:meta c="2.82" s="0.79" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56048776" lon="10.56302835">
+        <ele>125</ele>
+        <time>2025-04-02T16:26:31Z</time>
+        <extensions>
+          <geotracker:meta c="2.57" s="1.25" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56040084" lon="10.56309843">
+        <ele>126</ele>
+        <time>2025-04-02T16:26:39Z</time>
+        <extensions>
+          <geotracker:meta c="3.1" s="1.33" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56030869" lon="10.56308837">
+        <ele>125</ele>
+        <time>2025-04-02T16:26:46Z</time>
+        <extensions>
+          <geotracker:meta c="3.46" s="1.24" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56021787" lon="10.56304654">
+        <ele>124</ele>
+        <time>2025-04-02T16:26:54Z</time>
+        <extensions>
+          <geotracker:meta c="3.72" s="0.99" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56011666" lon="10.56303464">
+        <ele>123</ele>
+        <time>2025-04-02T16:27:01Z</time>
+        <extensions>
+          <geotracker:meta c="3.6" s="0.91" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56003757" lon="10.56310379">
+        <ele>123</ele>
+        <time>2025-04-02T16:27:09Z</time>
+        <extensions>
+          <geotracker:meta c="2.47" s="0.87" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55996788" lon="10.56319926">
+        <ele>125</ele>
+        <time>2025-04-02T16:27:16Z</time>
+        <extensions>
+          <geotracker:meta c="2.44" s="1.24" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55993007" lon="10.56332373">
+        <ele>126</ele>
+        <time>2025-04-02T16:27:23Z</time>
+        <extensions>
+          <geotracker:meta c="1.98" s="1.16" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55987195" lon="10.5634456">
+        <ele>127</ele>
+        <time>2025-04-02T16:27:30Z</time>
+        <extensions>
+          <geotracker:meta c="2.49" s="1.89" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55981985" lon="10.56356479">
+        <ele>127</ele>
+        <time>2025-04-02T16:27:39Z</time>
+        <extensions>
+          <geotracker:meta c="2.3" s="1.64" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55972233" lon="10.56355876">
+        <ele>123</ele>
+        <time>2025-04-02T16:27:48Z</time>
+        <extensions>
+          <geotracker:meta c="3.48" s="1.08" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5596274" lon="10.56351509">
+        <ele>125</ele>
+        <time>2025-04-02T16:27:57Z</time>
+        <extensions>
+          <geotracker:meta c="3.53" s="1.17" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55953969" lon="10.56347854">
+        <ele>127</ele>
+        <time>2025-04-02T16:28:04Z</time>
+        <extensions>
+          <geotracker:meta c="2.89" s="1.71" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55945126" lon="10.5634213">
+        <ele>125</ele>
+        <time>2025-04-02T16:28:12Z</time>
+        <extensions>
+          <geotracker:meta c="3.42" s="1.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55936082" lon="10.56344057">
+        <ele>125</ele>
+        <time>2025-04-02T16:28:20Z</time>
+        <extensions>
+          <geotracker:meta c="2.94" s="1.13" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55929163" lon="10.56353822">
+        <ele>126</ele>
+        <time>2025-04-02T16:28:28Z</time>
+        <extensions>
+          <geotracker:meta c="2.35" s="1.27" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55921539" lon="10.56362548">
+        <ele>127</ele>
+        <time>2025-04-02T16:28:36Z</time>
+        <extensions>
+          <geotracker:meta c="2.38" s="1.38" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5591599" lon="10.56374241">
+        <ele>127</ele>
+        <time>2025-04-02T16:28:43Z</time>
+        <extensions>
+          <geotracker:meta c="2.36" s="1.79" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55909503" lon="10.56383595">
+        <ele>128</ele>
+        <time>2025-04-02T16:28:50Z</time>
+        <extensions>
+          <geotracker:meta c="2.43" s="1.43" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55902454" lon="10.56392773">
+        <ele>127</ele>
+        <time>2025-04-02T16:28:57Z</time>
+        <extensions>
+          <geotracker:meta c="2.71" s="1.41" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55895325" lon="10.56400619">
+        <ele>126</ele>
+        <time>2025-04-02T16:29:04Z</time>
+        <extensions>
+          <geotracker:meta c="2.25" s="2.29" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5588753" lon="10.56408757">
+        <ele>129</ele>
+        <time>2025-04-02T16:29:12Z</time>
+        <extensions>
+          <geotracker:meta c="2.62" s="1.35" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55880736" lon="10.5641719">
+        <ele>128</ele>
+        <time>2025-04-02T16:29:18Z</time>
+        <extensions>
+          <geotracker:meta c="3.1" s="1.02" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55874894" lon="10.56427147">
+        <ele>131</ele>
+        <time>2025-04-02T16:29:26Z</time>
+        <extensions>
+          <geotracker:meta c="2.64" s="1.23" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55867061" lon="10.5643485">
+        <ele>130</ele>
+        <time>2025-04-02T16:29:33Z</time>
+        <extensions>
+          <geotracker:meta c="2.51" s="1.67" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55858059" lon="10.56441405">
+        <ele>129</ele>
+        <time>2025-04-02T16:29:40Z</time>
+        <extensions>
+          <geotracker:meta c="2.85" s="1.2" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55848629" lon="10.56446962">
+        <ele>130</ele>
+        <time>2025-04-02T16:29:49Z</time>
+        <extensions>
+          <geotracker:meta c="2.78" s="1.44" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5583992" lon="10.56451195">
+        <ele>131</ele>
+        <time>2025-04-02T16:29:56Z</time>
+        <extensions>
+          <geotracker:meta c="2.88" s="1.51" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55830671" lon="10.56452318">
+        <ele>128</ele>
+        <time>2025-04-02T16:30:03Z</time>
+        <extensions>
+          <geotracker:meta c="3.02" s="1.69" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55820885" lon="10.56456383">
+        <ele>130</ele>
+        <time>2025-04-02T16:30:11Z</time>
+        <extensions>
+          <geotracker:meta c="2.91" s="0.99" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55810982" lon="10.56458353">
+        <ele>129</ele>
+        <time>2025-04-02T16:30:18Z</time>
+        <extensions>
+          <geotracker:meta c="3.01" s="1.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55801665" lon="10.56460239">
+        <ele>131</ele>
+        <time>2025-04-02T16:30:25Z</time>
+        <extensions>
+          <geotracker:meta c="3.21" s="1.79" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55791381" lon="10.56461999">
+        <ele>134</ele>
+        <time>2025-04-02T16:30:33Z</time>
+        <extensions>
+          <geotracker:meta c="3" s="1.7" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55781955" lon="10.56464933">
+        <ele>132</ele>
+        <time>2025-04-02T16:30:40Z</time>
+        <extensions>
+          <geotracker:meta c="2.98" s="1.92" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5577178" lon="10.56465922">
+        <ele>136</ele>
+        <time>2025-04-02T16:30:49Z</time>
+        <extensions>
+          <geotracker:meta c="3.14" s="1.35" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55762518" lon="10.56466492">
+        <ele>137</ele>
+        <time>2025-04-02T16:30:56Z</time>
+        <extensions>
+          <geotracker:meta c="3.51" s="1.55" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55752786" lon="10.56463826">
+        <ele>137</ele>
+        <time>2025-04-02T16:31:03Z</time>
+        <extensions>
+          <geotracker:meta c="3.35" s="3" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55742896" lon="10.56460658">
+        <ele>136</ele>
+        <time>2025-04-02T16:31:11Z</time>
+        <extensions>
+          <geotracker:meta c="3.55" s="1.46" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55733345" lon="10.56457984">
+        <ele>138</ele>
+        <time>2025-04-02T16:31:20Z</time>
+        <extensions>
+          <geotracker:meta c="3.34" s="0.61" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55724053" lon="10.56461991">
+        <ele>140</ele>
+        <time>2025-04-02T16:31:28Z</time>
+        <extensions>
+          <geotracker:meta c="2.75" s="1.1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55715743" lon="10.56468906">
+        <ele>139</ele>
+        <time>2025-04-02T16:31:35Z</time>
+        <extensions>
+          <geotracker:meta c="2.93" s="1.63" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55708551" lon="10.56476718">
+        <ele>139</ele>
+        <time>2025-04-02T16:31:43Z</time>
+        <extensions>
+          <geotracker:meta c="2.79" s="1.47" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55700358" lon="10.56484748">
+        <ele>140</ele>
+        <time>2025-04-02T16:31:51Z</time>
+        <extensions>
+          <geotracker:meta c="2.77" s="1.47" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55692667" lon="10.56492895">
+        <ele>142</ele>
+        <time>2025-04-02T16:31:58Z</time>
+        <extensions>
+          <geotracker:meta c="2.39" s="1.77" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55685693" lon="10.5650131">
+        <ele>143</ele>
+        <time>2025-04-02T16:32:05Z</time>
+        <extensions>
+          <geotracker:meta c="2.5" s="1.38" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55678397" lon="10.56510027">
+        <ele>144</ele>
+        <time>2025-04-02T16:32:12Z</time>
+        <extensions>
+          <geotracker:meta c="2.31" s="1.17" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55672111" lon="10.56519625">
+        <ele>143</ele>
+        <time>2025-04-02T16:32:21Z</time>
+        <extensions>
+          <geotracker:meta c="2.45" s="0.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55665958" lon="10.5653001">
+        <ele>143</ele>
+        <time>2025-04-02T16:32:30Z</time>
+        <extensions>
+          <geotracker:meta c="2.67" s="0.81" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5565696" lon="10.56532139">
+        <ele>142</ele>
+        <time>2025-04-02T16:32:37Z</time>
+        <extensions>
+          <geotracker:meta c="2.97" s="1.32" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55646885" lon="10.56531175">
+        <ele>143</ele>
+        <time>2025-04-02T16:32:46Z</time>
+        <extensions>
+          <geotracker:meta c="3.2" s="1.24" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55636726" lon="10.56528493">
+        <ele>147</ele>
+        <time>2025-04-02T16:32:54Z</time>
+        <extensions>
+          <geotracker:meta c="3.5" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55628085" lon="10.56522944">
+        <ele>149</ele>
+        <time>2025-04-02T16:33:02Z</time>
+        <extensions>
+          <geotracker:meta c="3.65" s="0.9" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55621056" lon="10.56514872">
+        <ele>149</ele>
+        <time>2025-04-02T16:33:08Z</time>
+        <extensions>
+          <geotracker:meta c="4.09" s="1.39" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55614242" lon="10.56504018">
+        <ele>152</ele>
+        <time>2025-04-02T16:33:15Z</time>
+        <extensions>
+          <geotracker:meta c="3.98" s="1.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55607553" lon="10.56494982">
+        <ele>152</ele>
+        <time>2025-04-02T16:33:25Z</time>
+        <extensions>
+          <geotracker:meta c="3.82" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55599976" lon="10.56485938">
+        <ele>155</ele>
+        <time>2025-04-02T16:33:32Z</time>
+        <extensions>
+          <geotracker:meta c="3.89" s="1.65" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55591887" lon="10.5647878">
+        <ele>154</ele>
+        <time>2025-04-02T16:33:38Z</time>
+        <extensions>
+          <geotracker:meta c="3.65" s="1.2" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5558392" lon="10.56470884">
+        <ele>154</ele>
+        <time>2025-04-02T16:33:47Z</time>
+        <extensions>
+          <geotracker:meta c="3.75" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55575388" lon="10.56465075">
+        <ele>155</ele>
+        <time>2025-04-02T16:33:55Z</time>
+        <extensions>
+          <geotracker:meta c="3.67" s="1.39" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55565903" lon="10.56463198">
+        <ele>156</ele>
+        <time>2025-04-02T16:34:03Z</time>
+        <extensions>
+          <geotracker:meta c="3.19" s="1.18" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55556319" lon="10.56458311">
+        <ele>153</ele>
+        <time>2025-04-02T16:34:34Z</time>
+        <extensions>
+          <geotracker:meta c="3.49" s="1.19" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55546319" lon="10.56455621">
+        <ele>157</ele>
+        <time>2025-04-02T16:34:43Z</time>
+        <extensions>
+          <geotracker:meta c="3.3" s="1.17" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55536831" lon="10.56454858">
+        <ele>158</ele>
+        <time>2025-04-02T16:34:52Z</time>
+        <extensions>
+          <geotracker:meta c="3.08" s="0.72" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55527426" lon="10.5645847">
+        <ele>161</ele>
+        <time>2025-04-02T16:35:01Z</time>
+        <extensions>
+          <geotracker:meta c="3.06" s="0.83" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55519732" lon="10.56466576">
+        <ele>161</ele>
+        <time>2025-04-02T16:35:09Z</time>
+        <extensions>
+          <geotracker:meta c="2.44" s="1.63" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55514527" lon="10.56477816">
+        <ele>162</ele>
+        <time>2025-04-02T16:36:57Z</time>
+        <extensions>
+          <geotracker:meta c="1.75" s="0.83" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55506736" lon="10.56497455">
+        <ele>164</ele>
+        <time>2025-04-02T16:37:09Z</time>
+        <extensions>
+          <geotracker:meta c="1.97" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55502335" lon="10.56508695">
+        <ele>166</ele>
+        <time>2025-04-02T16:37:17Z</time>
+        <extensions>
+          <geotracker:meta c="2.33" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55497926" lon="10.56520035">
+        <ele>166</ele>
+        <time>2025-04-02T16:37:25Z</time>
+        <extensions>
+          <geotracker:meta c="2.1" s="1.23" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55497075" lon="10.56533748">
+        <ele>167</ele>
+        <time>2025-04-02T16:37:34Z</time>
+        <extensions>
+          <geotracker:meta c="1.65" s="1.29" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55494565" lon="10.56547461">
+        <ele>167</ele>
+        <time>2025-04-02T16:37:42Z</time>
+        <extensions>
+          <geotracker:meta c="1.82" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55493534" lon="10.5656114">
+        <ele>168</ele>
+        <time>2025-04-02T16:37:50Z</time>
+        <extensions>
+          <geotracker:meta c="2.13" s="1.78" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55489666" lon="10.56572808">
+        <ele>167</ele>
+        <time>2025-04-02T16:37:56Z</time>
+        <extensions>
+          <geotracker:meta c="2.15" s="2.12" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55488388" lon="10.56586077">
+        <ele>167</ele>
+        <time>2025-04-02T16:38:03Z</time>
+        <extensions>
+          <geotracker:meta c="1.94" s="1.51" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55484993" lon="10.56598364">
+        <ele>170</ele>
+        <time>2025-04-02T16:38:12Z</time>
+        <extensions>
+          <geotracker:meta c="3.02" s="0.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55479117" lon="10.56609588">
+        <ele>171</ele>
+        <time>2025-04-02T16:38:28Z</time>
+        <extensions>
+          <geotracker:meta c="2.44" s="0.72" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55476125" lon="10.56621783">
+        <ele>170</ele>
+        <time>2025-04-02T16:38:36Z</time>
+        <extensions>
+          <geotracker:meta c="1.74" s="1.78" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55477797" lon="10.56635991">
+        <ele>169</ele>
+        <time>2025-04-02T16:38:44Z</time>
+        <extensions>
+          <geotracker:meta c="1.01" s="2.01" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55483103" lon="10.56647147">
+        <ele>167</ele>
+        <time>2025-04-02T16:38:50Z</time>
+        <extensions>
+          <geotracker:meta c="0.7" s="1.07" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55488547" lon="10.56657918">
+        <ele>168</ele>
+        <time>2025-04-02T16:38:58Z</time>
+        <extensions>
+          <geotracker:meta c="0.79" s="1.49" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55495169" lon="10.56667473">
+        <ele>166</ele>
+        <time>2025-04-02T16:39:05Z</time>
+        <extensions>
+          <geotracker:meta c="0.97" s="1.52" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55501413" lon="10.56676878">
+        <ele>167</ele>
+        <time>2025-04-02T16:39:12Z</time>
+        <extensions>
+          <geotracker:meta c="0.72" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55508399" lon="10.56685167">
+        <ele>168</ele>
+        <time>2025-04-02T16:39:19Z</time>
+        <extensions>
+          <geotracker:meta c="0.62" s="1.21" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55515214" lon="10.56694329">
+        <ele>169</ele>
+        <time>2025-04-02T16:39:26Z</time>
+        <extensions>
+          <geotracker:meta c="0.65" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5552215" lon="10.56703264">
+        <ele>168</ele>
+        <time>2025-04-02T16:39:33Z</time>
+        <extensions>
+          <geotracker:meta c="0.64" s="1.6" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55529228" lon="10.567123">
+        <ele>170</ele>
+        <time>2025-04-02T16:39:40Z</time>
+        <extensions>
+          <geotracker:meta c="0.86" s="2.72" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55537807" lon="10.56720187">
+        <ele>170</ele>
+        <time>2025-04-02T16:39:48Z</time>
+        <extensions>
+          <geotracker:meta c="0.29" s="2.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55546382" lon="10.56724219">
+        <ele>171</ele>
+        <time>2025-04-02T16:39:55Z</time>
+        <extensions>
+          <geotracker:meta c="0.38" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55555149" lon="10.56727982">
+        <ele>173</ele>
+        <time>2025-04-02T16:40:02Z</time>
+        <extensions>
+          <geotracker:meta c="0.7" s="1.5" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55563552" lon="10.5673395">
+        <ele>173</ele>
+        <time>2025-04-02T16:40:09Z</time>
+        <extensions>
+          <geotracker:meta c="0.56" s="1.88" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55570572" lon="10.56742441">
+        <ele>174</ele>
+        <time>2025-04-02T16:40:17Z</time>
+        <extensions>
+          <geotracker:meta c="0.98" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55578937" lon="10.56749197">
+        <ele>174</ele>
+        <time>2025-04-02T16:40:24Z</time>
+        <extensions>
+          <geotracker:meta c="0.55" s="1.2" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55586016" lon="10.56758325">
+        <ele>179</ele>
+        <time>2025-04-02T16:40:32Z</time>
+        <extensions>
+          <geotracker:meta c="0.95" s="0.87" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55591414" lon="10.56769095">
+        <ele>178</ele>
+        <time>2025-04-02T16:40:38Z</time>
+        <extensions>
+          <geotracker:meta c="1.06" s="1.17" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55598149" lon="10.56780118">
+        <ele>178</ele>
+        <time>2025-04-02T16:40:46Z</time>
+        <extensions>
+          <geotracker:meta c="0.9" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5560348" lon="10.56791249">
+        <ele>177</ele>
+        <time>2025-04-02T16:40:54Z</time>
+        <extensions>
+          <geotracker:meta c="1.27" s="1.42" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55609925" lon="10.56800997">
+        <ele>178</ele>
+        <time>2025-04-02T16:41:01Z</time>
+        <extensions>
+          <geotracker:meta c="0.86" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55614464" lon="10.56813067">
+        <ele>177</ele>
+        <time>2025-04-02T16:41:08Z</time>
+        <extensions>
+          <geotracker:meta c="1.21" s="1.88" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55619133" lon="10.568245">
+        <ele>179</ele>
+        <time>2025-04-02T16:41:16Z</time>
+        <extensions>
+          <geotracker:meta c="1.11" s="1.65" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5562267" lon="10.56836654">
+        <ele>179</ele>
+        <time>2025-04-02T16:41:23Z</time>
+        <extensions>
+          <geotracker:meta c="1.02" s="1.22" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5562746" lon="10.56848648">
+        <ele>181</ele>
+        <time>2025-04-02T16:41:32Z</time>
+        <extensions>
+          <geotracker:meta c="1.26" s="0.99" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55632757" lon="10.56859184">
+        <ele>180</ele>
+        <time>2025-04-02T16:41:39Z</time>
+        <extensions>
+          <geotracker:meta c="0.76" s="1.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55640431" lon="10.56869175">
+        <ele>180</ele>
+        <time>2025-04-02T16:41:47Z</time>
+        <extensions>
+          <geotracker:meta c="0.83" s="1.32" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5564678" lon="10.56878999">
+        <ele>182</ele>
+        <time>2025-04-02T16:41:56Z</time>
+        <extensions>
+          <geotracker:meta c="0.86" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55654089" lon="10.56888076">
+        <ele>185</ele>
+        <time>2025-04-02T16:42:05Z</time>
+        <extensions>
+          <geotracker:meta c="1.07" s="0.95" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55649668" lon="10.56874699">
+        <ele>194</ele>
+        <time>2025-04-02T16:44:11Z</time>
+        <extensions>
+          <geotracker:meta c="3.97" s="0.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55637879" lon="10.56862805">
+        <ele>190</ele>
+        <time>2025-04-02T16:44:57Z</time>
+        <extensions>
+          <geotracker:meta c="4.05" s="1.45" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55629694" lon="10.56855597">
+        <ele>189</ele>
+        <time>2025-04-02T16:45:05Z</time>
+        <extensions>
+          <geotracker:meta c="3.67" s="1.67" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5562373" lon="10.56844876">
+        <ele>189</ele>
+        <time>2025-04-02T16:45:13Z</time>
+        <extensions>
+          <geotracker:meta c="4.14" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55619975" lon="10.56831348">
+        <ele>189</ele>
+        <time>2025-04-02T16:45:21Z</time>
+        <extensions>
+          <geotracker:meta c="4.54" s="1.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55616526" lon="10.56818616">
+        <ele>188</ele>
+        <time>2025-04-02T16:45:29Z</time>
+        <extensions>
+          <geotracker:meta c="4.12" s="1.67" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55611857" lon="10.56806403">
+        <ele>186</ele>
+        <time>2025-04-02T16:45:37Z</time>
+        <extensions>
+          <geotracker:meta c="3.69" s="1.29" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55606292" lon="10.56794853">
+        <ele>184</ele>
+        <time>2025-04-02T16:45:44Z</time>
+        <extensions>
+          <geotracker:meta c="3.76" s="2.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55600169" lon="10.5678518">
+        <ele>185</ele>
+        <time>2025-04-02T16:45:51Z</time>
+        <extensions>
+          <geotracker:meta c="3.91" s="1.41" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55593949" lon="10.56773923">
+        <ele>184</ele>
+        <time>2025-04-02T16:45:59Z</time>
+        <extensions>
+          <geotracker:meta c="4.12" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55587671" lon="10.56763069">
+        <ele>185</ele>
+        <time>2025-04-02T16:46:06Z</time>
+        <extensions>
+          <geotracker:meta c="3.71" s="2.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55581288" lon="10.56753648">
+        <ele>184</ele>
+        <time>2025-04-02T16:46:13Z</time>
+        <extensions>
+          <geotracker:meta c="3.9" s="1.71" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55575048" lon="10.56743447">
+        <ele>181</ele>
+        <time>2025-04-02T16:46:21Z</time>
+        <extensions>
+          <geotracker:meta c="3.87" s="1.2" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5556626" lon="10.56736942">
+        <ele>181</ele>
+        <time>2025-04-02T16:46:28Z</time>
+        <extensions>
+          <geotracker:meta c="3.79" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55558703" lon="10.56729399">
+        <ele>179</ele>
+        <time>2025-04-02T16:46:35Z</time>
+        <extensions>
+          <geotracker:meta c="3.56" s="1.03" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55550682" lon="10.56722634">
+        <ele>179</ele>
+        <time>2025-04-02T16:46:43Z</time>
+        <extensions>
+          <geotracker:meta c="3.66" s="1.65" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55541567" lon="10.56720631">
+        <ele>177</ele>
+        <time>2025-04-02T16:46:50Z</time>
+        <extensions>
+          <geotracker:meta c="3.37" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55533281" lon="10.5671561">
+        <ele>177</ele>
+        <time>2025-04-02T16:46:57Z</time>
+        <extensions>
+          <geotracker:meta c="3.82" s="1.19" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55525792" lon="10.56706114">
+        <ele>176</ele>
+        <time>2025-04-02T16:47:04Z</time>
+        <extensions>
+          <geotracker:meta c="3.6" s="1.27" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55518483" lon="10.56696382">
+        <ele>176</ele>
+        <time>2025-04-02T16:47:11Z</time>
+        <extensions>
+          <geotracker:meta c="3.92" s="1.51" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55510746" lon="10.56689166">
+        <ele>177</ele>
+        <time>2025-04-02T16:47:18Z</time>
+        <extensions>
+          <geotracker:meta c="3.96" s="1.45" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55504146" lon="10.56680415">
+        <ele>176</ele>
+        <time>2025-04-02T16:47:25Z</time>
+        <extensions>
+          <geotracker:meta c="3.89" s="1.35" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55498018" lon="10.56669971">
+        <ele>175</ele>
+        <time>2025-04-02T16:47:32Z</time>
+        <extensions>
+          <geotracker:meta c="4.02" s="1.03" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5548993" lon="10.56660893">
+        <ele>174</ele>
+        <time>2025-04-02T16:47:39Z</time>
+        <extensions>
+          <geotracker:meta c="3.8" s="1.41" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55482981" lon="10.56650081">
+        <ele>175</ele>
+        <time>2025-04-02T16:47:47Z</time>
+        <extensions>
+          <geotracker:meta c="3.87" s="1.52" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55477261" lon="10.56638916">
+        <ele>174</ele>
+        <time>2025-04-02T16:47:54Z</time>
+        <extensions>
+          <geotracker:meta c="4.34" s="1.92" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55474327" lon="10.56625983">
+        <ele>175</ele>
+        <time>2025-04-02T16:48:01Z</time>
+        <extensions>
+          <geotracker:meta c="4.61" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55478497" lon="10.56612681">
+        <ele>174</ele>
+        <time>2025-04-02T16:48:08Z</time>
+        <extensions>
+          <geotracker:meta c="5.3" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55483966" lon="10.56601156">
+        <ele>172</ele>
+        <time>2025-04-02T16:48:16Z</time>
+        <extensions>
+          <geotracker:meta c="5.66" s="1.96" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55489155" lon="10.56589521">
+        <ele>171</ele>
+        <time>2025-04-02T16:48:24Z</time>
+        <extensions>
+          <geotracker:meta c="5.18" s="1.1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55492671" lon="10.56575716">
+        <ele>170</ele>
+        <time>2025-04-02T16:48:31Z</time>
+        <extensions>
+          <geotracker:meta c="5.23" s="3.08" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55494133" lon="10.56562238">
+        <ele>168</ele>
+        <time>2025-04-02T16:48:39Z</time>
+        <extensions>
+          <geotracker:meta c="5.16" s="1.89" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55493886" lon="10.56548559">
+        <ele>169</ele>
+        <time>2025-04-02T16:48:47Z</time>
+        <extensions>
+          <geotracker:meta c="4.71" s="1.44" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55495445" lon="10.56535701">
+        <ele>168</ele>
+        <time>2025-04-02T16:48:54Z</time>
+        <extensions>
+          <geotracker:meta c="4.97" s="1.35" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55497821" lon="10.56522206">
+        <ele>168</ele>
+        <time>2025-04-02T16:49:01Z</time>
+        <extensions>
+          <geotracker:meta c="4.95" s="2.21" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55501614" lon="10.56509122">
+        <ele>165</ele>
+        <time>2025-04-02T16:50:02Z</time>
+        <extensions>
+          <geotracker:meta c="5.34" s="2.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55506057" lon="10.56494781">
+        <ele>164</ele>
+        <time>2025-04-02T16:50:11Z</time>
+        <extensions>
+          <geotracker:meta c="4.9" s="1.77" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55510315" lon="10.56482392">
+        <ele>165</ele>
+        <time>2025-04-02T16:50:18Z</time>
+        <extensions>
+          <geotracker:meta c="5.06" s="2.02" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55516329" lon="10.56470909">
+        <ele>153</ele>
+        <time>2025-04-02T16:50:27Z</time>
+        <extensions>
+          <geotracker:meta c="5.28" s="1.91" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55523885" lon="10.56461806">
+        <ele>156</ele>
+        <time>2025-04-02T16:50:35Z</time>
+        <extensions>
+          <geotracker:meta c="5.82" s="1.48" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55533868" lon="10.56457347">
+        <ele>157</ele>
+        <time>2025-04-02T16:50:43Z</time>
+        <extensions>
+          <geotracker:meta c="6.14" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55543147" lon="10.56456886">
+        <ele>156</ele>
+        <time>2025-04-02T16:50:50Z</time>
+        <extensions>
+          <geotracker:meta c="0.05" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55552844" lon="10.56458856">
+        <ele>154</ele>
+        <time>2025-04-02T16:50:58Z</time>
+        <extensions>
+          <geotracker:meta c="0.57" s="1.52" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55562802" lon="10.56463474">
+        <ele>149</ele>
+        <time>2025-04-02T16:51:06Z</time>
+        <extensions>
+          <geotracker:meta c="0.23" s="2.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55572374" lon="10.56466182">
+        <ele>149</ele>
+        <time>2025-04-02T16:51:14Z</time>
+        <extensions>
+          <geotracker:meta c="0.17" s="1.44" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55581355" lon="10.56471479">
+        <ele>151</ele>
+        <time>2025-04-02T16:51:21Z</time>
+        <extensions>
+          <geotracker:meta c="0.65" s="1.24" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55589712" lon="10.56476969">
+        <ele>152</ele>
+        <time>2025-04-02T16:51:29Z</time>
+        <extensions>
+          <geotracker:meta c="0.26" s="1.28" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55597989" lon="10.56483549">
+        <ele>151</ele>
+        <time>2025-04-02T16:51:35Z</time>
+        <extensions>
+          <geotracker:meta c="0.43" s="1.97" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55606941" lon="10.56490028">
+        <ele>146</ele>
+        <time>2025-04-02T16:51:42Z</time>
+        <extensions>
+          <geotracker:meta c="0.64" s="1.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55614397" lon="10.56498553">
+        <ele>145</ele>
+        <time>2025-04-02T16:51:48Z</time>
+        <extensions>
+          <geotracker:meta c="0.81" s="1.63" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5561762" lon="10.56512039">
+        <ele>145</ele>
+        <time>2025-04-02T16:51:57Z</time>
+        <extensions>
+          <geotracker:meta c="1.49" s="1.5" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55625721" lon="10.56520865">
+        <ele>144</ele>
+        <time>2025-04-02T16:52:05Z</time>
+        <extensions>
+          <geotracker:meta c="0.72" s="1.78" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55634513" lon="10.5652607">
+        <ele>143</ele>
+        <time>2025-04-02T16:52:11Z</time>
+        <extensions>
+          <geotracker:meta c="0.26" s="1.52" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55643084" lon="10.56530781">
+        <ele>141</ele>
+        <time>2025-04-02T16:52:19Z</time>
+        <extensions>
+          <geotracker:meta c="0.34" s="1.59" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55652442" lon="10.56532768">
+        <ele>141</ele>
+        <time>2025-04-02T16:52:27Z</time>
+        <extensions>
+          <geotracker:meta c="0.42" s="1.39" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55662015" lon="10.56531611">
+        <ele>141</ele>
+        <time>2025-04-02T16:52:35Z</time>
+        <extensions>
+          <geotracker:meta c="6.24" s="1.12" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55668934" lon="10.56521502">
+        <ele>143</ele>
+        <time>2025-04-02T16:52:53Z</time>
+        <extensions>
+          <geotracker:meta c="5.18" s="1.96" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55675195" lon="10.56512148">
+        <ele>142</ele>
+        <time>2025-04-02T16:53:00Z</time>
+        <extensions>
+          <geotracker:meta c="5.44" s="1.33" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55682093" lon="10.56502869">
+        <ele>142</ele>
+        <time>2025-04-02T16:53:07Z</time>
+        <extensions>
+          <geotracker:meta c="5.65" s="2.07" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55689084" lon="10.56494001">
+        <ele>142</ele>
+        <time>2025-04-02T16:53:15Z</time>
+        <extensions>
+          <geotracker:meta c="5.72" s="1.37" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55696192" lon="10.56485083">
+        <ele>140</ele>
+        <time>2025-04-02T16:53:23Z</time>
+        <extensions>
+          <geotracker:meta c="5.75" s="1.1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55704729" lon="10.56477196">
+        <ele>138</ele>
+        <time>2025-04-02T16:53:30Z</time>
+        <extensions>
+          <geotracker:meta c="5.73" s="1.17" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55712633" lon="10.56468939">
+        <ele>138</ele>
+        <time>2025-04-02T16:53:38Z</time>
+        <extensions>
+          <geotracker:meta c="5.83" s="1.44" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55720281" lon="10.56462008">
+        <ele>137</ele>
+        <time>2025-04-02T16:53:46Z</time>
+        <extensions>
+          <geotracker:meta c="5.88" s="1.02" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55729355" lon="10.5646034">
+        <ele>131</ele>
+        <time>2025-04-02T16:54:05Z</time>
+        <extensions>
+          <geotracker:meta c="6.2" s="1.15" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55739208" lon="10.56459099">
+        <ele>132</ele>
+        <time>2025-04-02T16:54:12Z</time>
+        <extensions>
+          <geotracker:meta c="0.43" s="1.74" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55748306" lon="10.5646106">
+        <ele>131</ele>
+        <time>2025-04-02T16:54:18Z</time>
+        <extensions>
+          <geotracker:meta c="0.28" s="1.67" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5575738" lon="10.56463424">
+        <ele>130</ele>
+        <time>2025-04-02T16:54:25Z</time>
+        <extensions>
+          <geotracker:meta c="0.04" s="1.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55766415" lon="10.56464723">
+        <ele>129</ele>
+        <time>2025-04-02T16:54:33Z</time>
+        <extensions>
+          <geotracker:meta c="6.17" s="1.19" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55775862" lon="10.5646215">
+        <ele>130</ele>
+        <time>2025-04-02T16:54:40Z</time>
+        <extensions>
+          <geotracker:meta c="6.17" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55785354" lon="10.56462158">
+        <ele>128</ele>
+        <time>2025-04-02T16:54:47Z</time>
+        <extensions>
+          <geotracker:meta c="6.2" s="1.51" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55795056" lon="10.56458789">
+        <ele>126</ele>
+        <time>2025-04-02T16:54:55Z</time>
+        <extensions>
+          <geotracker:meta c="6.2" s="1.27" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55805152" lon="10.56457993">
+        <ele>126</ele>
+        <time>2025-04-02T16:55:02Z</time>
+        <extensions>
+          <geotracker:meta c="6.07" s="1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55814762" lon="10.56456182">
+        <ele>126</ele>
+        <time>2025-04-02T16:55:09Z</time>
+        <extensions>
+          <geotracker:meta c="6.23" s="1.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5582376" lon="10.56454623">
+        <ele>128</ele>
+        <time>2025-04-02T16:55:15Z</time>
+        <extensions>
+          <geotracker:meta c="0.08" s="1.68" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55833286" lon="10.56450382">
+        <ele>124</ele>
+        <time>2025-04-02T16:55:22Z</time>
+        <extensions>
+          <geotracker:meta c="0.15" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55843336" lon="10.56447314">
+        <ele>122</ele>
+        <time>2025-04-02T16:55:30Z</time>
+        <extensions>
+          <geotracker:meta c="6.18" s="0.99" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55851907" lon="10.56441044">
+        <ele>123</ele>
+        <time>2025-04-02T16:55:38Z</time>
+        <extensions>
+          <geotracker:meta c="5.87" s="1.06" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55860762" lon="10.56433358">
+        <ele>126</ele>
+        <time>2025-04-02T16:55:44Z</time>
+        <extensions>
+          <geotracker:meta c="5.7" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55868121" lon="10.56425815">
+        <ele>125</ele>
+        <time>2025-04-02T16:55:51Z</time>
+        <extensions>
+          <geotracker:meta c="5.56" s="2.02" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55875376" lon="10.56417441">
+        <ele>127</ele>
+        <time>2025-04-02T16:55:59Z</time>
+        <extensions>
+          <geotracker:meta c="5.55" s="1.2" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55882266" lon="10.56407651">
+        <ele>127</ele>
+        <time>2025-04-02T16:56:06Z</time>
+        <extensions>
+          <geotracker:meta c="5.07" s="0.93" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55890438" lon="10.56399562">
+        <ele>126</ele>
+        <time>2025-04-02T16:56:13Z</time>
+        <extensions>
+          <geotracker:meta c="5.68" s="1.05" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55898317" lon="10.56390317">
+        <ele>126</ele>
+        <time>2025-04-02T16:56:20Z</time>
+        <extensions>
+          <geotracker:meta c="5.4" s="0.8" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55904893" lon="10.56380661">
+        <ele>125</ele>
+        <time>2025-04-02T16:56:27Z</time>
+        <extensions>
+          <geotracker:meta c="5.74" s="1.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55912399" lon="10.5637181">
+        <ele>125</ele>
+        <time>2025-04-02T16:56:34Z</time>
+        <extensions>
+          <geotracker:meta c="5.48" s="1.28" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55919347" lon="10.56361525">
+        <ele>125</ele>
+        <time>2025-04-02T16:56:41Z</time>
+        <extensions>
+          <geotracker:meta c="5.5" s="1.47" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55926019" lon="10.56352372">
+        <ele>124</ele>
+        <time>2025-04-02T16:56:48Z</time>
+        <extensions>
+          <geotracker:meta c="5.67" s="1.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55933873" lon="10.56344393">
+        <ele>124</ele>
+        <time>2025-04-02T16:56:55Z</time>
+        <extensions>
+          <geotracker:meta c="5.76" s="1.57" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55943906" lon="10.56343504">
+        <ele>123</ele>
+        <time>2025-04-02T16:57:03Z</time>
+        <extensions>
+          <geotracker:meta c="0.08" s="1.5" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55952674" lon="10.56347595">
+        <ele>120</ele>
+        <time>2025-04-02T16:57:09Z</time>
+        <extensions>
+          <geotracker:meta c="0.56" s="1.45" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55962334" lon="10.56352079">
+        <ele>120</ele>
+        <time>2025-04-02T16:57:17Z</time>
+        <extensions>
+          <geotracker:meta c="0.61" s="1.46" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55971127" lon="10.56358265">
+        <ele>118</ele>
+        <time>2025-04-02T16:57:25Z</time>
+        <extensions>
+          <geotracker:meta c="0.61" s="0.96" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55981663" lon="10.56355356">
+        <ele>119</ele>
+        <time>2025-04-02T16:57:39Z</time>
+        <extensions>
+          <geotracker:meta c="5.97" s="1.23" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55985007" lon="10.56341937">
+        <ele>122</ele>
+        <time>2025-04-02T16:57:47Z</time>
+        <extensions>
+          <geotracker:meta c="5.26" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55989055" lon="10.56329842">
+        <ele>124</ele>
+        <time>2025-04-02T16:57:53Z</time>
+        <extensions>
+          <geotracker:meta c="5.57" s="1.92" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.55993364" lon="10.56317395">
+        <ele>123</ele>
+        <time>2025-04-02T16:58:01Z</time>
+        <extensions>
+          <geotracker:meta c="4.93" s="1.28" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56000669" lon="10.56307764">
+        <ele>121</ele>
+        <time>2025-04-02T16:58:07Z</time>
+        <extensions>
+          <geotracker:meta c="5.74" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56008309" lon="10.56300723">
+        <ele>122</ele>
+        <time>2025-04-02T16:58:15Z</time>
+        <extensions>
+          <geotracker:meta c="6.15" s="0.74" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5601765" lon="10.56302123">
+        <ele>122</ele>
+        <time>2025-04-02T16:58:21Z</time>
+        <extensions>
+          <geotracker:meta c="0.14" s="1.94" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56027914" lon="10.56303422">
+        <ele>121</ele>
+        <time>2025-04-02T16:58:28Z</time>
+        <extensions>
+          <geotracker:meta c="0.22" s="1.73" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56037494" lon="10.56306188">
+        <ele>122</ele>
+        <time>2025-04-02T16:58:36Z</time>
+        <extensions>
+          <geotracker:meta c="6.26" s="1.44" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56045822" lon="10.56300237">
+        <ele>121</ele>
+        <time>2025-04-02T16:58:45Z</time>
+        <extensions>
+          <geotracker:meta c="5.45" s="1.07" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56053588" lon="10.5629193">
+        <ele>121</ele>
+        <time>2025-04-02T16:58:52Z</time>
+        <extensions>
+          <geotracker:meta c="5.89" s="0.89" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56061119" lon="10.56282694">
+        <ele>120</ele>
+        <time>2025-04-02T16:58:58Z</time>
+        <extensions>
+          <geotracker:meta c="5.54" s="1.84" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56067833" lon="10.56273842">
+        <ele>120</ele>
+        <time>2025-04-02T16:59:05Z</time>
+        <extensions>
+          <geotracker:meta c="5.24" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56074522" lon="10.56262937">
+        <ele>120</ele>
+        <time>2025-04-02T16:59:12Z</time>
+        <extensions>
+          <geotracker:meta c="5.57" s="1.77" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.560795" lon="10.56251781">
+        <ele>120</ele>
+        <time>2025-04-02T16:59:19Z</time>
+        <extensions>
+          <geotracker:meta c="4.9" s="1.21" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56084475" lon="10.56240767">
+        <ele>120</ele>
+        <time>2025-04-02T16:59:26Z</time>
+        <extensions>
+          <geotracker:meta c="5.39" s="1.38" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56089173" lon="10.56229049">
+        <ele>120</ele>
+        <time>2025-04-02T16:59:33Z</time>
+        <extensions>
+          <geotracker:meta c="5.14" s="1.61" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56092941" lon="10.56216896">
+        <ele>121</ele>
+        <time>2025-04-02T16:59:39Z</time>
+        <extensions>
+          <geotracker:meta c="4.94" s="1.35" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5609504" lon="10.56203082">
+        <ele>125</ele>
+        <time>2025-04-02T16:59:46Z</time>
+        <extensions>
+          <geotracker:meta c="5.04" s="1.49" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56095879" lon="10.56188774">
+        <ele>124</ele>
+        <time>2025-04-02T16:59:55Z</time>
+        <extensions>
+          <geotracker:meta c="4.92" s="1.98" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56094659" lon="10.56175422">
+        <ele>124</ele>
+        <time>2025-04-02T17:00:02Z</time>
+        <extensions>
+          <geotracker:meta c="4.62" s="1.29" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56093314" lon="10.56162606">
+        <ele>125</ele>
+        <time>2025-04-02T17:00:08Z</time>
+        <extensions>
+          <geotracker:meta c="4.66" s="1.91" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56089131" lon="10.56150293">
+        <ele>125</ele>
+        <time>2025-04-02T17:00:16Z</time>
+        <extensions>
+          <geotracker:meta c="4.36" s="1.25" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56086918" lon="10.56135926">
+        <ele>123</ele>
+        <time>2025-04-02T17:00:24Z</time>
+        <extensions>
+          <geotracker:meta c="4.69" s="1.38" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5608098" lon="10.56124619">
+        <ele>122</ele>
+        <time>2025-04-02T17:00:32Z</time>
+        <extensions>
+          <geotracker:meta c="3.95" s="1.29" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5607611" lon="10.56113547">
+        <ele>122</ele>
+        <time>2025-04-02T17:00:38Z</time>
+        <extensions>
+          <geotracker:meta c="3.7" s="1.86" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5606948" lon="10.56103757">
+        <ele>121</ele>
+        <time>2025-04-02T17:00:45Z</time>
+        <extensions>
+          <geotracker:meta c="3.92" s="1.07" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56064132" lon="10.56091527">
+        <ele>119</ele>
+        <time>2025-04-02T17:00:53Z</time>
+        <extensions>
+          <geotracker:meta c="3.86" s="1.66" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56058202" lon="10.56080715">
+        <ele>117</ele>
+        <time>2025-04-02T17:01:01Z</time>
+        <extensions>
+          <geotracker:meta c="4.54" s="1.67" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56052573" lon="10.56069022">
+        <ele>115</ele>
+        <time>2025-04-02T17:01:08Z</time>
+        <extensions>
+          <geotracker:meta c="4.12" s="1.55" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56061982" lon="10.56074915">
+        <ele>112</ele>
+        <time>2025-04-02T17:01:17Z</time>
+        <extensions>
+          <geotracker:meta c="0.77" s="2.45" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56071701" lon="10.56077513">
+        <ele>110</ele>
+        <time>2025-04-02T17:01:25Z</time>
+        <extensions>
+          <geotracker:meta c="0" s="1.71" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56080284" lon="10.560853">
+        <ele>108</ele>
+        <time>2025-04-02T17:01:33Z</time>
+        <extensions>
+          <geotracker:meta c="0.52" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56089215" lon="10.56090337">
+        <ele>108</ele>
+        <time>2025-04-02T17:01:40Z</time>
+        <extensions>
+          <geotracker:meta c="6.2" s="3" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5609709" lon="10.5609908">
+        <ele>109</ele>
+        <time>2025-04-02T17:01:47Z</time>
+        <extensions>
+          <geotracker:meta c="0.87" s="1.55" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56105224" lon="10.56106213">
+        <ele>108</ele>
+        <time>2025-04-02T17:01:55Z</time>
+        <extensions>
+          <geotracker:meta c="0.17" s="0.64" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56114289" lon="10.56106422">
+        <ele>110</ele>
+        <time>2025-04-02T17:02:02Z</time>
+        <extensions>
+          <geotracker:meta c="5.98" s="1.07" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56123627" lon="10.56099817">
+        <ele>108</ele>
+        <time>2025-04-02T17:02:10Z</time>
+        <extensions>
+          <geotracker:meta c="5.65" s="1.72" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56131632" lon="10.56093824">
+        <ele>109</ele>
+        <time>2025-04-02T17:02:18Z</time>
+        <extensions>
+          <geotracker:meta c="5.22" s="1.16" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56139305" lon="10.56100622">
+        <ele>107</ele>
+        <time>2025-04-02T17:02:27Z</time>
+        <extensions>
+          <geotracker:meta c="0.8" s="0.73" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56148261" lon="10.56101929">
+        <ele>107</ele>
+        <time>2025-04-02T17:02:37Z</time>
+        <extensions>
+          <geotracker:meta c="5.5" s="0.33" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56153722" lon="10.56090362">
+        <ele>100</ele>
+        <time>2025-04-02T17:03:49Z</time>
+        <extensions>
+          <geotracker:meta c="5" s="0.86" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56152775" lon="10.5607147">
+        <ele>102</ele>
+        <time>2025-04-02T17:04:02Z</time>
+        <extensions>
+          <geotracker:meta c="4.56" s="1.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56154845" lon="10.56056852">
+        <ele>102</ele>
+        <time>2025-04-02T17:04:12Z</time>
+        <extensions>
+          <geotracker:meta c="5.45" s="0.89" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56158181" lon="10.56043633">
+        <ele>100</ele>
+        <time>2025-04-02T17:04:20Z</time>
+        <extensions>
+          <geotracker:meta c="5.52" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56155851" lon="10.56031161">
+        <ele>103</ele>
+        <time>2025-04-02T17:04:33Z</time>
+        <extensions>
+          <geotracker:meta c="4.53" s="1.25" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5615855" lon="10.56018865">
+        <ele>106</ele>
+        <time>2025-04-02T17:04:41Z</time>
+        <extensions>
+          <geotracker:meta c="4.93" s="0.67" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56162728" lon="10.56006242">
+        <ele>103</ele>
+        <time>2025-04-02T17:04:51Z</time>
+        <extensions>
+          <geotracker:meta c="5.46" s="1.23" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56168864" lon="10.55995186">
+        <ele>102</ele>
+        <time>2025-04-02T17:04:58Z</time>
+        <extensions>
+          <geotracker:meta c="5.33" s="3.78" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56175113" lon="10.55984591">
+        <ele>103</ele>
+        <time>2025-04-02T17:05:06Z</time>
+        <extensions>
+          <geotracker:meta c="5.46" s="1.33" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56182103" lon="10.55973317">
+        <ele>105</ele>
+        <time>2025-04-02T17:05:16Z</time>
+        <extensions>
+          <geotracker:meta c="5.45" s="1.14" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56188717" lon="10.55963075">
+        <ele>104</ele>
+        <time>2025-04-02T17:05:24Z</time>
+        <extensions>
+          <geotracker:meta c="5.81" s="0.5" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56195284" lon="10.55952279">
+        <ele>103</ele>
+        <time>2025-04-02T17:05:33Z</time>
+        <extensions>
+          <geotracker:meta c="5.56" s="1.07" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56201926" lon="10.55942053">
+        <ele>102</ele>
+        <time>2025-04-02T17:05:41Z</time>
+        <extensions>
+          <geotracker:meta c="5.55" s="1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5620908" lon="10.55931995">
+        <ele>104</ele>
+        <time>2025-04-02T17:05:48Z</time>
+        <extensions>
+          <geotracker:meta c="5.67" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56215375" lon="10.55921551">
+        <ele>103</ele>
+        <time>2025-04-02T17:05:55Z</time>
+        <extensions>
+          <geotracker:meta c="5.61" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56222282" lon="10.55913093">
+        <ele>104</ele>
+        <time>2025-04-02T17:06:03Z</time>
+        <extensions>
+          <geotracker:meta c="5.64" s="1.16" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56228937" lon="10.55903957">
+        <ele>104</ele>
+        <time>2025-04-02T17:06:11Z</time>
+        <extensions>
+          <geotracker:meta c="5.76" s="0.79" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56235144" lon="10.55894469">
+        <ele>103</ele>
+        <time>2025-04-02T17:06:18Z</time>
+        <extensions>
+          <geotracker:meta c="5.41" s="1.24" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56240416" lon="10.55883422">
+        <ele>103</ele>
+        <time>2025-04-02T17:06:25Z</time>
+        <extensions>
+          <geotracker:meta c="5.58" s="1.59" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56247134" lon="10.55873682">
+        <ele>104</ele>
+        <time>2025-04-02T17:06:33Z</time>
+        <extensions>
+          <geotracker:meta c="5.72" s="0.8" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56253748" lon="10.55863137">
+        <ele>104</ele>
+        <time>2025-04-02T17:06:41Z</time>
+        <extensions>
+          <geotracker:meta c="5.36" s="1.08" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56260918" lon="10.558553">
+        <ele>104</ele>
+        <time>2025-04-02T17:06:47Z</time>
+        <extensions>
+          <geotracker:meta c="5.61" s="1.01" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56267511" lon="10.55845284">
+        <ele>102</ele>
+        <time>2025-04-02T17:06:55Z</time>
+        <extensions>
+          <geotracker:meta c="5.39" s="1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56275805" lon="10.55837715">
+        <ele>102</ele>
+        <time>2025-04-02T17:07:03Z</time>
+        <extensions>
+          <geotracker:meta c="5.85" s="1.17" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56283373" lon="10.5583018">
+        <ele>104</ele>
+        <time>2025-04-02T17:07:11Z</time>
+        <extensions>
+          <geotracker:meta c="5.62" s="0.66" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56291642" lon="10.55823407">
+        <ele>103</ele>
+        <time>2025-04-02T17:07:18Z</time>
+        <extensions>
+          <geotracker:meta c="5.64" s="1.01" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56300317" lon="10.55818923">
+        <ele>103</ele>
+        <time>2025-04-02T17:07:24Z</time>
+        <extensions>
+          <geotracker:meta c="5.94" s="2.06" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56310388" lon="10.55818068">
+        <ele>105</ele>
+        <time>2025-04-02T17:07:32Z</time>
+        <extensions>
+          <geotracker:meta c="0.17" s="1.37" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56319478" lon="10.55813751">
+        <ele>105</ele>
+        <time>2025-04-02T17:07:39Z</time>
+        <extensions>
+          <geotracker:meta c="6.17" s="1.05" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56328489" lon="10.55812377">
+        <ele>106</ele>
+        <time>2025-04-02T17:07:48Z</time>
+        <extensions>
+          <geotracker:meta c="0.17" s="1.7" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56338275" lon="10.55811714">
+        <ele>108</ele>
+        <time>2025-04-02T17:07:55Z</time>
+        <extensions>
+          <geotracker:meta c="5.99" s="1.51" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5634708" lon="10.55814623">
+        <ele>108</ele>
+        <time>2025-04-02T17:08:00Z</time>
+        <extensions>
+          <geotracker:meta c="0.25" s="1.59" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5635604" lon="10.55817867">
+        <ele>103</ele>
+        <time>2025-04-02T17:08:08Z</time>
+        <extensions>
+          <geotracker:meta c="0.19" s="1.52" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5636573" lon="10.55820608">
+        <ele>104</ele>
+        <time>2025-04-02T17:08:16Z</time>
+        <extensions>
+          <geotracker:meta c="0.43" s="1.59" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56374208" lon="10.55825586">
+        <ele>105</ele>
+        <time>2025-04-02T17:08:24Z</time>
+        <extensions>
+          <geotracker:meta c="6.08" s="1.1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56384036" lon="10.55824597">
+        <ele>104</ele>
+        <time>2025-04-02T17:08:33Z</time>
+        <extensions>
+          <geotracker:meta c="0.31" s="1.13" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.563936" lon="10.55822778">
+        <ele>104</ele>
+        <time>2025-04-02T17:08:40Z</time>
+        <extensions>
+          <geotracker:meta c="6.07" s="1.68" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56402409" lon="10.5581842">
+        <ele>104</ele>
+        <time>2025-04-02T17:08:45Z</time>
+        <extensions>
+          <geotracker:meta c="6.15" s="1.69" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56411051" lon="10.55814313">
+        <ele>103</ele>
+        <time>2025-04-02T17:08:52Z</time>
+        <extensions>
+          <geotracker:meta c="6.17" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56419814" lon="10.55807071">
+        <ele>104</ele>
+        <time>2025-04-02T17:09:00Z</time>
+        <extensions>
+          <geotracker:meta c="5.73" s="0.87" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56427961" lon="10.55800726">
+        <ele>104</ele>
+        <time>2025-04-02T17:09:07Z</time>
+        <extensions>
+          <geotracker:meta c="5.65" s="1.1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5643659" lon="10.55793962">
+        <ele>104</ele>
+        <time>2025-04-02T17:09:15Z</time>
+        <extensions>
+          <geotracker:meta c="5.77" s="1.64" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56445207" lon="10.55786594">
+        <ele>105</ele>
+        <time>2025-04-02T17:09:22Z</time>
+        <extensions>
+          <geotracker:meta c="5.64" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56452625" lon="10.55777659">
+        <ele>104</ele>
+        <time>2025-04-02T17:09:30Z</time>
+        <extensions>
+          <geotracker:meta c="5.35" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56458488" lon="10.55767408">
+        <ele>104</ele>
+        <time>2025-04-02T17:09:37Z</time>
+        <extensions>
+          <geotracker:meta c="5.65" s="1.07" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56465013" lon="10.55757215">
+        <ele>101</ele>
+        <time>2025-04-02T17:09:45Z</time>
+        <extensions>
+          <geotracker:meta c="5.49" s="1.17" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56469846" lon="10.55744835">
+        <ele>101</ele>
+        <time>2025-04-02T17:09:53Z</time>
+        <extensions>
+          <geotracker:meta c="5.29" s="0.97" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56464481" lon="10.5573243">
+        <ele>100</ele>
+        <time>2025-04-02T17:10:00Z</time>
+        <extensions>
+          <geotracker:meta c="4.27" s="1.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56460701" lon="10.55718893">
+        <ele>101</ele>
+        <time>2025-04-02T17:10:08Z</time>
+        <extensions>
+          <geotracker:meta c="4.81" s="1.71" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56460399" lon="10.5570503">
+        <ele>101</ele>
+        <time>2025-04-02T17:10:15Z</time>
+        <extensions>
+          <geotracker:meta c="4.64" s="1.35" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56458128" lon="10.5569052">
+        <ele>102</ele>
+        <time>2025-04-02T17:10:22Z</time>
+        <extensions>
+          <geotracker:meta c="4.7" s="1.46" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56455244" lon="10.55677939">
+        <ele>102</ele>
+        <time>2025-04-02T17:10:30Z</time>
+        <extensions>
+          <geotracker:meta c="4.47" s="1.88" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56450567" lon="10.55666205">
+        <ele>102</ele>
+        <time>2025-04-02T17:10:38Z</time>
+        <extensions>
+          <geotracker:meta c="4.31" s="1.04" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56445848" lon="10.5565421">
+        <ele>104</ele>
+        <time>2025-04-02T17:10:44Z</time>
+        <extensions>
+          <geotracker:meta c="3.97" s="1.13" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56441871" lon="10.55640657">
+        <ele>105</ele>
+        <time>2025-04-02T17:10:51Z</time>
+        <extensions>
+          <geotracker:meta c="4.42" s="1.68" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56438275" lon="10.55627405">
+        <ele>105</ele>
+        <time>2025-04-02T17:10:59Z</time>
+        <extensions>
+          <geotracker:meta c="4.58" s="0.86" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56433992" lon="10.55615972">
+        <ele>104</ele>
+        <time>2025-04-02T17:11:05Z</time>
+        <extensions>
+          <geotracker:meta c="4.17" s="1.19" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56430283" lon="10.55603592">
+        <ele>105</ele>
+        <time>2025-04-02T17:11:13Z</time>
+        <extensions>
+          <geotracker:meta c="4.71" s="1.09" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56424738" lon="10.55591363">
+        <ele>104</ele>
+        <time>2025-04-02T17:11:20Z</time>
+        <extensions>
+          <geotracker:meta c="4.17" s="1.33" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56420216" lon="10.55578387">
+        <ele>103</ele>
+        <time>2025-04-02T17:11:27Z</time>
+        <extensions>
+          <geotracker:meta c="4.24" s="1.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56418263" lon="10.55564105">
+        <ele>105</ele>
+        <time>2025-04-02T17:11:35Z</time>
+        <extensions>
+          <geotracker:meta c="4.62" s="1.37" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56418066" lon="10.55550761">
+        <ele>104</ele>
+        <time>2025-04-02T17:11:42Z</time>
+        <extensions>
+          <geotracker:meta c="4.72" s="2.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56418766" lon="10.55537316">
+        <ele>104</ele>
+        <time>2025-04-02T17:11:48Z</time>
+        <extensions>
+          <geotracker:meta c="5.49" s="1.74" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56420568" lon="10.55522975">
+        <ele>103</ele>
+        <time>2025-04-02T17:11:56Z</time>
+        <extensions>
+          <geotracker:meta c="4.98" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56424106" lon="10.55510393">
+        <ele>102</ele>
+        <time>2025-04-02T17:12:02Z</time>
+        <extensions>
+          <geotracker:meta c="5.21" s="0.95" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56426004" lon="10.55497577">
+        <ele>101</ele>
+        <time>2025-04-02T17:12:10Z</time>
+        <extensions>
+          <geotracker:meta c="4.78" s="1.02" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56424411" lon="10.55484929">
+        <ele>100</ele>
+        <time>2025-04-02T17:12:18Z</time>
+        <extensions>
+          <geotracker:meta c="4.85" s="1.2" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56427211" lon="10.5547073">
+        <ele>101</ele>
+        <time>2025-04-02T17:12:24Z</time>
+        <extensions>
+          <geotracker:meta c="5" s="1.64" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56433271" lon="10.55460177">
+        <ele>101</ele>
+        <time>2025-04-02T17:12:31Z</time>
+        <extensions>
+          <geotracker:meta c="5.86" s="1.83" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56438275" lon="10.55448585">
+        <ele>99</ele>
+        <time>2025-04-02T17:12:38Z</time>
+        <extensions>
+          <geotracker:meta c="5.52" s="0.87" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56441393" lon="10.55436021">
+        <ele>100</ele>
+        <time>2025-04-02T17:12:45Z</time>
+        <extensions>
+          <geotracker:meta c="5.2" s="0.52" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56446284" lon="10.55424646">
+        <ele>99</ele>
+        <time>2025-04-02T17:12:52Z</time>
+        <extensions>
+          <geotracker:meta c="5.57" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56449947" lon="10.55412669">
+        <ele>100</ele>
+        <time>2025-04-02T17:12:59Z</time>
+        <extensions>
+          <geotracker:meta c="5.17" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56454004" lon="10.55400079">
+        <ele>101</ele>
+        <time>2025-04-02T17:13:06Z</time>
+        <extensions>
+          <geotracker:meta c="5.17" s="1.95" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56460047" lon="10.55389191">
+        <ele>102</ele>
+        <time>2025-04-02T17:13:13Z</time>
+        <extensions>
+          <geotracker:meta c="5.6" s="1.43" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56465705" lon="10.55379049">
+        <ele>103</ele>
+        <time>2025-04-02T17:13:21Z</time>
+        <extensions>
+          <geotracker:meta c="5.34" s="1.2" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56471254" lon="10.55368706">
+        <ele>102</ele>
+        <time>2025-04-02T17:13:27Z</time>
+        <extensions>
+          <geotracker:meta c="5.28" s="1.24" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56477041" lon="10.5535744">
+        <ele>102</ele>
+        <time>2025-04-02T17:13:36Z</time>
+        <extensions>
+          <geotracker:meta c="5.06" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56484564" lon="10.55345555">
+        <ele>101</ele>
+        <time>2025-04-02T17:13:42Z</time>
+        <extensions>
+          <geotracker:meta c="5.3" s="2.87" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56490268" lon="10.55334801">
+        <ele>103</ele>
+        <time>2025-04-02T17:13:51Z</time>
+        <extensions>
+          <geotracker:meta c="5.68" s="1.27" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56496643" lon="10.55325028">
+        <ele>104</ele>
+        <time>2025-04-02T17:13:58Z</time>
+        <extensions>
+          <geotracker:meta c="5.69" s="1.05" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56502522" lon="10.55313184">
+        <ele>105</ele>
+        <time>2025-04-02T17:14:05Z</time>
+        <extensions>
+          <geotracker:meta c="5.68" s="1.69" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56507941" lon="10.5530207">
+        <ele>104</ele>
+        <time>2025-04-02T17:14:12Z</time>
+        <extensions>
+          <geotracker:meta c="5.14" s="1.57" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56515594" lon="10.55295146">
+        <ele>104</ele>
+        <time>2025-04-02T17:14:19Z</time>
+        <extensions>
+          <geotracker:meta c="5.67" s="1.15" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56521306" lon="10.55284392">
+        <ele>104</ele>
+        <time>2025-04-02T17:14:26Z</time>
+        <extensions>
+          <geotracker:meta c="5.54" s="1.32" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56527371" lon="10.55274812">
+        <ele>104</ele>
+        <time>2025-04-02T17:14:33Z</time>
+        <extensions>
+          <geotracker:meta c="5.79" s="1.51" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56533967" lon="10.55265348">
+        <ele>105</ele>
+        <time>2025-04-02T17:14:40Z</time>
+        <extensions>
+          <geotracker:meta c="5.43" s="2.13" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56541129" lon="10.55256262">
+        <ele>106</ele>
+        <time>2025-04-02T17:14:47Z</time>
+        <extensions>
+          <geotracker:meta c="5.71" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56548334" lon="10.55248166">
+        <ele>105</ele>
+        <time>2025-04-02T17:14:54Z</time>
+        <extensions>
+          <geotracker:meta c="5.63" s="1.38" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.565562" lon="10.55239499">
+        <ele>104</ele>
+        <time>2025-04-02T17:15:04Z</time>
+        <extensions>
+          <geotracker:meta c="0.47" s="0.76" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56562973" lon="10.55228778">
+        <ele>106</ele>
+        <time>2025-04-02T17:15:11Z</time>
+        <extensions>
+          <geotracker:meta c="5.33" s="1.1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56569242" lon="10.55218686">
+        <ele>105</ele>
+        <time>2025-04-02T17:15:18Z</time>
+        <extensions>
+          <geotracker:meta c="5.52" s="1.11" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56577356" lon="10.55213029">
+        <ele>104</ele>
+        <time>2025-04-02T17:15:25Z</time>
+        <extensions>
+          <geotracker:meta c="6.15" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56582628" lon="10.55202392">
+        <ele>103</ele>
+        <time>2025-04-02T17:15:31Z</time>
+        <extensions>
+          <geotracker:meta c="5.31" s="1.32" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56590218" lon="10.55193088">
+        <ele>102</ele>
+        <time>2025-04-02T17:15:39Z</time>
+        <extensions>
+          <geotracker:meta c="5.74" s="1.18" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56597456" lon="10.55182485">
+        <ele>104</ele>
+        <time>2025-04-02T17:15:48Z</time>
+        <extensions>
+          <geotracker:meta c="5.26" s="0.85" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56605326" lon="10.55175059">
+        <ele>103</ele>
+        <time>2025-04-02T17:15:54Z</time>
+        <extensions>
+          <geotracker:meta c="5.67" s="1.27" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56613537" lon="10.55166576">
+        <ele>104</ele>
+        <time>2025-04-02T17:16:02Z</time>
+        <extensions>
+          <geotracker:meta c="5.55" s="1.13" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56622405" lon="10.55159376">
+        <ele>103</ele>
+        <time>2025-04-02T17:16:09Z</time>
+        <extensions>
+          <geotracker:meta c="5.71" s="1.74" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56631013" lon="10.55152285">
+        <ele>105</ele>
+        <time>2025-04-02T17:16:16Z</time>
+        <extensions>
+          <geotracker:meta c="5.98" s="1.02" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56638003" lon="10.55143652">
+        <ele>107</ele>
+        <time>2025-04-02T17:16:25Z</time>
+        <extensions>
+          <geotracker:meta c="5.61" s="1.2" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56646385" lon="10.551362">
+        <ele>106</ele>
+        <time>2025-04-02T17:16:32Z</time>
+        <extensions>
+          <geotracker:meta c="5.87" s="1.57" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56654599" lon="10.55128363">
+        <ele>106</ele>
+        <time>2025-04-02T17:16:40Z</time>
+        <extensions>
+          <geotracker:meta c="5.77" s="1.27" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56662361" lon="10.5512175">
+        <ele>105</ele>
+        <time>2025-04-02T17:16:47Z</time>
+        <extensions>
+          <geotracker:meta c="5.67" s="0.73" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56670743" lon="10.55112597">
+        <ele>104</ele>
+        <time>2025-04-02T17:16:55Z</time>
+        <extensions>
+          <geotracker:meta c="5.71" s="1.23" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56677604" lon="10.55103284">
+        <ele>103</ele>
+        <time>2025-04-02T17:17:02Z</time>
+        <extensions>
+          <geotracker:meta c="5.52" s="1.94" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56685214" lon="10.55096118">
+        <ele>104</ele>
+        <time>2025-04-02T17:17:09Z</time>
+        <extensions>
+          <geotracker:meta c="5.85" s="0.91" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56693416" lon="10.55089161">
+        <ele>105</ele>
+        <time>2025-04-02T17:17:18Z</time>
+        <extensions>
+          <geotracker:meta c="5.87" s="0.32" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56701048" lon="10.55081726">
+        <ele>108</ele>
+        <time>2025-04-02T17:17:46Z</time>
+        <extensions>
+          <geotracker:meta c="5.79" s="1.05" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56708168" lon="10.55073529">
+        <ele>112</ele>
+        <time>2025-04-02T17:18:26Z</time>
+        <extensions>
+          <geotracker:meta c="5.76" s="1.33" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56716127" lon="10.55067326">
+        <ele>108</ele>
+        <time>2025-04-02T17:18:35Z</time>
+        <extensions>
+          <geotracker:meta c="5.38" s="1.69" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56723599" lon="10.55059254">
+        <ele>108</ele>
+        <time>2025-04-02T17:18:42Z</time>
+        <extensions>
+          <geotracker:meta c="5.75" s="1.72" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56731939" lon="10.5505104">
+        <ele>109</ele>
+        <time>2025-04-02T17:18:49Z</time>
+        <extensions>
+          <geotracker:meta c="5.69" s="1.38" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56739026" lon="10.55042448">
+        <ele>108</ele>
+        <time>2025-04-02T17:18:56Z</time>
+        <extensions>
+          <geotracker:meta c="5.46" s="1.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56746746" lon="10.55032709">
+        <ele>108</ele>
+        <time>2025-04-02T17:19:04Z</time>
+        <extensions>
+          <geotracker:meta c="5.57" s="1.29" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56753653" lon="10.55022298">
+        <ele>111</ele>
+        <time>2025-04-02T17:19:11Z</time>
+        <extensions>
+          <geotracker:meta c="5.63" s="1.61" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56761402" lon="10.55014981">
+        <ele>110</ele>
+        <time>2025-04-02T17:19:18Z</time>
+        <extensions>
+          <geotracker:meta c="5.67" s="1.11" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56770022" lon="10.55008074">
+        <ele>109</ele>
+        <time>2025-04-02T17:19:25Z</time>
+        <extensions>
+          <geotracker:meta c="5.77" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56778145" lon="10.55001335">
+        <ele>110</ele>
+        <time>2025-04-02T17:19:33Z</time>
+        <extensions>
+          <geotracker:meta c="5.76" s="1.74" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56787092" lon="10.54994588">
+        <ele>106</ele>
+        <time>2025-04-02T17:19:39Z</time>
+        <extensions>
+          <geotracker:meta c="5.72" s="1.52" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56795026" lon="10.54988109">
+        <ele>107</ele>
+        <time>2025-04-02T17:19:46Z</time>
+        <extensions>
+          <geotracker:meta c="5.84" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56803609" lon="10.54982082">
+        <ele>108</ele>
+        <time>2025-04-02T17:19:54Z</time>
+        <extensions>
+          <geotracker:meta c="5.9" s="1.21" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56812678" lon="10.54976366">
+        <ele>108</ele>
+        <time>2025-04-02T17:20:01Z</time>
+        <extensions>
+          <geotracker:meta c="5.87" s="1.76" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56820955" lon="10.54969677">
+        <ele>108</ele>
+        <time>2025-04-02T17:20:08Z</time>
+        <extensions>
+          <geotracker:meta c="5.89" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56829794" lon="10.54964153">
+        <ele>109</ele>
+        <time>2025-04-02T17:20:15Z</time>
+        <extensions>
+          <geotracker:meta c="5.94" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56839311" lon="10.54958034">
+        <ele>110</ele>
+        <time>2025-04-02T17:20:23Z</time>
+        <extensions>
+          <geotracker:meta c="5.91" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56848649" lon="10.54952335">
+        <ele>107</ele>
+        <time>2025-04-02T17:20:30Z</time>
+        <extensions>
+          <geotracker:meta c="5.93" s="1.42" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56857752" lon="10.54947104">
+        <ele>107</ele>
+        <time>2025-04-02T17:20:39Z</time>
+        <extensions>
+          <geotracker:meta c="6.02" s="1.18" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56865585" lon="10.54939837">
+        <ele>107</ele>
+        <time>2025-04-02T17:20:45Z</time>
+        <extensions>
+          <geotracker:meta c="5.57" s="1.25" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56874704" lon="10.54934121">
+        <ele>107</ele>
+        <time>2025-04-02T17:20:52Z</time>
+        <extensions>
+          <geotracker:meta c="5.97" s="1.47" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56883719" lon="10.54929628">
+        <ele>105</ele>
+        <time>2025-04-02T17:21:42Z</time>
+        <extensions>
+          <geotracker:meta c="5.89" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56893002" lon="10.54923736">
+        <ele>105</ele>
+        <time>2025-04-02T17:21:50Z</time>
+        <extensions>
+          <geotracker:meta c="5.91" s="1.35" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56901761" lon="10.54918882">
+        <ele>107</ele>
+        <time>2025-04-02T17:21:58Z</time>
+        <extensions>
+          <geotracker:meta c="5.94" s="1.64" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56910616" lon="10.54913853">
+        <ele>108</ele>
+        <time>2025-04-02T17:22:05Z</time>
+        <extensions>
+          <geotracker:meta c="6.09" s="0.99" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56919572" lon="10.54908137">
+        <ele>105</ele>
+        <time>2025-04-02T17:22:13Z</time>
+        <extensions>
+          <geotracker:meta c="5.96" s="1.01" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56928948" lon="10.54904491">
+        <ele>106</ele>
+        <time>2025-04-02T17:22:33Z</time>
+        <extensions>
+          <geotracker:meta c="0.06" s="1.21" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56938277" lon="10.54899151">
+        <ele>107</ele>
+        <time>2025-04-02T17:22:40Z</time>
+        <extensions>
+          <geotracker:meta c="5.82" s="1.44" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56947698" lon="10.54893603">
+        <ele>105</ele>
+        <time>2025-04-02T17:23:10Z</time>
+        <extensions>
+          <geotracker:meta c="5.49" s="1.76" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5695714" lon="10.54890417">
+        <ele>105</ele>
+        <time>2025-04-02T17:23:17Z</time>
+        <extensions>
+          <geotracker:meta c="5.89" s="1.12" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56966159" lon="10.54889378">
+        <ele>107</ele>
+        <time>2025-04-02T17:23:24Z</time>
+        <extensions>
+          <geotracker:meta c="5.97" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56975002" lon="10.54884433">
+        <ele>106</ele>
+        <time>2025-04-02T17:23:30Z</time>
+        <extensions>
+          <geotracker:meta c="6.19" s="1.51" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5698423" lon="10.54881566">
+        <ele>108</ele>
+        <time>2025-04-02T17:23:36Z</time>
+        <extensions>
+          <geotracker:meta c="6.15" s="0.57" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.56993195" lon="10.54876445">
+        <ele>105</ele>
+        <time>2025-04-02T17:24:08Z</time>
+        <extensions>
+          <geotracker:meta c="6.16" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57002381" lon="10.54874282">
+        <ele>105</ele>
+        <time>2025-04-02T17:24:15Z</time>
+        <extensions>
+          <geotracker:meta c="6.12" s="1.52" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57011782" lon="10.54871961">
+        <ele>103</ele>
+        <time>2025-04-02T17:24:22Z</time>
+        <extensions>
+          <geotracker:meta c="6.25" s="0.83" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57022519" lon="10.54869614">
+        <ele>104</ele>
+        <time>2025-04-02T17:24:29Z</time>
+        <extensions>
+          <geotracker:meta c="6.13" s="1.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57031278" lon="10.54866412">
+        <ele>105</ele>
+        <time>2025-04-02T17:24:36Z</time>
+        <extensions>
+          <geotracker:meta c="6.09" s="1.42" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57041273" lon="10.54864719">
+        <ele>103</ele>
+        <time>2025-04-02T17:24:43Z</time>
+        <extensions>
+          <geotracker:meta c="0.02" s="1.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57050716" lon="10.54867937">
+        <ele>105</ele>
+        <time>2025-04-02T17:24:49Z</time>
+        <extensions>
+          <geotracker:meta c="0.49" s="1.5" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57050632" lon="10.5485342">
+        <ele>110</ele>
+        <time>2025-04-02T17:25:03Z</time>
+        <extensions>
+          <geotracker:meta c="4.84" s="0.83" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57050083" lon="10.54839824">
+        <ele>111</ele>
+        <time>2025-04-02T17:25:12Z</time>
+        <extensions>
+          <geotracker:meta c="4.68" s="0.96" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57054094" lon="10.5485259">
+        <ele>105</ele>
+        <time>2025-04-02T17:25:24Z</time>
+        <extensions>
+          <geotracker:meta c="1.51" s="1.32" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57053" lon="10.54866915">
+        <ele>107</ele>
+        <time>2025-04-02T17:25:35Z</time>
+        <extensions>
+          <geotracker:meta c="2.24" s="0.84" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57052312" lon="10.54848164">
+        <ele>110</ele>
+        <time>2025-04-02T17:26:05Z</time>
+        <extensions>
+          <geotracker:meta c="4.83" s="1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57050946" lon="10.54833865">
+        <ele>110</ele>
+        <time>2025-04-02T17:26:13Z</time>
+        <extensions>
+          <geotracker:meta c="4.6" s="1.55" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57049836" lon="10.54821149">
+        <ele>111</ele>
+        <time>2025-04-02T17:26:20Z</time>
+        <extensions>
+          <geotracker:meta c="4.6" s="1.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57048997" lon="10.54806959">
+        <ele>108</ele>
+        <time>2025-04-02T17:26:27Z</time>
+        <extensions>
+          <geotracker:meta c="4.63" s="1.41" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57048" lon="10.54793439">
+        <ele>111</ele>
+        <time>2025-04-02T17:26:34Z</time>
+        <extensions>
+          <geotracker:meta c="4.6" s="0.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57047589" lon="10.54780095">
+        <ele>111</ele>
+        <time>2025-04-02T17:26:41Z</time>
+        <extensions>
+          <geotracker:meta c="4.7" s="1.56" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57046311" lon="10.54766919">
+        <ele>109</ele>
+        <time>2025-04-02T17:26:48Z</time>
+        <extensions>
+          <geotracker:meta c="4.5" s="1.22" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57045469" lon="10.54752552">
+        <ele>110</ele>
+        <time>2025-04-02T17:26:54Z</time>
+        <extensions>
+          <geotracker:meta c="4.81" s="1.87" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57044907" lon="10.54737691">
+        <ele>114</ele>
+        <time>2025-04-02T17:27:02Z</time>
+        <extensions>
+          <geotracker:meta c="4.83" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57044559" lon="10.54724489">
+        <ele>117</ele>
+        <time>2025-04-02T17:27:08Z</time>
+        <extensions>
+          <geotracker:meta c="4.67" s="1.18" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57044702" lon="10.54710441">
+        <ele>117</ele>
+        <time>2025-04-02T17:27:15Z</time>
+        <extensions>
+          <geotracker:meta c="4.91" s="1.47" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5704826" lon="10.54698338">
+        <ele>117</ele>
+        <time>2025-04-02T17:27:22Z</time>
+        <extensions>
+          <geotracker:meta c="5.12" s="1.37" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57051851" lon="10.54685974">
+        <ele>116</ele>
+        <time>2025-04-02T17:27:28Z</time>
+        <extensions>
+          <geotracker:meta c="5.31" s="1.71" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57060003" lon="10.54678833">
+        <ele>118</ele>
+        <time>2025-04-02T17:27:36Z</time>
+        <extensions>
+          <geotracker:meta c="5.88" s="1.05" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57068607" lon="10.54672547">
+        <ele>119</ele>
+        <time>2025-04-02T17:27:44Z</time>
+        <extensions>
+          <geotracker:meta c="5.79" s="1.15" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57076503" lon="10.54665959">
+        <ele>118</ele>
+        <time>2025-04-02T17:27:51Z</time>
+        <extensions>
+          <geotracker:meta c="5.74" s="1.19" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57082806" lon="10.54655012">
+        <ele>118</ele>
+        <time>2025-04-02T17:27:58Z</time>
+        <extensions>
+          <geotracker:meta c="4.95" s="1.38" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57086423" lon="10.54642824">
+        <ele>120</ele>
+        <time>2025-04-02T17:28:05Z</time>
+        <extensions>
+          <geotracker:meta c="5.12" s="1.68" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57090417" lon="10.54629866">
+        <ele>124</ele>
+        <time>2025-04-02T17:28:12Z</time>
+        <extensions>
+          <geotracker:meta c="5.22" s="1.18" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57093673" lon="10.54617109">
+        <ele>127</ele>
+        <time>2025-04-02T17:28:20Z</time>
+        <extensions>
+          <geotracker:meta c="5.07" s="1.15" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57096674" lon="10.54604762">
+        <ele>127</ele>
+        <time>2025-04-02T17:28:28Z</time>
+        <extensions>
+          <geotracker:meta c="5.19" s="1.17" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57102072" lon="10.54593983">
+        <ele>126</ele>
+        <time>2025-04-02T17:28:34Z</time>
+        <extensions>
+          <geotracker:meta c="5.72" s="2.78" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57106841" lon="10.54582123">
+        <ele>129</ele>
+        <time>2025-04-02T17:28:42Z</time>
+        <extensions>
+          <geotracker:meta c="5.5" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5711164" lon="10.54570422">
+        <ele>127</ele>
+        <time>2025-04-02T17:28:50Z</time>
+        <extensions>
+          <geotracker:meta c="5.94" s="1.7" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57121937" lon="10.54568628">
+        <ele>127</ele>
+        <time>2025-04-02T17:29:00Z</time>
+        <extensions>
+          <geotracker:meta c="6.03" s="1.38" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57131174" lon="10.54566164">
+        <ele>127</ele>
+        <time>2025-04-02T17:29:08Z</time>
+        <extensions>
+          <geotracker:meta c="6.05" s="1.48" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57140272" lon="10.54560992">
+        <ele>127</ele>
+        <time>2025-04-02T17:29:15Z</time>
+        <extensions>
+          <geotracker:meta c="5.74" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5714808" lon="10.54553876">
+        <ele>128</ele>
+        <time>2025-04-02T17:29:22Z</time>
+        <extensions>
+          <geotracker:meta c="6" s="1.87" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57156604" lon="10.54545485">
+        <ele>130</ele>
+        <time>2025-04-02T17:29:29Z</time>
+        <extensions>
+          <geotracker:meta c="5.95" s="1.64" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57164324" lon="10.54537078">
+        <ele>132</ele>
+        <time>2025-04-02T17:29:36Z</time>
+        <extensions>
+          <geotracker:meta c="5.85" s="1.69" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5717183" lon="10.54529635">
+        <ele>131</ele>
+        <time>2025-04-02T17:29:43Z</time>
+        <extensions>
+          <geotracker:meta c="5.68" s="1.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57180991" lon="10.54524153">
+        <ele>132</ele>
+        <time>2025-04-02T17:29:51Z</time>
+        <extensions>
+          <geotracker:meta c="5.96" s="1.49" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57190635" lon="10.54521765">
+        <ele>130</ele>
+        <time>2025-04-02T17:29:59Z</time>
+        <extensions>
+          <geotracker:meta c="0.08" s="1.15" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57199939" lon="10.54523483">
+        <ele>129</ele>
+        <time>2025-04-02T17:30:06Z</time>
+        <extensions>
+          <geotracker:meta c="0.02" s="1.65" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57210102" lon="10.54525788">
+        <ele>129</ele>
+        <time>2025-04-02T17:30:14Z</time>
+        <extensions>
+          <geotracker:meta c="0.18" s="1.57" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57219393" lon="10.54524422">
+        <ele>130</ele>
+        <time>2025-04-02T17:30:21Z</time>
+        <extensions>
+          <geotracker:meta c="0.05" s="1.68" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57229694" lon="10.54524774">
+        <ele>131</ele>
+        <time>2025-04-02T17:30:29Z</time>
+        <extensions>
+          <geotracker:meta c="0.04" s="1.23" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57238692" lon="10.54526945">
+        <ele>131</ele>
+        <time>2025-04-02T17:30:35Z</time>
+        <extensions>
+          <geotracker:meta c="6.25" s="1.2" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57249237" lon="10.54527582">
+        <ele>133</ele>
+        <time>2025-04-02T17:30:42Z</time>
+        <extensions>
+          <geotracker:meta c="0" s="1.57" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57259421" lon="10.54528378">
+        <ele>134</ele>
+        <time>2025-04-02T17:30:51Z</time>
+        <extensions>
+          <geotracker:meta c="0.29" s="1.63" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57268654" lon="10.54529317">
+        <ele>135</ele>
+        <time>2025-04-02T17:30:58Z</time>
+        <extensions>
+          <geotracker:meta c="0.01" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57278121" lon="10.54531655">
+        <ele>135</ele>
+        <time>2025-04-02T17:31:05Z</time>
+        <extensions>
+          <geotracker:meta c="0.14" s="1.42" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57287362" lon="10.5453453">
+        <ele>136</ele>
+        <time>2025-04-02T17:31:12Z</time>
+        <extensions>
+          <geotracker:meta c="0.11" s="1.25" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57297395" lon="10.54535762">
+        <ele>135</ele>
+        <time>2025-04-02T17:31:20Z</time>
+        <extensions>
+          <geotracker:meta c="6.15" s="1.19" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57306468" lon="10.54539207">
+        <ele>135</ele>
+        <time>2025-04-02T17:31:27Z</time>
+        <extensions>
+          <geotracker:meta c="0.29" s="1.48" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5731638" lon="10.54542082">
+        <ele>136</ele>
+        <time>2025-04-02T17:31:34Z</time>
+        <extensions>
+          <geotracker:meta c="0.24" s="1.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57326032" lon="10.54543222">
+        <ele>136</ele>
+        <time>2025-04-02T17:31:42Z</time>
+        <extensions>
+          <geotracker:meta c="6.24" s="1.3" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5733599" lon="10.54544991">
+        <ele>137</ele>
+        <time>2025-04-02T17:31:49Z</time>
+        <extensions>
+          <geotracker:meta c="0.05" s="1.31" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57344711" lon="10.54549366">
+        <ele>137</ele>
+        <time>2025-04-02T17:32:53Z</time>
+        <extensions>
+          <geotracker:meta c="0.08" s="1.24" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57354191" lon="10.54552007">
+        <ele>135</ele>
+        <time>2025-04-02T17:33:01Z</time>
+        <extensions>
+          <geotracker:meta c="0.2" s="1.37" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57364404" lon="10.54554412">
+        <ele>135</ele>
+        <time>2025-04-02T17:33:09Z</time>
+        <extensions>
+          <geotracker:meta c="0.37" s="1.52" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57374672" lon="10.54553289">
+        <ele>136</ele>
+        <time>2025-04-02T17:33:16Z</time>
+        <extensions>
+          <geotracker:meta c="6.17" s="1.51" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5738367" lon="10.54555477">
+        <ele>136</ele>
+        <time>2025-04-02T17:33:23Z</time>
+        <extensions>
+          <geotracker:meta c="6.13" s="1.59" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57392928" lon="10.54559517">
+        <ele>137</ele>
+        <time>2025-04-02T17:33:29Z</time>
+        <extensions>
+          <geotracker:meta c="0.36" s="1.77" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57403171" lon="10.5456209">
+        <ele>137</ele>
+        <time>2025-04-02T17:33:37Z</time>
+        <extensions>
+          <geotracker:meta c="0.17" s="1.79" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5741224" lon="10.54561621">
+        <ele>139</ele>
+        <time>2025-04-02T17:33:44Z</time>
+        <extensions>
+          <geotracker:meta c="0.23" s="1.46" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57421942" lon="10.54562962">
+        <ele>140</ele>
+        <time>2025-04-02T17:33:51Z</time>
+        <extensions>
+          <geotracker:meta c="6.03" s="1.49" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57431061" lon="10.5456406">
+        <ele>139</ele>
+        <time>2025-04-02T17:33:58Z</time>
+        <extensions>
+          <geotracker:meta c="6.21" s="1.42" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.574407" lon="10.5456675">
+        <ele>141</ele>
+        <time>2025-04-02T17:34:05Z</time>
+        <extensions>
+          <geotracker:meta c="0.3" s="1.71" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57450465" lon="10.54566289">
+        <ele>139</ele>
+        <time>2025-04-02T17:34:12Z</time>
+        <extensions>
+          <geotracker:meta c="0.01" s="1.48" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57459606" lon="10.5456981">
+        <ele>140</ele>
+        <time>2025-04-02T17:34:19Z</time>
+        <extensions>
+          <geotracker:meta c="0.25" s="1.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57469698" lon="10.54570966">
+        <ele>140</ele>
+        <time>2025-04-02T17:34:26Z</time>
+        <extensions>
+          <geotracker:meta c="0.17" s="1.6" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57478582" lon="10.5457587">
+        <ele>140</ele>
+        <time>2025-04-02T17:34:33Z</time>
+        <extensions>
+          <geotracker:meta c="0.39" s="1.41" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57487597" lon="10.54576591">
+        <ele>140</ele>
+        <time>2025-04-02T17:34:39Z</time>
+        <extensions>
+          <geotracker:meta c="0.1" s="1.66" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57497563" lon="10.54580103">
+        <ele>138</ele>
+        <time>2025-04-02T17:34:47Z</time>
+        <extensions>
+          <geotracker:meta c="0.2" s="1.25" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57507114" lon="10.54582835">
+        <ele>139</ele>
+        <time>2025-04-02T17:34:54Z</time>
+        <extensions>
+          <geotracker:meta c="0.3" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57516787" lon="10.54586766">
+        <ele>139</ele>
+        <time>2025-04-02T17:35:01Z</time>
+        <extensions>
+          <geotracker:meta c="0.17" s="1.6" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57526787" lon="10.54591058">
+        <ele>140</ele>
+        <time>2025-04-02T17:35:08Z</time>
+        <extensions>
+          <geotracker:meta c="0.29" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57535672" lon="10.5459379">
+        <ele>141</ele>
+        <time>2025-04-02T17:35:15Z</time>
+        <extensions>
+          <geotracker:meta c="0.17" s="1.16" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57544632" lon="10.54596087">
+        <ele>139</ele>
+        <time>2025-04-02T17:35:22Z</time>
+        <extensions>
+          <geotracker:meta c="0.19" s="1.37" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57554657" lon="10.5459954">
+        <ele>139</ele>
+        <time>2025-04-02T17:35:31Z</time>
+        <extensions>
+          <geotracker:meta c="0.41" s="1.41" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57563785" lon="10.54603547">
+        <ele>139</ele>
+        <time>2025-04-02T17:35:39Z</time>
+        <extensions>
+          <geotracker:meta c="0.09" s="1.07" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57572397" lon="10.54609096">
+        <ele>139</ele>
+        <time>2025-04-02T17:35:46Z</time>
+        <extensions>
+          <geotracker:meta c="0.17" s="1.02" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57582376" lon="10.5461301">
+        <ele>139</ele>
+        <time>2025-04-02T17:35:53Z</time>
+        <extensions>
+          <geotracker:meta c="0.29" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57591022" lon="10.54616874">
+        <ele>139</ele>
+        <time>2025-04-02T17:36:00Z</time>
+        <extensions>
+          <geotracker:meta c="0.17" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57599546" lon="10.5462223">
+        <ele>137</ele>
+        <time>2025-04-02T17:36:07Z</time>
+        <extensions>
+          <geotracker:meta c="0.26" s="0.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57608024" lon="10.54629866">
+        <ele>137</ele>
+        <time>2025-04-02T17:36:14Z</time>
+        <extensions>
+          <geotracker:meta c="0.75" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57615551" lon="10.54638139">
+        <ele>138</ele>
+        <time>2025-04-02T17:36:21Z</time>
+        <extensions>
+          <geotracker:meta c="0.6" s="0.74" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5762131" lon="10.54649773">
+        <ele>138</ele>
+        <time>2025-04-02T17:36:27Z</time>
+        <extensions>
+          <geotracker:meta c="1.01" s="1.6" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57626481" lon="10.54662815">
+        <ele>137</ele>
+        <time>2025-04-02T17:36:35Z</time>
+        <extensions>
+          <geotracker:meta c="1.09" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57634113" lon="10.54672647">
+        <ele>137</ele>
+        <time>2025-04-02T17:36:43Z</time>
+        <extensions>
+          <geotracker:meta c="0.87" s="1.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57641971" lon="10.54680744">
+        <ele>136</ele>
+        <time>2025-04-02T17:36:51Z</time>
+        <extensions>
+          <geotracker:meta c="0.56" s="1.17" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57650336" lon="10.54687701">
+        <ele>136</ele>
+        <time>2025-04-02T17:36:59Z</time>
+        <extensions>
+          <geotracker:meta c="0.27" s="1.35" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57658052" lon="10.54695521">
+        <ele>136</ele>
+        <time>2025-04-02T17:37:06Z</time>
+        <extensions>
+          <geotracker:meta c="0.58" s="1.23" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5766518" lon="10.54705144">
+        <ele>135</ele>
+        <time>2025-04-02T17:37:12Z</time>
+        <extensions>
+          <geotracker:meta c="0.94" s="2.8" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57674421" lon="10.54712277">
+        <ele>136</ele>
+        <time>2025-04-02T17:37:20Z</time>
+        <extensions>
+          <geotracker:meta c="0.51" s="1.95" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57683193" lon="10.54716501">
+        <ele>137</ele>
+        <time>2025-04-02T17:37:27Z</time>
+        <extensions>
+          <geotracker:meta c="0.19" s="1.37" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5769116" lon="10.54723467">
+        <ele>138</ele>
+        <time>2025-04-02T17:37:34Z</time>
+        <extensions>
+          <geotracker:meta c="0.37" s="1.48" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57699387" lon="10.54732125">
+        <ele>137</ele>
+        <time>2025-04-02T17:37:42Z</time>
+        <extensions>
+          <geotracker:meta c="0.5" s="1.28" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57709097" lon="10.54735235">
+        <ele>138</ele>
+        <time>2025-04-02T17:37:49Z</time>
+        <extensions>
+          <geotracker:meta c="0.43" s="1.11" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57716025" lon="10.54744908">
+        <ele>142</ele>
+        <time>2025-04-02T17:38:10Z</time>
+        <extensions>
+          <geotracker:meta c="1.1" s="1.56" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57718058" lon="10.54758528">
+        <ele>141</ele>
+        <time>2025-04-02T17:38:17Z</time>
+        <extensions>
+          <geotracker:meta c="0.7" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57724013" lon="10.54769257">
+        <ele>141</ele>
+        <time>2025-04-02T17:38:24Z</time>
+        <extensions>
+          <geotracker:meta c="1.47" s="1.55" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57728242" lon="10.547824">
+        <ele>139</ele>
+        <time>2025-04-02T17:38:31Z</time>
+        <extensions>
+          <geotracker:meta c="0.81" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57734926" lon="10.54791109">
+        <ele>138</ele>
+        <time>2025-04-02T17:38:38Z</time>
+        <extensions>
+          <geotracker:meta c="0.52" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57742181" lon="10.54800874">
+        <ele>138</ele>
+        <time>2025-04-02T17:38:45Z</time>
+        <extensions>
+          <geotracker:meta c="0.54" s="1.75" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57747646" lon="10.54811175">
+        <ele>138</ele>
+        <time>2025-04-02T17:38:51Z</time>
+        <extensions>
+          <geotracker:meta c="0.63" s="1.67" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5775405" lon="10.54820621">
+        <ele>137</ele>
+        <time>2025-04-02T17:38:58Z</time>
+        <extensions>
+          <geotracker:meta c="0.82" s="1.69" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57762348" lon="10.54828341">
+        <ele>137</ele>
+        <time>2025-04-02T17:39:05Z</time>
+        <extensions>
+          <geotracker:meta c="0.33" s="1.56" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57769569" lon="10.54837553">
+        <ele>138</ele>
+        <time>2025-04-02T17:39:12Z</time>
+        <extensions>
+          <geotracker:meta c="0.43" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57776727" lon="10.54845834">
+        <ele>138</ele>
+        <time>2025-04-02T17:39:19Z</time>
+        <extensions>
+          <geotracker:meta c="0.75" s="1.96" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57784757" lon="10.54851978">
+        <ele>138</ele>
+        <time>2025-04-02T17:39:25Z</time>
+        <extensions>
+          <geotracker:meta c="0.09" s="2.23" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57793189" lon="10.54857099">
+        <ele>138</ele>
+        <time>2025-04-02T17:39:32Z</time>
+        <extensions>
+          <geotracker:meta c="0.53" s="1.79" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5780269" lon="10.54857678">
+        <ele>140</ele>
+        <time>2025-04-02T17:39:39Z</time>
+        <extensions>
+          <geotracker:meta c="0.39" s="1.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57812509" lon="10.54860435">
+        <ele>139</ele>
+        <time>2025-04-02T17:39:47Z</time>
+        <extensions>
+          <geotracker:meta c="0.34" s="1.21" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5782131" lon="10.5486378">
+        <ele>139</ele>
+        <time>2025-04-02T17:39:53Z</time>
+        <extensions>
+          <geotracker:meta c="0.38" s="1.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57829809" lon="10.5486989">
+        <ele>140</ele>
+        <time>2025-04-02T17:39:59Z</time>
+        <extensions>
+          <geotracker:meta c="0.42" s="1.45" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57838246" lon="10.54875858">
+        <ele>141</ele>
+        <time>2025-04-02T17:40:06Z</time>
+        <extensions>
+          <geotracker:meta c="0.81" s="1.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57846217" lon="10.54885363">
+        <ele>141</ele>
+        <time>2025-04-02T17:40:13Z</time>
+        <extensions>
+          <geotracker:meta c="0.98" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57853073" lon="10.54894282">
+        <ele>141</ele>
+        <time>2025-04-02T17:40:20Z</time>
+        <extensions>
+          <geotracker:meta c="0.92" s="1.69" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57859695" lon="10.54903711">
+        <ele>141</ele>
+        <time>2025-04-02T17:40:27Z</time>
+        <extensions>
+          <geotracker:meta c="0.55" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57866836" lon="10.54911649">
+        <ele>143</ele>
+        <time>2025-04-02T17:40:33Z</time>
+        <extensions>
+          <geotracker:meta c="0.47" s="1.3" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57875637" lon="10.54919419">
+        <ele>142</ele>
+        <time>2025-04-02T17:40:42Z</time>
+        <extensions>
+          <geotracker:meta c="0.73" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57885021" lon="10.54922093">
+        <ele>141</ele>
+        <time>2025-04-02T17:40:50Z</time>
+        <extensions>
+          <geotracker:meta c="0.21" s="1.7" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57894161" lon="10.54923015">
+        <ele>142</ele>
+        <time>2025-04-02T17:40:55Z</time>
+        <extensions>
+          <geotracker:meta c="6.21" s="2.09" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57903134" lon="10.54926435">
+        <ele>142</ele>
+        <time>2025-04-02T17:41:02Z</time>
+        <extensions>
+          <geotracker:meta c="6.23" s="1.64" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57912434" lon="10.54928689">
+        <ele>142</ele>
+        <time>2025-04-02T17:41:09Z</time>
+        <extensions>
+          <geotracker:meta c="0.16" s="1.25" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57921319" lon="10.54932897">
+        <ele>141</ele>
+        <time>2025-04-02T17:41:17Z</time>
+        <extensions>
+          <geotracker:meta c="0.19" s="1.61" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57930128" lon="10.54929486">
+        <ele>143</ele>
+        <time>2025-04-02T17:41:23Z</time>
+        <extensions>
+          <geotracker:meta c="6.02" s="1.3" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57936138" lon="10.54939083">
+        <ele>142</ele>
+        <time>2025-04-02T17:41:32Z</time>
+        <extensions>
+          <geotracker:meta c="1.7" s="1.37" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57940178" lon="10.5495091">
+        <ele>141</ele>
+        <time>2025-04-02T17:41:39Z</time>
+        <extensions>
+          <geotracker:meta c="0.85" s="1.33" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57944151" lon="10.54962418">
+        <ele>140</ele>
+        <time>2025-04-02T17:41:47Z</time>
+        <extensions>
+          <geotracker:meta c="1.6" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57947579" lon="10.54976684">
+        <ele>140</ele>
+        <time>2025-04-02T17:41:54Z</time>
+        <extensions>
+          <geotracker:meta c="1.54" s="1.21" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57948237" lon="10.54990162">
+        <ele>139</ele>
+        <time>2025-04-02T17:42:01Z</time>
+        <extensions>
+          <geotracker:meta c="1.42" s="1.57" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5795009" lon="10.55004286">
+        <ele>138</ele>
+        <time>2025-04-02T17:42:08Z</time>
+        <extensions>
+          <geotracker:meta c="1.46" s="1.5" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57951867" lon="10.55018074">
+        <ele>138</ele>
+        <time>2025-04-02T17:42:15Z</time>
+        <extensions>
+          <geotracker:meta c="1.46" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57954172" lon="10.55030873">
+        <ele>138</ele>
+        <time>2025-04-02T17:42:22Z</time>
+        <extensions>
+          <geotracker:meta c="1.3" s="1.83" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57956179" lon="10.55044636">
+        <ele>138</ele>
+        <time>2025-04-02T17:42:29Z</time>
+        <extensions>
+          <geotracker:meta c="1.31" s="1.17" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57957365" lon="10.55059304">
+        <ele>137</ele>
+        <time>2025-04-02T17:42:36Z</time>
+        <extensions>
+          <geotracker:meta c="1.65" s="1.38" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57956963" lon="10.55072137">
+        <ele>140</ele>
+        <time>2025-04-02T17:42:48Z</time>
+        <extensions>
+          <geotracker:meta c="1.17" s="0.63" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5795887" lon="10.5508471">
+        <ele>135</ele>
+        <time>2025-04-02T17:42:56Z</time>
+        <extensions>
+          <geotracker:meta c="1.48" s="1.55" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57961682" lon="10.55097199">
+        <ele>134</ele>
+        <time>2025-04-02T17:43:03Z</time>
+        <extensions>
+          <geotracker:meta c="1.35" s="2" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57963932" lon="10.5511154">
+        <ele>132</ele>
+        <time>2025-04-02T17:43:10Z</time>
+        <extensions>
+          <geotracker:meta c="1.21" s="1.69" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57965173" lon="10.55126117">
+        <ele>131</ele>
+        <time>2025-04-02T17:43:17Z</time>
+        <extensions>
+          <geotracker:meta c="1.54" s="1.42" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57965475" lon="10.55140307">
+        <ele>129</ele>
+        <time>2025-04-02T17:43:25Z</time>
+        <extensions>
+          <geotracker:meta c="1.46" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57969611" lon="10.55153182">
+        <ele>129</ele>
+        <time>2025-04-02T17:43:32Z</time>
+        <extensions>
+          <geotracker:meta c="1.27" s="1.55" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57975135" lon="10.55164782">
+        <ele>128</ele>
+        <time>2025-04-02T17:43:39Z</time>
+        <extensions>
+          <geotracker:meta c="1.17" s="1.04" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57977515" lon="10.55177607">
+        <ele>126</ele>
+        <time>2025-04-02T17:43:45Z</time>
+        <extensions>
+          <geotracker:meta c="1.24" s="1.53" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57982586" lon="10.5518857">
+        <ele>128</ele>
+        <time>2025-04-02T17:43:52Z</time>
+        <extensions>
+          <geotracker:meta c="0.98" s="1.56" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57987708" lon="10.55200799">
+        <ele>126</ele>
+        <time>2025-04-02T17:43:59Z</time>
+        <extensions>
+          <geotracker:meta c="0.88" s="1.34" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.57993629" lon="10.55211478">
+        <ele>124</ele>
+        <time>2025-04-02T17:44:07Z</time>
+        <extensions>
+          <geotracker:meta c="0.54" s="1.09" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58001253" lon="10.55220539">
+        <ele>123</ele>
+        <time>2025-04-02T17:44:14Z</time>
+        <extensions>
+          <geotracker:meta c="0.76" s="1.68" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58008692" lon="10.55229072">
+        <ele>123</ele>
+        <time>2025-04-02T17:44:21Z</time>
+        <extensions>
+          <geotracker:meta c="0.66" s="2.09" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58016047" lon="10.55236733">
+        <ele>124</ele>
+        <time>2025-04-02T17:44:27Z</time>
+        <extensions>
+          <geotracker:meta c="0.62" s="1.72" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58023863" lon="10.55244452">
+        <ele>125</ele>
+        <time>2025-04-02T17:44:34Z</time>
+        <extensions>
+          <geotracker:meta c="0.67" s="1.62" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58031742" lon="10.55253019">
+        <ele>123</ele>
+        <time>2025-04-02T17:44:41Z</time>
+        <extensions>
+          <geotracker:meta c="0.7" s="1.73" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58040174" lon="10.55260537">
+        <ele>122</ele>
+        <time>2025-04-02T17:44:48Z</time>
+        <extensions>
+          <geotracker:meta c="0.69" s="1.48" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58046792" lon="10.55270017">
+        <ele>120</ele>
+        <time>2025-04-02T17:44:54Z</time>
+        <extensions>
+          <geotracker:meta c="0.79" s="2.26" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58055417" lon="10.55276882">
+        <ele>120</ele>
+        <time>2025-04-02T17:45:01Z</time>
+        <extensions>
+          <geotracker:meta c="0.5" s="1.58" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58063669" lon="10.5528228">
+        <ele>120</ele>
+        <time>2025-04-02T17:45:08Z</time>
+        <extensions>
+          <geotracker:meta c="0.29" s="1.75" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58072742" lon="10.5528746">
+        <ele>121</ele>
+        <time>2025-04-02T17:45:15Z</time>
+        <extensions>
+          <geotracker:meta c="0.39" s="1.7" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58082717" lon="10.55288935">
+        <ele>121</ele>
+        <time>2025-04-02T17:45:23Z</time>
+        <extensions>
+          <geotracker:meta c="0.03" s="1.78" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58092372" lon="10.55287745">
+        <ele>121</ele>
+        <time>2025-04-02T17:45:31Z</time>
+        <extensions>
+          <geotracker:meta c="6.11" s="1.23" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58102397" lon="10.55285272">
+        <ele>123</ele>
+        <time>2025-04-02T17:45:37Z</time>
+        <extensions>
+          <geotracker:meta c="6.17" s="1.84" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5811005" lon="10.55278466">
+        <ele>124</ele>
+        <time>2025-04-02T17:45:43Z</time>
+        <extensions>
+          <geotracker:meta c="5.7" s="1.51" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58117606" lon="10.55269598">
+        <ele>127</ele>
+        <time>2025-04-02T17:45:49Z</time>
+        <extensions>
+          <geotracker:meta c="5.41" s="1.91" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5812551" lon="10.5526197">
+        <ele>129</ele>
+        <time>2025-04-02T17:45:56Z</time>
+        <extensions>
+          <geotracker:meta c="5.7" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58133251" lon="10.55253471">
+        <ele>129</ele>
+        <time>2025-04-02T17:46:03Z</time>
+        <extensions>
+          <geotracker:meta c="5.63" s="1.55" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58142027" lon="10.55246707">
+        <ele>129</ele>
+        <time>2025-04-02T17:46:11Z</time>
+        <extensions>
+          <geotracker:meta c="5.89" s="1.56" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58149843" lon="10.55239608">
+        <ele>132</ele>
+        <time>2025-04-02T17:46:18Z</time>
+        <extensions>
+          <geotracker:meta c="5.81" s="1.48" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58157626" lon="10.55232969">
+        <ele>134</ele>
+        <time>2025-04-02T17:46:24Z</time>
+        <extensions>
+          <geotracker:meta c="5.98" s="1.71" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58166204" lon="10.55226238">
+        <ele>134</ele>
+        <time>2025-04-02T17:46:32Z</time>
+        <extensions>
+          <geotracker:meta c="6.11" s="1.61" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58175982" lon="10.55222601">
+        <ele>134</ele>
+        <time>2025-04-02T17:46:40Z</time>
+        <extensions>
+          <geotracker:meta c="6.26" s="1.51" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58185076" lon="10.55220338">
+        <ele>135</ele>
+        <time>2025-04-02T17:46:47Z</time>
+        <extensions>
+          <geotracker:meta c="6" s="1.83" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58194628" lon="10.55216985">
+        <ele>136</ele>
+        <time>2025-04-02T17:46:54Z</time>
+        <extensions>
+          <geotracker:meta c="6.17" s="1.77" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58204401" lon="10.55218049">
+        <ele>136</ele>
+        <time>2025-04-02T17:47:02Z</time>
+        <extensions>
+          <geotracker:meta c="0.21" s="1.46" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58214006" lon="10.55218636">
+        <ele>136</ele>
+        <time>2025-04-02T17:47:09Z</time>
+        <extensions>
+          <geotracker:meta c="6.2" s="1" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58220352" lon="10.55227906">
+        <ele>135</ele>
+        <time>2025-04-02T17:47:16Z</time>
+        <extensions>
+          <geotracker:meta c="0.61" s="1.06" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58229899" lon="10.55225786">
+        <ele>136</ele>
+        <time>2025-04-02T17:47:24Z</time>
+        <extensions>
+          <geotracker:meta c="5.82" s="1.32" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5823805" lon="10.55218577">
+        <ele>137</ele>
+        <time>2025-04-02T17:47:31Z</time>
+        <extensions>
+          <geotracker:meta c="6.04" s="1.47" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58247027" lon="10.55216675">
+        <ele>137</ele>
+        <time>2025-04-02T17:47:38Z</time>
+        <extensions>
+          <geotracker:meta c="6.21" s="1.36" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58256159" lon="10.55216197">
+        <ele>137</ele>
+        <time>2025-04-02T17:47:45Z</time>
+        <extensions>
+          <geotracker:meta c="0.05" s="1.3" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58265626" lon="10.55218066">
+        <ele>137</ele>
+        <time>2025-04-02T17:47:53Z</time>
+        <extensions>
+          <geotracker:meta c="0.23" s="1.4" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58274587" lon="10.55222777">
+        <ele>137</ele>
+        <time>2025-04-02T17:47:59Z</time>
+        <extensions>
+          <geotracker:meta c="0.38" s="1.5" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.5828348" lon="10.55227965">
+        <ele>136</ele>
+        <time>2025-04-02T17:48:06Z</time>
+        <extensions>
+          <geotracker:meta c="0.13" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58292184" lon="10.55233933">
+        <ele>136</ele>
+        <time>2025-04-02T17:48:13Z</time>
+        <extensions>
+          <geotracker:meta c="0.51" s="1.65" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58300399" lon="10.55239272">
+        <ele>136</ele>
+        <time>2025-04-02T17:48:19Z</time>
+        <extensions>
+          <geotracker:meta c="0.65" s="1.54" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58309397" lon="10.55242105">
+        <ele>137</ele>
+        <time>2025-04-02T17:48:25Z</time>
+        <extensions>
+          <geotracker:meta c="6.21" s="1.95" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58319497" lon="10.55244058">
+        <ele>138</ele>
+        <time>2025-04-02T17:48:33Z</time>
+        <extensions>
+          <geotracker:meta c="0.07" s="1.38" />
+        </extensions>
+      </trkpt>
+      <trkpt lat="45.58328373" lon="10.5523825">
+        <ele>138</ele>
+        <time>2025-04-02T17:48:41Z</time>
+        <extensions>
+          <geotracker:meta c="4.96" s="1.33" />
+        </extensions>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
