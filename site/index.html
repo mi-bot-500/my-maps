@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le mie tracce</title>
+<meta name="theme-color" content="#1f3d36">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231f3d36'/><path d='M6 24c5 0 4-8 9-8s4-8 11-8' fill='none' stroke='%23f4a259' stroke-width='3.5' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<button id="open" class="fab" aria-label="Apri elenco" aria-controls="side">☰</button>
+
+<aside id="side" aria-label="Elenco tracce">
+  <header>
+    <div class="row"><h1>Le mie tracce</h1><button id="close" class="icon" aria-label="Chiudi elenco">✕</button></div>
+    <p id="stats" aria-live="polite">Caricamento…</p>
+  </header>
+  <div id="sets" role="group" aria-label="Raccolte"></div>
+  <div id="ways" role="group" aria-label="Mezzo"></div>
+  <div id="filters">
+    <input id="q" type="search" placeholder="Cerca luogo, data o commento" aria-label="Cerca">
+    <details id="more">
+      <summary>Filtri <span id="active"></span></summary>
+      <div class="grid">
+        <label>Dal <input id="from" type="date"></label>
+        <label>Al <input id="to" type="date"></label>
+        <label>Km min <input id="kmin" type="number" min="0" inputmode="numeric"></label>
+        <label>Km max <input id="kmax" type="number" min="0" inputmode="numeric"></label>
+      </div>
+      <label class="check"><input id="inview" type="checkbox"> Nella zona visibile</label>
+      <label class="check"><input id="noted" type="checkbox"> Con commenti</label>
+      <label>Colore <select id="color"><option value="way">per mezzo</option><option value="year">per anno</option></select></label>
+      <button id="reset" class="link">Azzera i filtri</button>
+    </details>
+  </div>
+  <div id="solo" hidden><span></span><button class="link">Mostra tutto</button></div>
+  <div id="list"></div>
+</aside>
+
+<section id="card" hidden aria-label="Dettagli traccia">
+  <div class="row"><h2></h2><button class="icon" aria-label="Chiudi dettagli">✕</button></div>
+  <p class="meta"></p>
+  <div class="ways"></div>
+  <div id="profile"></div>
+  <div class="text"></div>
+  <div class="actions">
+    <button data-a="fit">Centra</button><button data-a="solo">Solo questa</button>
+    <button data-a="share">Condividi</button><a data-a="gpx" download>Scarica</a>
+  </div>
+</section>
+
+<div id="layers"><button class="fab" aria-label="Mappe" aria-expanded="false">🗺</button><div hidden></div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
