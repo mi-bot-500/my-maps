@@ -133,7 +133,8 @@ function decode(str) {
   while (i < str.length) { lat += next(); lon += next(); out.push([lon / 1e5, lat / 1e5]); }
   return out;
 }
-const getJSON = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); };
+// The site lets files live 10 minutes in the cache: asking whether they changed keeps the lists and the lines of one version.
+const getJSON = async url => { const r = await fetch(url, url.startsWith('data/') ? { cache: 'no-cache' } : {}); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); };
 function loadSet(s) {
   return loaded[s] ??= getJSON(`data/${s}.json`).then(lines => {
     for (const t of tracks) if (t.set === s) {
