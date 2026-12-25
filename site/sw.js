@@ -9,7 +9,10 @@ self.addEventListener('fetch', e => {
     const cache = await caches.open(CACHE);
     try {
       const r = await fetch(e.request);
-      if (r.ok) e.waitUntil(cache.put(e.request, r.clone()));
+      if (r.ok) {
+        const copy = r.clone();
+        e.waitUntil((async () => { if (own && url.search) await cache.delete(e.request, { ignoreSearch: true }); await cache.put(e.request, copy); })());   // one version of a file is enough
+      }
       return r;
     } catch (err) {
       const hit = await cache.match(e.request, { ignoreSearch: true });

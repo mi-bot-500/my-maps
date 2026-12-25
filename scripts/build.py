@@ -353,6 +353,12 @@ def main():
     tmp = out + '.tmp'
     shutil.rmtree(tmp, ignore_errors=True)
     shutil.copytree(os.path.join(ROOT, 'site'), tmp)
+    # A version in the address: after an update the browser must not join the new page with an old script from its cache.
+    page = os.path.join(tmp, 'index.html')
+    with open(page, encoding='utf-8') as f: html = f.read()
+    for name in ('app.js', 'style.css'):
+        with open(os.path.join(tmp, name), 'rb') as f: html = html.replace(f'"{name}"', f'"{name}?v={hashlib.sha1(f.read()).hexdigest()[:8]}"')
+    with open(page, 'w', encoding='utf-8') as f: f.write(html)
     os.makedirs(tmp + '/data/t')
     dump = lambda path, v: open(os.path.join(tmp, path), 'w', encoding='utf-8').write(json.dumps(v, ensure_ascii=False, separators=(',', ':')))
     tracks, lines, skipped, built = [], {k: {} for k in SETS}, [], []
