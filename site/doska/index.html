@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Dov'è la tavola</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root { --ink: #10202b; --muted: #51626e; --line: #d5dde2; --board: #e4002b; --me: #0b63ce; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; height: 100dvh; font: 17px/1.35 system-ui, sans-serif; color: var(--ink); background: #fff; }
+#map { flex: 1; min-height: 0; }
+#info { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+#seen { font-size: 20px; font-weight: 700; }
+#seen.late { color: #9a4b00; } #seen.lost { color: #b00020; }
+#more, #drift { color: var(--muted); }
+#way { display: flex; align-items: center; gap: 14px; margin: 8px 0; }
+#way[hidden] { display: none; }
+#arrow { width: 54px; height: 54px; flex: none; }
+#dist { font-size: 32px; font-weight: 700; line-height: 1.1; }
+#north { color: var(--muted); font-size: 15px; }
+#coord { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 6px 0 8px; user-select: all; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+button, .row a { flex: 1 1 auto; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #f3f6f8; color: var(--ink); font: 600 16px system-ui, sans-serif; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+#locate { background: var(--me); border-color: var(--me); color: #fff; }
+button:focus-visible, .row a:focus-visible { outline: 3px solid #ffb000; outline-offset: 2px; }
+.dot { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
+.dot.board { background: var(--board); width: 28px; height: 28px; } .dot.me { background: var(--me); }
+@media (min-width: 800px) { body { flex-direction: row-reverse; } #info { width: 380px; border-top: 0; border-right: 1px solid var(--line); overflow: auto; } }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<section id="info">
+  <div id="seen" role="status">Cerco la tavola…</div>
+  <div id="more"></div>
+  <div id="drift"></div>
+  <div id="way" hidden>
+    <svg id="arrow" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4 45 48 27 38 9 48Z" fill="#e4002b"/></svg>
+    <div><div id="dist"></div><div id="north"></div></div>
+  </div>
+  <div id="coord"></div>
+  <div class="row">
+    <button id="locate">Dove sono io</button>
+    <button id="copy">Copia coordinate</button>
+    <a id="gmaps" target="_blank" rel="noopener">Google Maps</a>
+    <button id="base">Satellite</button>
+    <button id="fit">Tutto il percorso</button>
+  </div>
+</section>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const DB = 'https://replygpx-default-rtdb.europe-west1.firebasedatabase.app';
+const GAP = 3 * 3600;          // a longer pause starts a new outing
+const $ = id => document.getElementById(id), rad = d => d * Math.PI / 180;
+const points = new Map();      // seconds -> {lat, lon, acc, batt}
+let me = null, heading = null, stream = null, heard = 0, online = false, loaded = false, framed = false;
+
+const raster = (tiles, by) => ({ type: 'raster', tiles, tileSize: 256, maxzoom: 19, attribution: by });
+const map = new maplibregl.Map({ container: 'map', center: [10.8, 45.7], zoom: 7, maxZoom: 19, style: { version: 8,
+  sources: { osm: raster(['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], '© OpenStreetMap'),
+    sat: raster(['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], '© Esri'),
+    track: { type: 'geojson', data: line([]) }, link: { type: 'geojson', data: line([]) } },
+  layers: [{ id: 'osm', type: 'raster', source: 'osm' }, { id: 'sat', type: 'raster', source: 'sat', layout: { visibility: 'none' } },
+    { id: 'track-edge', type: 'line', source: 'track', paint: { 'line-color': '#fff', 'line-width': 7 } },
+    { id: 'track', type: 'line', source: 'track', paint: { 'line-color': '#e4002b', 'line-width': 4 } },
+    { id: 'link', type: 'line', source: 'link', paint: { 'line-color': '#0b63ce', 'line-width': 3, 'line-dasharray': [2, 2] } }] } });
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+map.addControl(new maplibregl.ScaleControl(), 'top-left');
+const pin = kind => new maplibregl.Marker({ element: Object.assign(document.createElement('div'), { className: 'dot ' + kind }) });
+const boardPin = pin('board'), mePin = pin('me');
+
+function line(c) { return { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c.length > 1 ? c : [] } }; }
+function metres(a, b) {
+  const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lon - a.lon) / 2) ** 2;
+  return 12742000 * Math.asin(Math.sqrt(h));
+}
+function bearing(a, b) {
+  const y = Math.sin(rad(b.lon - a.lon)) * Math.cos(rad(b.lat));
+  const x = Math.cos(rad(a.lat)) * Math.sin(rad(b.lat)) - Math.sin(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.cos(rad(b.lon - a.lon));
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+const wind = d => ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ovest', 'ovest', 'nord-ovest'][Math.round(d / 45) % 8];
+const far = m => m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(m < 10000 ? 2 : 1).replace('.', ',') + ' km';
+function ago(s) {
+  if (s < 60) return 'meno di un minuto fa';
+  const m = Math.floor(s / 60), h = Math.floor(m / 60);
+  if (m < 60) return m === 1 ? 'un minuto fa' : m + ' minuti fa';
+  return h < 48 ? `${h} h ${m % 60} min fa` : Math.floor(h / 24) + ' giorni fa';
+}
+
+// The last outing only: from the newest point back to the first long pause.
+function outing() {
+  const all = [...points].map(([t, p]) => ({ t, ...p })).sort((a, b) => a.t - b.t);
+  let i = all.length - 1;
+  while (i > 0 && all[i].t - all[i - 1].t < GAP) i--;
+  return all.slice(Math.max(i, 0));
+}
+function drift(way) {
+  const last = way[way.length - 1], from = way.find(p => last.t - p.t <= 600);
+  if (!from || last.t - from.t < 120) return '';
+  const m = metres(from, last);
+  if (m < 30) return 'Quasi ferma negli ultimi minuti';
+  return `Si sposta verso ${wind(bearing(from, last))}, ${(m / (last.t - from.t) * 3.6).toFixed(1).replace('.', ',')} km/h`;
+}
+
+function draw() {
+  const way = outing(), last = way[way.length - 1];
+  if (map.getSource('track')) map.getSource('track').setData(line(way.map(p => [p.lon, p.lat])));
+  if (last) {
+    boardPin.setLngLat([last.lon, last.lat]).addTo(map);
+    if (!framed) { framed = true; frame(way); }
+  }
+  say(way);
+}
+function say(way = outing()) {
+  const last = way[way.length - 1], net = online ? '' : ' · connessione in corso…';
+  $('copy').disabled = !last;
+  if (!last) { $('seen').textContent = loaded ? 'Nessuna posizione ricevuta' : 'Cerco la tavola…'; $('more').textContent = net.slice(3); return; }
+  const age = Math.max(0, Date.now() / 1000 - last.t);
+  $('seen').textContent = 'Tavola vista ' + ago(age);
+  $('seen').className = age > 600 ? 'lost' : age > 180 ? 'late' : '';
+  const when = new Date(last.t * 1000).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  $('more').textContent = [when, last.batt >= 0 && `batteria ${Math.round(last.batt)}%`, last.acc > 0 && `precisione ${Math.round(last.acc)} m`].filter(Boolean).join(' · ') + net;
+  $('drift').textContent = age < 1800 ? drift(way) : '';
+  const c = last.lat.toFixed(5) + ', ' + last.lon.toFixed(5);
+  $('coord').textContent = c;
+  $('gmaps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c);
+  $('way').hidden = !me;
+  if (me) {
+    const b = bearing(me, last);
+    $('dist').textContent = far(metres(me, last));
+    $('north').textContent = `verso ${wind(b)}, ${Math.round(b) % 360}°` + (heading === null ? ' (freccia: nord in alto)' : '');
+    $('arrow').style.transform = `rotate(${b - (heading || 0)}deg)`;
+    if (map.getSource('link')) map.getSource('link').setData(line([[me.lon, me.lat], [last.lon, last.lat]]));
+  }
+}
+function frame(way = outing()) {
+  const all = me ? [...way, me] : way;
+  if (!all.length) return;
+  const b = new maplibregl.LngLatBounds();
+  all.forEach(p => b.extend([p.lon, p.lat]));
+  map.fitBounds(b, { padding: 50, maxZoom: 16, animate: false });
+}
+
+// Firebase sends the whole list first, then every new point; points saved offline may come late and out of order.
+function put(key, v) {
+  const t = Number(key);
+  if (!t) return;
+  const p = v && { lat: Number(v.lat), lon: Number(v.lon), acc: Number(v.acc), batt: Number(v.batt) };
+  if (p && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180) points.set(t, p); else points.delete(t);
+}
+function take(e, whole) {
+  heard = Date.now(); online = loaded = true;
+  const { path, data } = JSON.parse(e.data), key = path.split('/')[1];
+  if (key) put(key, data);
+  else { if (whole) points.clear(); for (const k in data || {}) put(k, data[k]); }
+  draw();
+}
+function listen() {
+  if (stream) stream.close();
+  heard = Date.now();
+  stream = new EventSource(`${DB}/points.json?orderBy=${encodeURIComponent('"$key"')}&limitToLast=3000`);
+  stream.addEventListener('put', e => take(e, true));
+  stream.addEventListener('patch', e => take(e, false));
+  stream.addEventListener('keep-alive', () => { heard = Date.now(); online = true; });
+  stream.onerror = () => { online = false; say(); };
+}
+setInterval(() => { if (Date.now() - heard > 75000 || stream.readyState === 2) { online = false; listen(); } say(); }, 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) listen(); });
+map.on('load', draw);
+listen();
+
+let watching = false;
+function locate() {
+  if (watching) return frame();
+  if (!navigator.geolocation) return void ($('locate').textContent = 'Posizione non disponibile');
+  watching = true;
+  $('locate').textContent = 'Cerco la mia posizione…';
+  navigator.geolocation.watchPosition(p => {
+    const first = !me;
+    me = { lat: p.coords.latitude, lon: p.coords.longitude };
+    mePin.setLngLat([me.lon, me.lat]).addTo(map);
+    $('locate').textContent = 'Io e la tavola';
+    say(); if (first) frame();
+  }, e => {
+    if (me) return;                    // keep the last known place
+    $('locate').textContent = e.code === 1 ? 'Posizione non consentita' : 'Riprova: dove sono io';
+    watching = false;
+  }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+}
+addEventListener('deviceorientationabsolute', e => { if (e.absolute && e.alpha !== null) { heading = (360 - e.alpha + (screen.orientation ? screen.orientation.angle : 0)) % 360; if (me) say(); } });
+$('locate').onclick = locate;
+if (navigator.permissions) navigator.permissions.query({ name: 'geolocation' }).then(s => { if (s.state === 'granted') locate(); }).catch(() => {});
+$('fit').onclick = () => frame();
+$('base').onclick = () => {
+  const sat = map.getLayoutProperty('sat', 'visibility') === 'none';
+  map.setLayoutProperty('sat', 'visibility', sat ? 'visible' : 'none');
+  $('base').textContent = sat ? 'Mappa' : 'Satellite';
+};
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('coord').textContent); $('copy').textContent = 'Copiate'; }
+  catch { getSelection().selectAllChildren($('coord')); $('copy').textContent = 'Tieni premuto e copia'; }
+  setTimeout(() => $('copy').textContent = 'Copia coordinate', 2000);
+};
+</script>
+</body>
+</html>
