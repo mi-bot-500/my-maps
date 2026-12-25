@@ -15,6 +15,7 @@ body { display: flex; flex-direction: column; height: 100dvh; font: 17px/1.35 sy
 #info { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 #seen { font-size: 20px; font-weight: 700; }
 #seen.late { color: #9a4b00; } #seen.lost { color: #b00020; }
+#alive { color: #9a4b00; font-weight: 600; }
 #more, #drift { color: var(--muted); }
 #way { display: flex; align-items: center; gap: 14px; margin: 8px 0; }
 #way[hidden] { display: none; }
@@ -36,6 +37,7 @@ button:focus-visible, .row a:focus-visible { outline: 3px solid #ffb000; outline
 <section id="info">
   <div id="seen" role="status">Cerco la tavola…</div>
   <div id="more"></div>
+  <div id="alive"></div>
   <div id="drift"></div>
   <div id="way" hidden>
     <svg id="arrow" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4 45 48 27 38 9 48Z" fill="#e4002b"/></svg>
@@ -56,6 +58,7 @@ const DB = 'https://replygpx-default-rtdb.europe-west1.firebasedatabase.app';
 const GAP = 3 * 3600;          // a longer pause starts a new outing
 const $ = id => document.getElementById(id), rad = d => d * Math.PI / 180;
 const points = new Map();      // seconds -> {lat, lon, acc, batt}
+let alive = null;               // the phone's last sign of life without a position: {t, fix, batt}
 let me = null, heading = null, stream = null, heard = 0, online = false, loaded = false, framed = false;
 
 const raster = (tiles, by) => ({ type: 'raster', tiles, tileSize: 256, maxzoom: 19, attribution: by });
@@ -117,6 +120,8 @@ function draw() {
 }
 function say(way = outing()) {
   const last = way[way.length - 1], net = online ? '' : ' · connessione in corso…';
+  const sign = alive && (!last || alive.t > last.t) && Date.now() / 1000 - alive.t < 86400;
+  $('alive').textContent = sign ? `Telefono acceso ma senza GPS, segnale ${ago(Math.max(0, Date.now() / 1000 - alive.t))}${alive.batt >= 0 ? `, batteria ${Math.round(alive.batt)}%` : ''}` : '';
   $('copy').disabled = !last;
   if (!last) { $('seen').textContent = loaded ? 'Nessuna posizione ricevuta' : 'Cerco la tavola…'; $('more').textContent = net.slice(3); return; }
   const age = Math.max(0, Date.now() / 1000 - last.t);
@@ -168,8 +173,17 @@ function listen() {
   stream.addEventListener('keep-alive', () => { heard = Date.now(); online = true; });
   stream.onerror = () => { online = false; say(); };
 }
+async function askAlive() {
+  try {
+    const r = await fetch(`${DB}/state.json?orderBy=${encodeURIComponent('"$key"')}&limitToLast=1`, { cache: 'no-store' });
+    const [k, v] = (r.ok && Object.entries(await r.json() || {})[0]) || [];
+    if (v) { alive = { t: Number(k), batt: Number(v.batt) }; say(); }
+  } catch { }                          // the position matters more
+}
+askAlive();
+setInterval(() => { if (!document.hidden) askAlive(); }, 30000);
 setInterval(() => { if (Date.now() - heard > 75000 || stream.readyState === 2) { online = false; listen(); } say(); }, 10000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) listen(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { listen(); askAlive(); } });
 map.on('load', draw);
 listen();
 
