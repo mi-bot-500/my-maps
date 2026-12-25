@@ -84,7 +84,7 @@ function setRaster(kind, def) {
   if (map.getSource(kind)) map.removeSource(kind);
   if (!def) return;
   map.addSource(kind, { type: 'raster', tiles: def.tiles, tileSize: 256, maxzoom: def.max, attribution: def.by });
-  const above = (kind === 'base' && map.getStyle().layers.find(l => l.id.startsWith('over-'))?.id) || 'radio';
+  const above = (kind === 'base' && map.getStyle().layers.find(l => /^(over|sky)-/.test(l.id))?.id) || 'radio';
   map.addLayer({ id: kind, type: 'raster', source: kind }, map.getLayer(above) ? above : undefined);
 }
 const fc = (features = []) => ({ type: 'FeatureCollection', features });
@@ -115,6 +115,9 @@ function addLayers() {
   for (const s of ['downloaded', 'google', 'daily', 'archive']) map.addLayer({
     id: 'lines-' + s, type: 'line', source: s, layout: { 'line-join': 'round', 'line-cap': 'round' },
     paint: { 'line-color': lineColor(s), 'line-width': WIDTH, 'line-opacity': 0.8 } });
+  map.addSource('poi', { type: 'geojson', data: fc(), attribution: '© OpenStreetMap' });
+  for (const k of Object.keys(POI).reverse()) map.addLayer({ id: 'poi-' + k, type: 'symbol', source: 'poi', minzoom: POI[k][2], filter: ['==', ['get', 'k'], k],
+    layout: { visibility: 'none', 'icon-image': POI[k][0], 'icon-size': 0.8, 'icon-padding': 0 } });
   for (const s of ['sel', 'dot', 'notes']) map.addSource(s, { type: 'geojson', data: fc() });
   const wide = d => ['interpolate', ['linear'], ['zoom'], 6, 3 + d, 12, 5 + d, 16, 7 + d];
   map.addLayer({ id: 'sel-case', type: 'line', source: 'sel', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': wide(4) } });
@@ -168,8 +171,122 @@ async function drawHeat() {
   const list = filtered.filter(t => t.set !== 'downloaded' && t.date && t.geo && (!solo || solo.has(t.id))), key = [...ways, ...list.map(t => t.id)].join();
   if (drawn.heat !== key) { drawn.heat = key; map.getSource('heat').setData(fc(list.flatMap(t => t.geo.filter(f => allWays() || ways.has(f.properties.way))))); }
 }
+/* ---------- useful places of OpenStreetMap ---------- */
+const POI = { hut: ['🛏️', 'Rifugi', 9], shelter: ['🛖', 'Bivacchi e ripari', 10], pass: ['⛰️', 'Passi', 10], water: ['💧', 'Acqua', 12], parking: ['🅿️', 'Parcheggi sentieri', 11] };
+let poi = store.get('poi', []).filter(k => POI[k]), poiSquares;
+const poiLoaded = new Map();           // square -> its places
+async function drawPoi() {
+  for (const k in POI) show('poi-' + k, poi.includes(k));
+  if (!poi.length || map.getZoom() < Math.min(...poi.map(k => POI[k][2]))) return;
+  try {
+    poiSquares ??= getJSON('data/poi.json').then(l => new Set(l)); const have = await poiSquares, b = map.getBounds(), want = [];
+    for (let a = Math.floor(b.getSouth()); a <= b.getNorth(); a++) for (let o = Math.floor(b.getWest()); o <= b.getEast(); o++) if (have.has(`${a}_${o}`) && !poiLoaded.has(`${a}_${o}`)) want.push(`${a}_${o}`);
+    if (!want.length) return;
+    for (const q of want) poiLoaded.set(q, []);
+    await Promise.all(want.map(async q => { try { poiLoaded.set(q, await getJSON(`data/poi/${q}.json`)); } catch (e) { poiLoaded.delete(q); throw e; } }));
+  } catch { poiSquares = poiSquares && await poiSquares.catch(() => null) ? poiSquares : null; toast('Errore di caricamento: punti utili'); }
+  map.getSource('poi').setData(fc([...poiLoaded.values()].flat().map(([k, lon, lat, name, x]) => ({ type: 'Feature', properties: { k: k === 'spring' ? 'water' : k, spring: k === 'spring', name, ...x }, geometry: { type: 'Point', coordinates: [lon, lat] } }))));
+}
+function sayPoi(f) {
+  const p = f.properties, [lon, lat] = f.geometry.coordinates, c = el('div'), row = (...x) => c.append(el('div', {}, ...x));
+  const what = p.k === 'water' ? (p.spring ? 'Sorgente, potabilità non indicata' : 'Acqua potabile') : { hut: 'Rifugio', shelter: 'Bivacco o riparo', pass: 'Passo', parking: 'Parcheggio vicino a un sentiero' }[p.k];
+  c.append(el('strong', { textContent: p.name || what }));
+  if (p.name) row(what);
+  if (p.ele) row(`Quota: ${parseFloat(p.ele) || p.ele} m`);
+  if (p.fee) row(p.fee === 'no' ? 'Gratuito' : 'A pagamento');
+  if (p.seasonal && p.seasonal !== 'no') row('Solo in certe stagioni');
+  if (p.hours) row(`Orari: ${p.hours}`);
+  if (p.phone) row(el('a', { href: 'tel:' + p.phone.split(';')[0].replace(/[^+\d]/g, ''), textContent: p.phone }));
+  if (/^https?:\/\//.test(p.web || '')) row(el('a', { href: p.web, target: '_blank', rel: 'noopener', textContent: 'Sito web' }));
+  row(el('a', { href: `https://www.google.com/maps?q=${lat.toFixed(5)},${lon.toFixed(5)}`, target: '_blank', rel: 'noopener', textContent: 'Apri in Google Maps' }));
+  say([lon, lat], c);
+}
+
+/* ---------- weather: rain radar and snow ---------- */
+let sky = store.get('sky', []).filter(n => ['rain', 'snow'].includes(n));
+const under = () => map.getLayer('radio') ? 'radio' : undefined;
+const RAIN = { frames: [], at: 0, timer: 0, all: false };
+const rainTime = el('b'), rainPlay = el('button', { textContent: '▶' }), rainBar = el('input', { type: 'range', min: 0, step: 1 });
+rainPlay.setAttribute('aria-label', 'Animazione della pioggia'); rainBar.setAttribute('aria-label', 'Ora del radar');
+const rainId = f => 'sky-rain-' + f.time;
+function rainStop() { clearTimeout(RAIN.timer); RAIN.timer = 0; rainPlay.textContent = '▶'; }
+function rainShow(i) {
+  RAIN.at = i; const now = RAIN.frames[i]; if (!now) return;
+  RAIN.frames.forEach((f, n) => {
+    const id = rainId(f);
+    if ((RAIN.all || n === i) && !map.getSource(id)) {
+      // The free radar has tiles up to zoom 7 and a limit of requests: large tiles keep them few.
+      map.addSource(id, { type: 'raster', tiles: [`${RAIN.host}${f.path}/512/{z}/{x}/{y}/2/1_0.png`], tileSize: 512, maxzoom: 7, attribution: '<a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>' });
+      map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-opacity': 0, 'raster-opacity-transition': { duration: 0 }, 'raster-fade-duration': 0 } }, under());
+    }
+    if (map.getLayer(id)) map.setPaintProperty(id, 'raster-opacity', n === i ? 0.7 : 0);
+  });
+  rainBar.max = RAIN.frames.length - 1; rainBar.value = i;
+  rainTime.textContent = new Date(now.time * 1000).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+}
+rainBar.oninput = () => { rainStop(); RAIN.all = true; rainShow(+rainBar.value); };
+rainPlay.onclick = () => {
+  if (RAIN.timer) return rainStop();
+  if (!RAIN.frames.length) return;
+  RAIN.all = true; rainPlay.textContent = '⏸';
+  const step = () => { const last = RAIN.at >= RAIN.frames.length - 1; rainShow(last ? 0 : RAIN.at + 1); RAIN.timer = setTimeout(step, RAIN.at === RAIN.frames.length - 1 ? 2000 : 600); };
+  step();
+};
+async function drawRain() {
+  if (!sky.includes('rain')) { rainStop(); for (const f of RAIN.frames) if (map.getSource(rainId(f))) { map.removeLayer(rainId(f)); map.removeSource(rainId(f)); } Object.assign(RAIN, { frames: [], at: 0, all: false }); return; }
+  try {
+    const d = await getJSON('https://api.rainviewer.com/public/weather-maps.json');
+    if (!sky.includes('rain') || RAIN.timer) return;                       // switched off or playing meanwhile
+    const latest = RAIN.at >= RAIN.frames.length - 1, seen = RAIN.frames[RAIN.at]?.time, frames = d.radar.past;
+    for (const f of RAIN.frames) if (!frames.some(n => n.time === f.time) && map.getSource(rainId(f))) { map.removeLayer(rainId(f)); map.removeSource(rainId(f)); }
+    Object.assign(RAIN, { host: d.host, frames });
+    const same = frames.findIndex(f => f.time === seen);
+    rainShow(latest || same < 0 ? frames.length - 1 : same);
+  } catch { rainTime.textContent = '–'; toast('Radar della pioggia non disponibile'); }
+}
+setInterval(() => { if (mapReady && sky.includes('rain') && !document.hidden) drawRain(); }, 300000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && mapReady && sky.includes('rain')) drawRain(); });
+
+// Snow of the NASA satellites, about 400 m a pixel. Clouds hide the ground, so every pixel takes the latest day it was seen clearly.
+const SNOW_DAYS = 8, snowUrl = (sat, ago, tile) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_${sat}_NDSI_Snow_Cover/default/${new Date(Date.now() - ago * 864e5).toISOString().slice(0, 10)}/GoogleMapsCompatible_Level8/${tile}.png`;
+async function snowPixels(url, signal) {
+  const r = await fetch(url, { signal }); if (r.status === 404 || r.status === 400) return null; if (!r.ok) throw new Error(r.status);
+  // Cloud and bare ground differ only in the colour of transparent pixels: without the tRNS part of the PNG they become readable.
+  const b = new Uint8Array(await r.arrayBuffer()), v = new DataView(b.buffer), keep = [b.subarray(0, 8)];
+  for (let i = 8; i < b.length;) { const n = v.getUint32(i) + 12; if (String.fromCharCode(...b.subarray(i + 4, i + 8)) !== 'tRNS') keep.push(b.subarray(i, i + n)); i += n; }
+  const img = await createImageBitmap(new Blob(keep, { type: 'image/png' }), { colorSpaceConversion: 'none' });
+  const x = el('canvas', { width: 256, height: 256 }).getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+  return x.getImageData(0, 0, 256, 256).data;
+}
+maplibregl.addProtocol('neve', async ({ url }, { signal }) => {
+  const [z, x, y] = url.slice(7).split('/'), c = el('canvas', { width: 256, height: 256 }), g = c.getContext('2d'), out = g.createImageData(256, 256), known = new Uint8Array(65536);
+  let left = 65536, answers = 0;
+  for (let ago = 0; ago < SNOW_DAYS && left > 600; ago++) {
+    const day = await Promise.all(['NOAA21', 'NOAA20'].map(sat => snowPixels(snowUrl(sat, ago, `${z}/${y}/${x}`), signal).then(p => { answers++; return p; }).catch(e => { if (signal.aborted) throw e; return null; })));
+    for (const p of day) if (p) for (let i = 0, k = 0; i < 65536; i++, k += 4) {
+      if (known[i]) continue;
+      const r = p[k], gr = p[k + 1], bl = p[k + 2];
+      const ground = (r === 0 && gr === 255 && bl === 0) || (r === 0 && gr === 0 && bl === 255), index = (r === 240 && gr <= 240) || (r === 255 && gr === 0 && bl === 0);
+      if (!ground && !index) continue;                                     // cloud, night or no data
+      known[i] = 1; left--;
+      if (index && (gr < 210 || (gr === 210 && bl >= 147))) out.data.set(gr <= 150 ? [60, 150, 255, 160] : [150, 215, 255, 150], k);    // index from 40: snow; from 70: a full cover
+    }
+  }
+  if (!answers) throw new Error('snow');
+  g.putImageData(out, 0, 0);
+  return { data: await createImageBitmap(c) };
+});
+function drawSnow() {
+  const on = sky.includes('snow'), has = map.getLayer('sky-snow');
+  if (!on && has) { map.removeLayer('sky-snow'); map.removeSource('sky-snow'); }
+  if (!on || has) return;
+  map.addSource('sky-snow', { type: 'raster', tiles: ['neve://{z}/{x}/{y}'], tileSize: 256, maxzoom: 8, attribution: 'NASA GIBS' });
+  map.addLayer({ id: 'sky-snow', type: 'raster', source: 'sky-snow' }, map.getStyle().layers.find(l => l.id.startsWith('sky-rain'))?.id || under());
+}
 function legend() {
-  const parts = [];
+  const parts = [], swatch = (name, color) => { const c = el('span', { textContent: name }); c.style.setProperty('--c', color); return c; };
+  if (sky.includes('rain')) parts.push(el('div', { className: 'rain' }, el('strong', { textContent: 'Pioggia' }), rainPlay, rainBar, rainTime));
+  if (sky.includes('snow')) parts.push(el('strong', { textContent: 'Neve, ultimi 8 giorni' }), swatch('parziale', '#96d7ff'), swatch('piena', '#3c96ff'));
   if (extra.includes('radio')) parts.push(el('strong', { textContent: 'Segnale mobile' }), ...SIGNAL.map(([, name, color]) => { const c = el('span', { textContent: name }); c.style.setProperty('--c', color); return c; }));
   if (extra.includes('heat')) parts.push(el('strong', { textContent: 'Zone frequenti' }), el('em', { textContent: 'una volta → spesso' }));
   $('#legend').replaceChildren(...parts); $('#legend').hidden = !parts.length;
@@ -341,11 +458,14 @@ function nearest(ll) {
 }
 
 /* ---------- map events ---------- */
+const poiLayers = () => Object.keys(POI).map(k => 'poi-' + k);
 const around = (p, r) => [[p.x - r, p.y - r], [p.x + r, p.y + r]];
 map.on('click', e => {
   if (!mapReady) return;
   const n = map.queryRenderedFeatures(around(e.point, 8), { layers: ['notes', 'icons'] })[0];
   if (n) return say(n.geometry.coordinates, n.properties.text);
+  const place = map.queryRenderedFeatures(around(e.point, 4), { layers: poiLayers() })[0];
+  if (place) return sayPoi(place);
   if (detail && map.queryRenderedFeatures(around(e.point, 6), { layers: ['sel'] }).length) return point(nearest(e.lngLat), true);
   const ids = [...new Set(map.queryRenderedFeatures(around(e.point, 7), { layers: lineLayers() }).map(f => f.properties.id))].filter(i => byId.has(i));
   if (ids.length === 1) return select(byId.get(ids[0]));
@@ -361,11 +481,12 @@ map.on('click', e => {
 });
 if (matchMedia('(hover:hover)').matches) map.on('mousemove', e => {
   if (!mapReady) return;
-  map.getCanvas().style.cursor = map.queryRenderedFeatures(around(e.point, 5), { layers: [...lineLayers(), 'sel', 'notes'] }).length ? 'pointer' : '';
+  map.getCanvas().style.cursor = map.queryRenderedFeatures(around(e.point, 5), { layers: [...lineLayers(), ...poiLayers(), 'sel', 'notes'] }).length ? 'pointer' : '';
 });
 let viewTimer;
 map.on('moveend', () => {
   store.set('view', { c: map.getCenter().toArray(), z: map.getZoom() });
+  if (mapReady && poi.length) drawPoi();
   if (F.inview.checked) { clearTimeout(viewTimer); viewTimer = setTimeout(update, 150); }
 });
 
@@ -422,14 +543,22 @@ addEventListener('hashchange', fromHash);
 const panel = $('#layers div');
 $('#layers button').onclick = e => { panel.hidden = !panel.hidden; e.currentTarget.setAttribute('aria-expanded', !panel.hidden); };
 for (const name in BASE) { const i = el('input', { type: 'radio', name: 'base', checked: name === base }); i.onchange = () => { base = name; store.set('base', name); setRaster('base', BASE[name]); }; panel.append(el('label', {}, i, ' ' + name)); }
-panel.append(el('hr'));
-for (const name in OVER) { const i = el('input', { type: 'checkbox', checked: over.includes(name) }); i.onchange = () => { over = i.checked ? [...over, name] : over.filter(n => n !== name); store.set('over', over); setRaster('over-' + name, i.checked && OVER[name]); }; panel.append(el('label', {}, i, ' ' + name)); }
-panel.append(el('hr'));
+const group = name => { const d = el('div', { className: 'group' }); panel.append(el('hr'), el('small', { textContent: name }), d); return d; };
+const tick = (where, on, name, change) => { const i = el('input', { type: 'checkbox', checked: on }); i.onchange = () => change(i.checked); where.append(el('label', {}, i, ' ' + name)); return i; };
+const toggled = (list, name, on) => on ? [...list, name] : list.filter(n => n !== name);
+let where = group('Percorsi');
+for (const name in OVER) tick(where, over.includes(name), name, on => { over = toggled(over, name, on); store.set('over', over); setRaster('over-' + name, on && OVER[name]); });
+where = group('Punti utili');
+for (const k in POI) tick(where, poi.includes(k), `${POI[k][0]} ${POI[k][1]}`, on => {
+  poi = toggled(poi, k, on); store.set('poi', poi); if (mapReady) drawPoi();
+  if (on && map.getZoom() < POI[k][2]) toast('Ingrandisci la mappa per vedere questi punti');
+});
+where = group('Meteo');
+for (const [id, name, run] of [['rain', '🌧️ Pioggia', () => drawRain()], ['snow', '❄️ Neve', () => drawSnow()]]) tick(where, sky.includes(id), name, on => { sky = toggled(sky, id, on); store.set('sky', sky); legend(); if (mapReady) run(); });
+where = group('Dalle mie tracce');
 const extraBoxes = {};
 for (const [id, name] of [['radio', 'Segnale mobile'], ['heat', 'Zone frequenti']]) {
-  const i = extraBoxes[id] = el('input', { type: 'checkbox', checked: extra.includes(id) });
-  i.onchange = () => { extra = i.checked ? [id] : []; for (const k in extraBoxes) extraBoxes[k].checked = extra.includes(k); store.set('extra', extra); legend(); popup?.remove(); if (mapReady) drawExtra(); };
-  panel.append(el('label', {}, i, ' ' + name));
+  extraBoxes[id] = tick(where, extra.includes(id), name, on => { extra = on ? [id] : []; for (const k in extraBoxes) extraBoxes[k].checked = extra.includes(k); store.set('extra', extra); legend(); popup?.remove(); if (mapReady) drawExtra(); });
 }
 legend();
 const place = el('button', { className: 'link', textContent: 'Condividi il centro della mappa' });
@@ -445,7 +574,7 @@ addEventListener('touchend', e => {
 }, { passive: true });
 
 side(innerWidth >= 768 && store.get('side', true));
-mapLoad.then(() => { addLayers(); mapReady = true; setRaster('base', BASE[base]); for (const n of over) setRaster('over-' + n, OVER[n]); drawExtra(); });
+mapLoad.then(() => { addLayers(); mapReady = true; setRaster('base', BASE[base]); for (const n of over) setRaster('over-' + n, OVER[n]); drawExtra(); drawPoi(); drawSnow(); drawRain(); });
 getJSON('data/index.json').then(async index => {
   tracks = index.tracks; byId = new Map(tracks.map(t => [t.id, t]));
   for (const t of tracks) {

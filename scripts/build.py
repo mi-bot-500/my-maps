@@ -374,6 +374,10 @@ def main():
             q = os.path.join(tmp, 'src', rel); os.makedirs(os.path.dirname(q), exist_ok=True); os.symlink(os.path.abspath(p), q)
     tracks.sort(key=lambda t: (t.get('date', ''), t.get('time', ''), t['name']), reverse=True)
     dump('data/index.json', {'built': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'tracks': tracks})
+    # Places from OpenStreetMap, collected by poi.py. The list spares the page requests for squares that do not exist.
+    poi = os.path.join(ROOT, 'poi'); squares = sorted(n[:-5] for n in os.listdir(poi) if n.endswith('.json')) if os.path.isdir(poi) else []
+    dump('data/poi.json', squares)
+    for n in squares: os.makedirs(os.path.join(tmp, 'data/poi'), exist_ok=True); shutil.copy(os.path.join(poi, n + '.json'), os.path.join(tmp, 'data/poi'))
     # Every day weighs the same, so a long stay does not outweigh the other days.
     dump('data/radio.json', {'cell': CELL, 'kx': KX, 'ky': KY, 'places': [[*k, len(d), *(round(100 * sum(c) / len(d)) for c in zip(*d))] for k, d in sorted(places.items())]})
     for k, v in lines.items(): dump(f'data/{k}.json', v)
