@@ -294,6 +294,34 @@ def process(job):
     return rel, out, None if out else 'no points'
 
 
+CELL, KX, KY = 250, 111320 * math.cos(math.radians(45.6)), 111320     # the grid of the CellGPX coverage study
+
+
+def radio(path):
+    """Mobile coverage of one CellGPX day: {square: [Vodafone usable, TIM usable, Vodafone absent, TIM absent]}, shares 0..1.
+
+    Usable is LTE or 5G with RSRP from -115 and SINR from 0; the phone leaves out a negative SINR. Without service the
+    operator is missing or replaced by another one, so a SIM that is not named has no signal.
+    """
+    with open(path, encoding='utf-8', errors='replace') as f: text = f.read()
+    squares = {}
+    for lat, lon, rest in re.findall(r'<trkpt lat="([^"]*)" lon="([^"]*)">(.*?)</trkpt>', text, re.S):
+        sims, foreign, seen = {}, False, False
+        for x in re.findall(r'<radio ([^>]*)/>', rest):
+            x, seen = dict(re.findall(r'(\w+)="([^"]*)"', x)), True
+            op = x.get('op', '').lower()
+            if 'vodafone' in op: sims['V'] = x
+            elif 'tim' in op.split(): sims['T'] = x
+            elif op and x.get('rsrp'): foreign = True
+        if not seen or (foreign and not sims): continue
+        def usable(x):
+            try: return x['rat'] in ('LTE', 'NR') and float(x['rsrp']) >= -115 and float(x['sinr']) >= 0
+            except (KeyError, TypeError, ValueError): return False
+        key = math.floor(float(lon) * KX / CELL), math.floor(float(lat) * KY / CELL)
+        squares.setdefault(key, []).append((usable(sims.get('V')), usable(sims.get('T')), 'V' not in sims, 'T' not in sims))
+    return {k: [sum(c) / len(v) for c in zip(*v)] for k, v in squares.items()}
+
+
 def files(folder, own):
     for base, dirs, names in os.walk(folder):
         if base == folder: dirs[:] = [d for d in dirs if d[0] != '.' and not (own and d[0] == '_')]
@@ -332,6 +360,9 @@ def main():
         for rel, entries, err in pool.map(process, jobs, chunksize=4):
             if err: skipped.append((rel, err))
             built += entries or []
+        places = {}
+        for day in pool.map(radio, [p for name, p, _ in jobs if name == 'daily'], chunksize=4):
+            for k, v in day.items(): places.setdefault(k, []).append(v)
     for t, line, detail in built:
         rel = t['file']
         t['gpx'] = a.raw_base.rstrip('/') + '/' + quote(rel) if a.raw_base else 'src/' + quote(rel)
@@ -343,11 +374,14 @@ def main():
             q = os.path.join(tmp, 'src', rel); os.makedirs(os.path.dirname(q), exist_ok=True); os.symlink(os.path.abspath(p), q)
     tracks.sort(key=lambda t: (t.get('date', ''), t.get('time', ''), t['name']), reverse=True)
     dump('data/index.json', {'built': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'tracks': tracks})
+    # Every day weighs the same, so a long stay does not outweigh the other days.
+    dump('data/radio.json', {'cell': CELL, 'kx': KX, 'ky': KY, 'places': [[*k, len(d), *(round(100 * sum(c) / len(d)) for c in zip(*d))] for k, d in sorted(places.items())]})
     for k, v in lines.items(): dump(f'data/{k}.json', v)
     open(tmp + '/.built', 'w').close()
     if os.path.exists(out): shutil.rmtree(out)
     os.rename(tmp, out)
     for k in SETS: print(f'{k:11}{sum(t["set"] == k for t in tracks):5} tracks')
+    print(f'radio      {len(places):5} places')
     for rel, err in skipped: print('skipped', rel, '-', err)
 
 

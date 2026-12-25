@@ -60,8 +60,9 @@ const BASE = {
   'Topografica': { tiles: ['a', 'b', 'c'].map(s => `https://${s}.tile.opentopomap.org/{z}/{x}/{y}.png`), max: 17, by: '© OpenTopoMap, OpenStreetMap' },
   'Ciclabile': { tiles: ['a', 'b', 'c'].map(s => `https://${s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png`), max: 19, by: '© CyclOSM, OpenStreetMap' },
 };
-const OVER = { 'Sentieri': { tiles: ['https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png'], max: 18, by: '© Waymarked Trails' } };
-let base = store.get('base', 'Google Rilievo'), over = store.get('over', []);
+const marked = kind => ({ tiles: [`https://tile.waymarkedtrails.org/${kind}/{z}/{x}/{y}.png`], max: 18, by: '© Waymarked Trails' });
+const OVER = { 'Sentieri': marked('hiking'), 'Ciclovie': marked('cycling'), 'MTB': marked('mtb'), 'Piste da sci': marked('slopes') };
+let base = store.get('base', 'Google Rilievo'), over = store.get('over', []).filter(n => OVER[n]);
 if (!BASE[base]) base = 'Google Rilievo';
 
 const view = store.get('view', null);
@@ -83,7 +84,7 @@ function setRaster(kind, def) {
   if (map.getSource(kind)) map.removeSource(kind);
   if (!def) return;
   map.addSource(kind, { type: 'raster', tiles: def.tiles, tileSize: 256, maxzoom: def.max, attribution: def.by });
-  const above = kind === 'base' ? (map.getLayer('over') ? 'over' : 'case-downloaded') : 'case-downloaded';
+  const above = (kind === 'base' && map.getStyle().layers.find(l => l.id.startsWith('over-'))?.id) || 'radio';
   map.addLayer({ id: kind, type: 'raster', source: kind }, map.getLayer(above) ? above : undefined);
 }
 const fc = (features = []) => ({ type: 'FeatureCollection', features });
@@ -102,6 +103,13 @@ map.on('styleimagemissing', ({ id }) => {
 });
 function addLayers() {
   for (const s of Object.keys(SETS).reverse()) map.addSource(s, { type: 'geojson', data: fc(), tolerance: 0.5 });
+  map.addSource('radio', { type: 'geojson', data: fc() }); map.addSource('heat', { type: 'geojson', data: fc(), tolerance: 0.5 });
+  map.addLayer({ id: 'radio', type: 'fill', source: 'radio', layout: { visibility: 'none' }, paint: { 'fill-color': ['match', ['get', 'c'], ...SIGNAL.flatMap(([k, , color]) => [k, color]), '#000'], 'fill-opacity': 0.55, 'fill-outline-color': 'rgba(0,0,0,0)' } });
+  map.addLayer({ id: 'radio-edge', type: 'line', source: 'radio', layout: { visibility: 'none' }, paint: { 'line-color': ['match', ['get', 'c'], ...SIGNAL.flatMap(([k, , color]) => [k, color]), '#000'], 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2.5, 12, 1], 'line-opacity': 0.8 } });
+  // Every passage adds a thin transparent coat: the more often, the stronger.
+  const heat = (id, color, opacity, a, b, c) => map.addLayer({ id, type: 'line', source: 'heat', layout: { visibility: 'none', 'line-join': 'round', 'line-cap': 'round' },
+    paint: { 'line-color': color, 'line-opacity': opacity, 'line-blur': ['interpolate', ['linear'], ['zoom'], 6, 1, 14, 4], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, a, 12, b, 16, c] } });
+  heat('heat-wide', '#ffb300', 0.35, 3, 7, 16); heat('heat-core', '#c1121f', 0.1, 2, 5, 11);
   map.addLayer({ id: 'case-downloaded', type: 'line', source: 'downloaded', layout: { 'line-join': 'round', 'line-cap': 'round' },
     paint: { 'line-color': '#4a3b00', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.8, 12, 5, 16, 7], 'line-opacity': 0.75 } });
   for (const s of ['downloaded', 'google', 'daily', 'archive']) map.addLayer({
@@ -133,6 +141,39 @@ function loadSet(s) {
     }
   }).catch(e => { delete loaded[s]; toast('Errore di caricamento: ' + SETS[s]); throw e; });
 }
+/* ---------- extra maps: mobile coverage and places travelled often ---------- */
+// Classes of the CellGPX study: a SIM covers a place when at least half of the measurements there are usable.
+const SIGNAL = [['S', 'Vodafone e TIM', '#5f9e6e'], ['V', 'Solo Vodafone', '#e02020'], ['T', 'Solo TIM', '#1f6fd6'], ['B', 'Nessuna', '#222222']];
+let extra = store.get('extra', []).filter(n => ['radio', 'heat'].includes(n)).slice(0, 1), radioData;      // one at a time
+const show = (id, on) => map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+// The usual lines would cover these maps, so they step aside; a selected track stays.
+function drawExtra() { for (const id of ['case-downloaded', ...lineLayers()]) show(id, !extra.length); drawRadio(); drawHeat(); }
+async function drawRadio() {
+  const on = extra.includes('radio');
+  if (on && !radioData) {
+    radioData = getJSON('data/radio.json').then(d => map.getSource('radio').setData(fc(d.places.map(([x, y, days, v, t, nv, nt]) => {
+      const w = x * d.cell / d.kx, e = (x + 1) * d.cell / d.kx, s = y * d.cell / d.ky, n = (y + 1) * d.cell / d.ky;
+      return { type: 'Feature', properties: { c: v >= 50 ? (t >= 50 ? 'S' : 'V') : t >= 50 ? 'T' : 'B', days, v, t, nv, nt }, geometry: { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] } };
+    }))));
+    radioData.catch(() => { radioData = null; toast('Errore di caricamento: segnale mobile'); });
+  }
+  show('radio', on); show('radio-edge', on);
+}
+async function drawHeat() {
+  const on = extra.includes('heat');
+  for (const id of ['heat-wide', 'heat-core']) show(id, on);
+  if (!on) return;
+  // All my dated tracks that pass the filters, also those not ticked in the list; planned routes have no date.
+  await Promise.all(['daily', 'archive'].map(s => loadSet(s).catch(() => {})));
+  const list = filtered.filter(t => t.set !== 'downloaded' && t.date && t.geo && (!solo || solo.has(t.id))), key = [...ways, ...list.map(t => t.id)].join();
+  if (drawn.heat !== key) { drawn.heat = key; map.getSource('heat').setData(fc(list.flatMap(t => t.geo.filter(f => allWays() || ways.has(f.properties.way))))); }
+}
+function legend() {
+  const parts = [];
+  if (extra.includes('radio')) parts.push(el('strong', { textContent: 'Segnale mobile' }), ...SIGNAL.map(([, name, color]) => { const c = el('span', { textContent: name }); c.style.setProperty('--c', color); return c; }));
+  if (extra.includes('heat')) parts.push(el('strong', { textContent: 'Zone frequenti' }), el('em', { textContent: 'una volta → spesso' }));
+  $('#legend').replaceChildren(...parts); $('#legend').hidden = !parts.length;
+}
 const drawn = {};
 async function draw() {
   if (!mapReady) return;
@@ -141,6 +182,7 @@ async function draw() {
     const list = filtered.filter(t => t.set === s && t.geo && visible(t)), key = [...ways, ...list.map(t => t.id)].join();
     if (drawn[s] !== key) { drawn[s] = key; map.getSource(s).setData(fc(list.flatMap(t => t.geo.filter(f => allWays() || s === 'downloaded' || ways.has(f.properties.way))))); }
   }));
+  if (extra.includes('heat')) drawHeat();
   // Points without a line, for example places of a Google map.
   const notes = filtered.filter(t => t.notes && visible(t) && (t.id === selected?.id || !t.km || F.noted.checked));
   if (selected?.notes && !notes.includes(selected)) notes.push(selected);
@@ -307,7 +349,11 @@ map.on('click', e => {
   if (detail && map.queryRenderedFeatures(around(e.point, 6), { layers: ['sel'] }).length) return point(nearest(e.lngLat), true);
   const ids = [...new Set(map.queryRenderedFeatures(around(e.point, 7), { layers: lineLayers() }).map(f => f.properties.id))].filter(i => byId.has(i));
   if (ids.length === 1) return select(byId.get(ids[0]));
-  if (!ids.length) return;
+  if (!ids.length) {
+    const r = extra.includes('radio') && map.queryRenderedFeatures(e.point, { layers: ['radio'] })[0]?.properties;
+    if (r) say(e.lngLat, el('div', {}, el('strong', { textContent: SIGNAL.find(([k]) => k === r.c)[1] }), el('div', { textContent: `Segnale buono: Vodafone ${r.v}% · TIM ${r.t}%` }), el('div', { textContent: `Senza rete: Vodafone ${r.nv}% · TIM ${r.nt}%` }), el('div', { textContent: `Giorni di misura: ${r.days}` })));
+    return;
+  }
   const list = ids.map(i => byId.get(i)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const c = el('div', {}, el('strong', { textContent: `${list.length} tracce qui` }));
   for (const t of list) { const b = el('button', { className: 'pick', textContent: `${title(t)} · ${nf.format(t.km)} km` }); b.onclick = () => select(t); c.append(b); }
@@ -377,7 +423,15 @@ const panel = $('#layers div');
 $('#layers button').onclick = e => { panel.hidden = !panel.hidden; e.currentTarget.setAttribute('aria-expanded', !panel.hidden); };
 for (const name in BASE) { const i = el('input', { type: 'radio', name: 'base', checked: name === base }); i.onchange = () => { base = name; store.set('base', name); setRaster('base', BASE[name]); }; panel.append(el('label', {}, i, ' ' + name)); }
 panel.append(el('hr'));
-for (const name in OVER) { const i = el('input', { type: 'checkbox', checked: over.includes(name) }); i.onchange = () => { over = i.checked ? [name] : []; store.set('over', over); setRaster('over', i.checked && OVER[name]); }; panel.append(el('label', {}, i, ' ' + name)); }
+for (const name in OVER) { const i = el('input', { type: 'checkbox', checked: over.includes(name) }); i.onchange = () => { over = i.checked ? [...over, name] : over.filter(n => n !== name); store.set('over', over); setRaster('over-' + name, i.checked && OVER[name]); }; panel.append(el('label', {}, i, ' ' + name)); }
+panel.append(el('hr'));
+const extraBoxes = {};
+for (const [id, name] of [['radio', 'Segnale mobile'], ['heat', 'Zone frequenti']]) {
+  const i = extraBoxes[id] = el('input', { type: 'checkbox', checked: extra.includes(id) });
+  i.onchange = () => { extra = i.checked ? [id] : []; for (const k in extraBoxes) extraBoxes[k].checked = extra.includes(k); store.set('extra', extra); legend(); popup?.remove(); if (mapReady) drawExtra(); };
+  panel.append(el('label', {}, i, ' ' + name));
+}
+legend();
 const place = el('button', { className: 'link', textContent: 'Condividi il centro della mappa' });
 place.onclick = () => { const c = map.getCenter(), url = `https://www.google.com/maps?q=${c.lat.toFixed(6)},${c.lng.toFixed(6)}`; if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ url }).catch(() => {}); else clip(url); };
 panel.append(el('hr'), place);
@@ -391,7 +445,7 @@ addEventListener('touchend', e => {
 }, { passive: true });
 
 side(innerWidth >= 768 && store.get('side', true));
-mapLoad.then(() => { addLayers(); mapReady = true; setRaster('base', BASE[base]); if (over[0]) setRaster('over', OVER[over[0]]); });
+mapLoad.then(() => { addLayers(); mapReady = true; setRaster('base', BASE[base]); for (const n of over) setRaster('over-' + n, OVER[n]); drawExtra(); });
 getJSON('data/index.json').then(async index => {
   tracks = index.tracks; byId = new Map(tracks.map(t => [t.id, t]));
   for (const t of tracks) {

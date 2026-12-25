@@ -74,6 +74,11 @@ body:not(.closed) #open { visibility:hidden }
 #layers > div { margin-top:6px; padding:8px 12px; background:var(--bg); border-radius:10px; box-shadow:var(--shadow); text-align:left }
 #layers label { display:block; padding:5px 0 }
 #layers hr { border:0; border-top:1px solid var(--line) }
+#legend { position:absolute; top:calc(12px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-wrap:wrap; justify-content:center; gap:2px 12px; max-width:min(560px, calc(100vw - 140px)); padding:6px 12px; background:var(--bg); border-radius:10px; box-shadow:var(--shadow); font-size:12px }
+body:not(.closed) #legend { left:calc(50% + 180px); max-width:min(560px, calc(100vw - 500px)) }
+#legend span { display:flex; align-items:center; gap:5px }
+#legend span::before { content:''; width:11px; height:11px; background:var(--c) }
+#legend em { font-style:normal; padding-left:58px; background:linear-gradient(90deg, #ffd980, #ffb300, #c1121f) left center / 50px 6px no-repeat }
 #toast { position:absolute; left:50%; bottom:80px; transform:translateX(-50%); padding:8px 16px; border-radius:20px; background:#111c; color:#fff; opacity:0; transition:opacity .2s; pointer-events:none; z-index:9 }
 #toast.on { opacity:1 }
 .maplibregl-ctrl-top-right { top:calc(62px + env(safe-area-inset-top)); right:2px }
@@ -86,6 +91,8 @@ body.closed .maplibregl-ctrl-bottom-left { left:0 }
 .pop { white-space:pre-line; max-height:40vh; overflow:auto }
 
 @media (max-width:767px) {
+  body:not(.closed) #legend { display:none }
+  #legend { top:calc(68px + env(safe-area-inset-top)); left:12px; transform:none; justify-content:flex-start; max-width:calc(100vw - 80px) }
   #card { left:0; right:0; bottom:0; width:auto; max-width:none; max-height:45vh; border-radius:14px 14px 0 0; padding-bottom:calc(14px + env(safe-area-inset-bottom)) }
   .maplibregl-ctrl-bottom-left { left:0 }
   #filters input:not([type=checkbox]), #filters select { font-size:16px }
