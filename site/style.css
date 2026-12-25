@@ -35,6 +35,8 @@ body:not(.closed) #open { visibility:hidden }
 #ways label { display:flex; align-items:center; gap:3px; min-height:32px; font-size:12px; white-space:nowrap; cursor:pointer }
 #ways input { width:15px; height:15px; margin:0; accent-color:var(--c); flex:none }
 #card .ways { margin-top:4px }
+#card .weather { margin:6px 0 0; font-size:13px }
+#card .weather a { color:var(--dim); font-size:11px }
 #filters { padding:0 12px 10px; border-bottom:1px solid var(--line) }
 #filters input:not([type=checkbox]), #filters select { width:100%; min-height:38px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg) }
 #filters summary { padding:8px 0 2px; color:var(--dim); cursor:pointer }

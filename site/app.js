@@ -395,6 +395,7 @@ async function select(t, move) {
   const h = t.sec && t.sec < 86400 * 2 ? `${Math.floor(t.sec / 3600)} h ${String(Math.floor(t.sec % 3600 / 60)).padStart(2, '0')} min` : t.sec ? `${Math.round(t.sec / 86400)} giorni` : '';
   $('.meta', f).textContent = [t.date && longDay.format(day(t.date)), t.group, nf.format(t.km) + ' km', h, t.up ? `↗ ${nf0.format(t.up)} m` : '', SETS[t.set]].filter(Boolean).join(' · ');
   $('.ways', f).replaceChildren(...Object.entries(t.by || {}).map(([w, km]) => { const [way, ferry] = w.split('-'); return chip(way, `${ferry ? 'Traghetto' : WAYS[way]} ${nf.format(km)} km`); }));
+  $('.weather', f).hidden = true;
   $('#profile').replaceChildren();
   $('.text', f).replaceChildren(...(t.about ? [el('p', { textContent: t.about })] : []), ...(t.notes || []).map(n => {
     const b = el('button', { textContent: (n[3] ? n[3] + ' ' : '') + n[2] }); b.onclick = () => { map.easeTo({ center: [n[0], n[1]], zoom: Math.max(map.getZoom(), 14) }); say([n[0], n[1]], n[2]); }; return b; }));
@@ -413,8 +414,56 @@ async function select(t, move) {
       p.km = km; detail.push(p);
     }));
     map.getSource('sel').setData(fc(segs.map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: s.lat.map((v, i) => [s.lon[i] / 1e5, v / 1e5]) } }))));
-    profile();
+    profile(); weather(t);
   } catch { if (selected === t) toast('Dettagli non disponibili'); }
+}
+/* ---------- weather of the day ---------- */
+const HOUR = 3600, isoDay = s => new Date(s * 1000).toISOString().slice(0, 10), weatherOf = new Map();
+// Where I was in every hour: the place rounded to about 10 km, like the weather data, and the height.
+function hoursOf(t) {
+  const hours = new Map(), timed = detail.filter(p => p.t);
+  if (timed.length) {
+    let q = null;
+    for (const p of timed) { const h = Math.floor(p.t / HOUR) * HOUR, x = hours.get(h) || { h, km: 0, pts: [] }; if (q) x.km += p.km - q.km; x.pts.push(p); hours.set(h, x); q = p; }
+  } else {                             // only the date is known: the daytime at the middle of the track
+    const p = detail[detail.length >> 1], start = day(t.date) / 1000 - Math.round(p.lon / 15) * HOUR;
+    for (let i = 8; i < 20; i++) hours.set(start + i * HOUR, { h: start + i * HOUR, km: 1, pts: [p] });
+  }
+  const all = [...hours.values()], moved = all.filter(x => x.km >= 0.3);   // a daily track also has the hours at home
+  return (moved.length ? moved : all).map(({ h, pts }) => {
+    const p = pts[pts.length >> 1], ele = pts.map(p => p.ele).filter(e => e > -100 && e < 6000);
+    return { h, lat: p.lat.toFixed(1), lon: p.lon.toFixed(1), ele: ele.length ? Math.round(ele.reduce((a, b) => a + b, 0) / ele.length / 100) * 100 : null };
+  });
+}
+async function askWeather(t) {
+  const hours = hoursOf(t), from = Math.min(...hours.map(x => x.h)), to = Math.max(...hours.map(x => x.h)) + HOUR;
+  if (to - from > 7 * 24 * HOUR) return null;
+  const places = new Map(); for (const x of hours) { x.key = [x.lat, x.lon, x.ele].join(); places.set(x.key, x); }
+  const list = [...places.values()], col = k => list.map(x => x[k]).join();
+  // The archive is complete only some days later; the forecast service also keeps the last days.
+  const host = Date.now() / 1000 - to < 10 * 24 * HOUR ? 'https://api.open-meteo.com/v1/forecast' : 'https://archive-api.open-meteo.com/v1/archive';
+  const height = list.every(x => x.ele !== null) ? '&elevation=' + col('ele') : '';
+  const r = await getJSON(`${host}?latitude=${col('lat')}&longitude=${col('lon')}${height}&start_date=${list.map(() => isoDay(from)).join()}&end_date=${list.map(() => isoDay(to)).join()}&hourly=temperature_2m,precipitation,wind_speed_10m,weather_code&timeformat=unixtime&timezone=GMT`);
+  const at = new Map([r].flat().map((d, i) => [list[i].key, { ...d.hourly, i0: d.hourly.time[0] }]));
+  const temp = [], wind = [], codes = []; let rain = 0, snowy = 0, wet = 0;
+  for (const x of hours) {
+    const d = at.get(x.key), i = (x.h - d.i0) / HOUR;
+    if (d.temperature_2m[i] == null) continue;
+    temp.push(d.temperature_2m[i]); wind.push(d.wind_speed_10m[i]); codes.push(d.weather_code[i]);
+    const mm = d.precipitation[i + 1] || 0; rain += mm;                    // a value is the sum of the hour before it
+    if (mm >= 0.1) { wet++; const c = d.weather_code[i + 1]; if ((c >= 71 && c <= 77) || c === 85 || c === 86) snowy++; }
+  }
+  if (!temp.length) return null;
+  const share = test => codes.filter(test).length / codes.length, lo = Math.round(Math.min(...temp)), hi = Math.round(Math.max(...temp));
+  const sky = rain >= 0.3 ? (codes.some(c => c >= 95) ? '⛈️ Temporale' : snowy > wet / 2 ? '🌨️ Neve' : '🌧️ Pioggia') + ` ${nf.format(rain)} mm`
+    : share(c => c === 45 || c === 48) >= 0.5 ? '🌫️ Nebbia' : share(c => c <= 1) >= 0.5 ? '☀️ Sereno' : share(c => c >= 3) > 0.5 ? '☁️ Coperto' : '⛅ Variabile';
+  return `${sky} · ${lo === hi ? lo : `${lo}…${hi}`} °C · vento fino a ${nf0.format(Math.max(...wind))} km/h`;
+}
+async function weather(t) {
+  if (!t.date || t.set === 'downloaded' || !detail.length) return;         // those were not my days
+  const p = $('#card .weather'), fill = text => { if (selected === t) { p.replaceChildren(text + ' ', el('a', { href: 'https://open-meteo.com/', target: '_blank', rel: 'noopener', textContent: 'Open-Meteo' })); p.hidden = false; } };
+  if (!weatherOf.has(t.id)) weatherOf.set(t.id, askWeather(t));
+  try { const text = await weatherOf.get(t.id); if (text) fill(text); } catch { weatherOf.delete(t.id); fill('Meteo non disponibile'); }
 }
 function profile() {
   const pts = detail.filter(p => p.ele !== undefined), W = 400, H = 110, L = 34, B = 16;
