@@ -135,6 +135,8 @@ def read_gpx(data):
             f = {local(c.tag): c.text for c in el}
             n = note(float(el.get('lon')), float(el.get('lat')), f.get('name'), f.get('cmt'), f.get('desc'),
                      icon=ICONS.get((f.get('sym') or '').strip().lower()))
+            url = next((c.get('href') for c in el if local(c.tag) == 'link'), None) or ''
+            if n and url.startswith('https://maps.google.com/'): n += [None] * (4 - len(n)) + [url]
             if n and n not in notes: notes.append(n)
         elif tag in ('trk', 'metadata'):
             for c in el:

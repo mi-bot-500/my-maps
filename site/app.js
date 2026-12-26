@@ -24,7 +24,7 @@ const loaded = {};                     // set -> promise of its lines
 const openGroups = new Set(store.get('open', []));
 
 /* ---------- visibility ---------- */
-const manyPlaces = t => t.file.endsWith('/Google сохранённые места.gpx');   // the places saved in Google Maps are a layer of their own, off at first
+const manyPlaces = t => t.file.normalize('NFC').endsWith('/Google сохранённые места.gpx');   // the places saved in Google Maps are a layer of their own, off at first
 const byDefault = t => (t.set === 'archive' && !manyPlaces(t)) || (t.set === 'daily' && t.date >= limit);
 const isOn = t => shown[t.id] ?? byDefault(t);
 function turn(list, on) {
@@ -305,7 +305,7 @@ async function draw() {
   // Points without a line, for example places of a Google map.
   const notes = filtered.filter(t => t.notes && visible(t) && (t.id === selected?.id || !t.km || F.noted.checked));
   if (selected?.notes && !notes.includes(selected)) notes.push(selected);
-  map.getSource('notes').setData(fc(notes.flatMap(t => t.notes.map(n => ({ type: 'Feature', properties: { text: n[2], ...(n[3] ? { icon: n[3] } : {}) }, geometry: { type: 'Point', coordinates: [n[0], n[1]] } })))));
+  map.getSource('notes').setData(fc(notes.flatMap(t => t.notes.map(n => ({ type: 'Feature', properties: { text: n[2], ...(n[3] ? { icon: n[3] } : {}), ...(n[4] ? { url: n[4] } : {}) }, geometry: { type: 'Point', coordinates: [n[0], n[1]] } })))));
 }
 
 /* ---------- list ---------- */
@@ -401,7 +401,7 @@ async function select(t, move) {
   $('.weather', f).hidden = true;
   $('#profile').replaceChildren();
   $('.text', f).replaceChildren(...(t.about ? [el('p', { textContent: t.about })] : []), ...(t.notes || []).map(n => {
-    const b = el('button', { textContent: (n[3] ? n[3] + ' ' : '') + n[2] }); b.onclick = () => { map.easeTo({ center: [n[0], n[1]], zoom: Math.max(map.getZoom(), 14) }); say([n[0], n[1]], n[2]); }; return b; }));
+    const b = el('button', { textContent: (n[3] ? n[3] + ' ' : '') + n[2] }); b.onclick = () => { map.easeTo({ center: [n[0], n[1]], zoom: Math.max(map.getZoom(), 14) }); say([n[0], n[1]], noteText(n[2], n[4])); }; return b; }));
   $('[data-a=gpx]', f).href = t.gpx; $('[data-a=gpx]', f).setAttribute('download', t.file.split('/').pop());
   f.scrollTop = 0;
   if (move) fit([t]);
@@ -490,6 +490,7 @@ function profile() {
   $('#profile').replaceChildren(svg);
 }
 let popup;
+const noteText = (text, url) => url ? el('div', {}, el('div', { textContent: text }), el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Google Maps' })) : text;
 function say(at, content, opts = {}) {
   popup?.remove();
   const box = el('div', { className: 'pop' }); box.append(content);
@@ -515,7 +516,7 @@ const around = (p, r) => [[p.x - r, p.y - r], [p.x + r, p.y + r]];
 map.on('click', e => {
   if (!mapReady) return;
   const n = map.queryRenderedFeatures(around(e.point, 8), { layers: ['notes', 'icons'] })[0];
-  if (n) return say(n.geometry.coordinates, n.properties.text);
+  if (n) return say(n.geometry.coordinates, noteText(n.properties.text, n.properties.url));
   const place = map.queryRenderedFeatures(around(e.point, 4), { layers: poiLayers() })[0];
   if (place) return sayPoi(place);
   if (detail && map.queryRenderedFeatures(around(e.point, 6), { layers: ['sel'] }).length) return point(nearest(e.lngLat), true);
