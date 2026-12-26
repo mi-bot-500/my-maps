@@ -16,7 +16,12 @@ body { display: flex; flex-direction: column; height: 100dvh; font: 17px/1.35 sy
 #seen { font-size: 20px; font-weight: 700; }
 #seen.late { color: #9a4b00; } #seen.lost { color: #b00020; }
 #alive { color: #9a4b00; font-weight: 600; }
-#more, #drift { color: var(--muted); }
+#touch { color: #6b21a8; font-weight: 600; }
+.hand { width: 34px; height: 34px; padding: 0; min-height: 0; border: 2px solid #fff; border-radius: 50%; background: #6b21a8; color: #fff; font-size: 17px; line-height: 1; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.hand.change { background: #b45309; }
+.maplibregl-popup { z-index: 3; }
+.maplibregl-popup-content { font: 15px/1.4 system-ui, sans-serif; padding: 12px 26px 12px 14px; }
+#more, #drift, #sense { color: var(--muted); }
 #guess { margin: 8px 0; padding: 8px 10px; border: 2px dashed #b45309; border-radius: 10px; }
 #guess[hidden] { display: none; }
 #guess b { display: block; } #gcentre { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; font-weight: 600; } #gcentre[hidden] { display: none; }
@@ -42,7 +47,9 @@ button:focus-visible, .row a:focus-visible { outline: 3px solid #ffb000; outline
   <div id="seen" role="status">Cerco la tavola…</div>
   <div id="more"></div>
   <div id="alive"></div>
+  <div id="touch"></div>
   <div id="drift"></div>
+  <div id="sense"></div>
   <div id="guess" hidden><b id="gtext"></b><span id="gmore"></span><div id="gcentre"><span id="gcoord"></span><button id="gcopy">Copia centro</button></div></div>
   <div id="way" hidden>
     <svg id="arrow" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4 45 48 27 38 9 48Z" fill="#e4002b"/></svg>
@@ -174,7 +181,7 @@ function say(way = outing()) {
   const last = way[way.length - 1], net = online ? '' : ' · connessione in corso…';
   const sign = alive && (!last || alive.t > last.t) && Date.now() / 1000 - alive.t < 86400;
   $('alive').textContent = sign ? `Telefono acceso ma senza GPS, segnale ${ago(Math.max(0, Date.now() / 1000 - alive.t))}${alive.batt >= 0 ? `, batteria ${Math.round(alive.batt)}%` : ''}` : '';
-  sayGuess(way);
+  sayGuess(way); sayTouch(way);
   $('copy').disabled = !last;
   if (!last) { $('seen').textContent = loaded ? 'Nessuna posizione ricevuta' : 'Cerco la tavola…'; $('more').textContent = net.slice(3); return; }
   const age = Math.max(0, Date.now() / 1000 - last.t);
@@ -211,6 +218,8 @@ function put(key, v) {
   const t = Number(key);
   if (!t) return;
   const p = v && { lat: Number(v.lat), lon: Number(v.lon), acc: Number(v.acc), batt: Number(v.batt) };
+  if (p) for (const k of ['spd', 'lux', 'hpa', 'move', 'temp', 'sig']) if (typeof v[k] === 'number') p[k] = v[k];
+  if (p && typeof v.cell === 'string') p.cell = v.cell;
   if (p && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180) points.set(t, p); else points.delete(t);
 }
 function take(e, whole) {
@@ -229,7 +238,69 @@ function listen() {
   stream.addEventListener('keep-alive', () => { heard = Date.now(); online = true; });
   stream.onerror = () => { online = false; say(); };
 }
+const num = (v, d = 0) => v.toFixed(d).replace('.', ',');
+// Only what the phone has: a missing sensor sends nothing and is not shown.
+function readings(p) {
+  return [p.spd !== undefined && `velocità ${num(p.spd * 3.6, 1)} km/h`, p.move !== undefined && (p.move < 0.15 ? 'immobile' : p.move < 1 ? 'si muove poco' : 'scossa'),
+    p.lux !== undefined && `luce ${Math.round(p.lux)} lux`, p.temp !== undefined && `telefono ${num(p.temp)}°`, p.hpa !== undefined && `pressione ${num(p.hpa, 1)} hPa`,
+    p.cell && `cella ${p.cell}${p.sig !== undefined ? ` (${p.sig} dBm)` : ''}`].filter(Boolean);
+}
+// Sudden changes: the last two points against the five minutes before them, so that one bad reading marks nothing.
+function changes(way) {
+  const out = [], quiet = {};
+  const mid = l => [...l].sort((a, b) => a - b)[l.length >> 1];
+  for (let i = 5; i < way.length; i++) {
+    const p = way[i], prev = way[i - 1], old = way.slice(0, i - 1).filter(q => prev.t - q.t <= 330);
+    if (old.length < 4 || p.t - prev.t > 200) continue;
+    const was = k => { const l = old.map(q => q[k]).filter(v => v !== undefined); return l.length < 4 ? null : mid(l); };
+    const both = f => f(p) && f(prev), mark = (k, text) => { if (!(quiet[k] > p.t)) { quiet[k] = p.t + 600; out.push({ t: prev.t, k, text }); } };
+    const s = was('spd'), l = was('lux'), h = was('hpa'), m = was('move');
+    if (s !== null && s < 1.7 && both(q => q.spd > 4.2 && q.spd > s * 3)) mark('fast', `Velocità improvvisa: ${num(s * 3.6)} → ${num(p.spd * 3.6)} km/h`);
+    if (s !== null && s > 4.2 && both(q => q.spd !== undefined && q.spd < 0.8)) mark('slow', `Si è fermata: ${num(s * 3.6)} → ${num(p.spd * 3.6)} km/h`);
+    if (l !== null && both(q => q.lux !== undefined && Math.abs(q.lux - l) > 100 && Math.max(q.lux + 1, l + 1) / Math.min(q.lux + 1, l + 1) >= 10)) mark('light', `Luce: ${Math.round(l)} → ${Math.round(p.lux)} lux`);
+    if (h !== null && both(q => q.hpa !== undefined && Math.abs(q.hpa - h) >= 1)) mark('press', `Pressione: ${num(h, 1)} → ${num(p.hpa, 1)} hPa, circa ${Math.round(Math.abs(p.hpa - h) * 8.4)} m più in ${p.hpa < h ? 'alto' : 'basso'}`);
+    if (m !== null && m < 0.15 && both(q => q.move > 0.6)) mark('moved', 'Era immobile, ora si muove');
+    const far10 = way.slice(0, i - 1).filter(q => p.t - q.t <= 900 && q.temp !== undefined);
+    if (far10.length > 3 && both(q => q.temp !== undefined && Math.abs(q.temp - far10[0].temp) >= 6)) mark('warm', `Temperatura: ${num(far10[0].temp)}° → ${num(p.temp)}°`);
+  }
+  return out;
+}
+const CHANGE = { fast: '🚤', slow: '⏸', light: '☀', press: '↕', moved: '👋', warm: '🌡' };
+
+// Signs that somebody handles the phone. The place is where the board was at that moment.
+const TOUCH = { screen: ['👆', 'Schermo acceso'], unlock: ['👆', 'Telefono sbloccato'], plug: ['⚡', 'Caricatore collegato'], unplug: ['⚡', 'Caricatore scollegato'],
+  wrong: ['🔒', 'PIN sbagliato'], volume: ['🔊', 'Tasto volume premuto'], off: ['⏻', 'Telefono spento'], on: ['⏻', 'Telefono riacceso'], plane: ['✈', 'Modalità aereo attivata'], stop: ['⏹', 'Marcatore fermato a mano'] };
+let touches = [], hands = [], handsKey = '';
+const clock = t => new Date(t * 1000).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+function sayTouch(way) {
+  const mine = (way.length ? touches.filter(e => e.t >= way[0].t - 60) : []).map(e => ({ t: e.t, icon: TOUCH[e.k][0], text: TOUCH[e.k][1], hand: true }))
+    .concat(changes(way).map(e => ({ t: e.t, icon: CHANGE[e.k], text: e.text }))).sort((a, b) => a.t - b.t), last = mine[mine.length - 1];
+  $('touch').textContent = last ? `${last.text}, ${ago(Math.max(0, Date.now() / 1000 - last.t))}` : '';
+  $('sense').textContent = way.length ? readings(way[way.length - 1]).join(' · ') : '';
+  const spots = new Map();
+  for (const e of mine) {
+    const p = way.reduce((a, b) => Math.abs(b.t - e.t) < Math.abs(a.t - e.t) ? b : a);
+    const near = [...spots.keys()].find(q => metres(p, q) < 25);
+    if (near) spots.get(near).push(e); else spots.set(p, [e]);
+  }
+  const key = JSON.stringify([...spots].map(([p, l]) => [p.t, l.length]));
+  if (key === handsKey) return;                // an open note must not close by itself
+  handsKey = key; hands.forEach(m => m.remove());
+  hands = [...spots].map(([p, l]) => {
+    const b = Object.assign(document.createElement('button'), { className: l.some(e => e.hand) ? 'hand' : 'hand change', textContent: (l.filter(e => e.hand).pop() || l[l.length - 1]).icon }), box = document.createElement('div');
+    b.setAttribute('aria-label', l[l.length - 1].text);
+    for (const e of l.slice(-12)) box.append(Object.assign(document.createElement('div'), { textContent: `${clock(e.t)}  ${e.text}` }));
+    return new maplibregl.Marker({ element: b, offset: [0, -34] }).setLngLat([p.lon, p.lat]).setPopup(new maplibregl.Popup({ offset: 40 }).setDOMContent(box)).addTo(map);
+  });
+}
+async function askTouch() {
+  try {
+    const r = await fetch(`${DB}/event.json?orderBy=${encodeURIComponent('"$key"')}&limitToLast=60`, { cache: 'no-store' });
+    if (r.ok) { touches = Object.entries(await r.json() || {}).map(([k, v]) => ({ t: Number(k), k: v.k })).filter(e => e.t && Object.hasOwn(TOUCH, e.k)).sort((a, b) => a.t - b.t); say(); }
+  } catch { }
+}
 async function askAlive() {
+  askTouch();
   try {
     const r = await fetch(`${DB}/state.json?orderBy=${encodeURIComponent('"$key"')}&limitToLast=1`, { cache: 'no-store' });
     const [k, v] = (r.ok && Object.entries(await r.json() || {})[0]) || [];
@@ -241,6 +312,16 @@ setInterval(() => { if (!document.hidden) askAlive(); }, 30000);
 setInterval(() => { if (Date.now() - heard > 75000 || stream.readyState === 2) { online = false; listen(); } say(); }, 10000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { listen(); askAlive(); } });
 map.on('load', draw);
+// A tap on the track tells what the phone felt there.
+map.on('click', e => {
+  if (e.originalEvent.target !== map.getCanvas()) return;
+  let best = null, d = 28;
+  for (const p of outing()) { const q = map.project([p.lon, p.lat]), x = Math.hypot(q.x - e.point.x, q.y - e.point.y); if (x < d) { d = x; best = p; } }
+  if (!best) return;
+  const box = document.createElement('div');
+  for (const text of [clock(best.t), ...readings(best), best.batt >= 0 && `batteria ${Math.round(best.batt)}%`].filter(Boolean)) box.append(Object.assign(document.createElement('div'), { textContent: text }));
+  new maplibregl.Popup({ offset: 8 }).setLngLat([best.lon, best.lat]).setDOMContent(box).addTo(map);
+});
 listen();
 
 let watching = false;
