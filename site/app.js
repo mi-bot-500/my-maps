@@ -24,7 +24,7 @@ const loaded = {};                     // set -> promise of its lines
 const openGroups = new Set(store.get('open', []));
 
 /* ---------- visibility ---------- */
-const manyPlaces = t => t.file.normalize('NFC').endsWith('/Google сохранённые места.gpx');   // the places saved in Google Maps are a layer of their own, off at first
+const manyPlaces = t => /\/(Google сохранённые места|Закладки MAPS\.ME 2016-2020)\.gpx$/.test(t.file.normalize('NFC'));   // the places saved in Google Maps and MAPS.ME are a layer of their own, off at first
 const byDefault = t => (t.set === 'archive' && !manyPlaces(t)) || (t.set === 'daily' && t.date >= limit);
 const isOn = t => shown[t.id] ?? byDefault(t);
 function turn(list, on) {
@@ -373,7 +373,7 @@ function update() {
   $('#active').textContent = n ? `(${n} attivi)` : '';
   $('#solo').hidden = !solo;
   if (solo) $('#solo span').textContent = solo.size === 1 ? 'Vista: una sola traccia' : `Vista: ${solo.size} tracce`;
-  for (const [t, box] of savedBoxes) box.checked = visible(t);
+  if (savedBox) savedBox.checked = tracks.some(t => manyPlaces(t) && visible(t));
   renderSets(); renderList(); return draw();
 }
 const bounds = list => list.reduce((b, t) => b.extend([t.box[0], t.box[1]]).extend([t.box[2], t.box[3]]), new maplibregl.LngLatBounds());
@@ -613,9 +613,10 @@ const extraBoxes = {};
 for (const [id, name] of [['radio', 'Segnale mobile'], ['heat', 'Zone frequenti']]) {
   extraBoxes[id] = tick(where, extra.includes(id), name, on => { extra = on ? [id] : []; for (const k in extraBoxes) extraBoxes[k].checked = extra.includes(k); store.set('extra', extra); legend(); popup?.remove(); if (mapReady) drawExtra(); });
 }
-const savedBoxes = [];
+let savedBox;
 function addSaved() {
-  for (const t of tracks.filter(manyPlaces)) savedBoxes.push([t, tick(where, visible(t), '⭐ Luoghi salvati', on => { solo ? (on ? solo.add(t.id) : solo.delete(t.id)) : turn([t], on); update(); })]);
+  const list = tracks.filter(manyPlaces);
+  if (list.length) savedBox = tick(where, false, '⭐ Luoghi salvati', on => { if (solo) for (const t of list) on ? solo.add(t.id) : solo.delete(t.id); else turn(list, on); update(); });
 }
 legend();
 const place = el('button', { className: 'link', textContent: 'Condividi il centro della mappa' });
