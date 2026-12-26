@@ -24,7 +24,8 @@ const loaded = {};                     // set -> promise of its lines
 const openGroups = new Set(store.get('open', []));
 
 /* ---------- visibility ---------- */
-const byDefault = t => t.set === 'archive' || (t.set === 'daily' && t.date >= limit);
+const manyPlaces = t => t.file.endsWith('/Google сохранённые места.gpx');   // the places saved in Google Maps are a layer of their own, off at first
+const byDefault = t => (t.set === 'archive' && !manyPlaces(t)) || (t.set === 'daily' && t.date >= limit);
 const isOn = t => shown[t.id] ?? byDefault(t);
 function turn(list, on) {
   for (const t of list) if (byDefault(t) === on) delete shown[t.id]; else shown[t.id] = on;
@@ -372,6 +373,7 @@ function update() {
   $('#active').textContent = n ? `(${n} attivi)` : '';
   $('#solo').hidden = !solo;
   if (solo) $('#solo span').textContent = solo.size === 1 ? 'Vista: una sola traccia' : `Vista: ${solo.size} tracce`;
+  for (const [t, box] of savedBoxes) box.checked = visible(t);
   renderSets(); renderList(); return draw();
 }
 const bounds = list => list.reduce((b, t) => b.extend([t.box[0], t.box[1]]).extend([t.box[2], t.box[3]]), new maplibregl.LngLatBounds());
@@ -610,6 +612,10 @@ const extraBoxes = {};
 for (const [id, name] of [['radio', 'Segnale mobile'], ['heat', 'Zone frequenti']]) {
   extraBoxes[id] = tick(where, extra.includes(id), name, on => { extra = on ? [id] : []; for (const k in extraBoxes) extraBoxes[k].checked = extra.includes(k); store.set('extra', extra); legend(); popup?.remove(); if (mapReady) drawExtra(); });
 }
+const savedBoxes = [];
+function addSaved() {
+  for (const t of tracks.filter(manyPlaces)) savedBoxes.push([t, tick(where, visible(t), '⭐ Luoghi salvati', on => { solo ? (on ? solo.add(t.id) : solo.delete(t.id)) : turn([t], on); update(); })]);
+}
 legend();
 const place = el('button', { className: 'link', textContent: 'Condividi il centro della mappa' });
 place.onclick = () => { const c = map.getCenter(), url = `https://www.google.com/maps?q=${c.lat.toFixed(6)},${c.lng.toFixed(6)}`; if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ url }).catch(() => {}); else clip(url); };
@@ -632,7 +638,7 @@ getJSON('data/index.json').then(async index => {
     t.find = plain([t.name, t.group, t.file, t.about, t.date, t.date && longDay.format(day(t.date)), ...(t.notes || []).map(n => n[2])].filter(Boolean).join(' '));
   }
   limit = new Date(Date.now() - DAYS * 864e5).toISOString().slice(0, 10);
-  update();
+  addSaved(); update();
   window.listReady = performance.now();
   await mapLoad;
   if (!fromHash()) await draw();

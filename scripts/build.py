@@ -18,7 +18,7 @@ import modes
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SETS = {'daily': 'tracks', 'archive': 'my_archive', 'google': 'my_google_maps', 'downloaded': 'downloaded_tracks'}
 OVERVIEW_M = 8            # simplification of the overview lines, metres
-FIRST_REAL_YEAR = 2013    # older timestamps in these files come from route editors, not from recordings
+FIRST_REAL_YEAR = 2013    # older timestamps in these files come from route editors, not from recordings; only 2007 has real ones
 AUTO_NOTE = re.compile(r'\s*(Sosta di|Brief Stop|Stop\b|Posizione corrente|Altezza|Altitude|Elevation|Tempo|Time from|'
                        r'Velocit|Speed|Max\b|Min\b|GPS Logger|Statistics computed|Statistiche calcolate|Distan|Duration|Durata|Average|Total climb|Minimum|Maximum|Salita acc|Discesa acc|Direzione|Precisione|Start of |End of |Inizio di |Fine di |(?:luned|marted|mercoled|gioved|venerd|sabat|domenic)\w* \d+ \w+ \d{4}|\w+day, \w+ \d+, \d{4}|\d{1,2} \w{3} \d{4} at |\d{4}-\d\d-\d\d)', re.I)
 
@@ -58,7 +58,7 @@ def when(text):
         return None
     if t.tzinfo is None:
         t = t.replace(tzinfo=timezone.utc)
-    return int(t.timestamp()) if t.year >= FIRST_REAL_YEAR else None
+    return int(t.timestamp()) if t.year >= FIRST_REAL_YEAR or t.year == 2007 else None
 
 
 def clean(text):
