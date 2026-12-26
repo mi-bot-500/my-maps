@@ -17,6 +17,10 @@ body { display: flex; flex-direction: column; height: 100dvh; font: 17px/1.35 sy
 #seen.late { color: #9a4b00; } #seen.lost { color: #b00020; }
 #alive { color: #9a4b00; font-weight: 600; }
 #more, #drift { color: var(--muted); }
+#guess { margin: 8px 0; padding: 8px 10px; border: 2px dashed #b45309; border-radius: 10px; }
+#guess[hidden] { display: none; }
+#guess b { display: block; } #gcentre { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; font-weight: 600; } #gcentre[hidden] { display: none; }
+#gcoord { user-select: all; font-variant-numeric: tabular-nums; }
 #way { display: flex; align-items: center; gap: 14px; margin: 8px 0; }
 #way[hidden] { display: none; }
 #arrow { width: 54px; height: 54px; flex: none; }
@@ -39,6 +43,7 @@ button:focus-visible, .row a:focus-visible { outline: 3px solid #ffb000; outline
   <div id="more"></div>
   <div id="alive"></div>
   <div id="drift"></div>
+  <div id="guess" hidden><b id="gtext"></b><span id="gmore"></span><div id="gcentre"><span id="gcoord"></span><button id="gcopy">Copia centro</button></div></div>
   <div id="way" hidden>
     <svg id="arrow" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4 45 48 27 38 9 48Z" fill="#e4002b"/></svg>
     <div><div id="dist"></div><div id="north"></div></div>
@@ -65,8 +70,11 @@ const raster = (tiles, by) => ({ type: 'raster', tiles, tileSize: 256, maxzoom: 
 const map = new maplibregl.Map({ container: 'map', center: [10.8, 45.7], zoom: 7, maxZoom: 19, style: { version: 8,
   sources: { osm: raster(['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], '© OpenStreetMap'),
     sat: raster(['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], '© Esri'),
-    track: { type: 'geojson', data: line([]) }, link: { type: 'geojson', data: line([]) } },
+    track: { type: 'geojson', data: line([]) }, link: { type: 'geojson', data: line([]) },
+    guess: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } },
   layers: [{ id: 'osm', type: 'raster', source: 'osm' }, { id: 'sat', type: 'raster', source: 'sat', layout: { visibility: 'none' } },
+    { id: 'guess-fill', type: 'fill', source: 'guess', filter: ['==', '$type', 'Polygon'], paint: { 'fill-color': '#ff9500', 'fill-opacity': 0.22 } },
+    { id: 'guess-edge', type: 'line', source: 'guess', paint: { 'line-color': '#b45309', 'line-width': 3, 'line-dasharray': [2, 1.5] } },
     { id: 'track-edge', type: 'line', source: 'track', paint: { 'line-color': '#fff', 'line-width': 7 } },
     { id: 'track', type: 'line', source: 'track', paint: { 'line-color': '#e4002b', 'line-width': 4 } },
     { id: 'link', type: 'line', source: 'link', paint: { 'line-color': '#0b63ce', 'line-width': 3, 'line-dasharray': [2, 2] } }] } });
@@ -109,19 +117,64 @@ function drift(way) {
   return `Si sposta verso ${wind(bearing(from, last))}, ${(m / (last.t - from.t) * 3.6).toFixed(1).replace('.', ',')} km/h`;
 }
 
+// Where to look when the points have stopped: the drift of the last 10 minutes goes on, and the circle grows with the doubt.
+// Without a steady drift (somebody was riding, or too few points) the circle stays around the last position.
+const QUIET = 180, TOO_OLD = 6 * 3600;
+function guess(way, now) {
+  const last = way[way.length - 1], age = last ? now - last.t : 0;
+  if (!last || age < QUIET || age > TOO_OLD) return null;
+  const k = 111195 * Math.cos(rad(last.lat)), xy = p => [(p.lon - last.lon) * k, (p.lat - last.lat) * 111195];
+  const near = way.filter(p => last.t - p.t <= 600), from = near[0], noise = Math.max(50, last.acc || 0);
+  const mid = near.reduce((a, p) => Math.abs(p.t - (from.t + last.t) / 2) < Math.abs(a.t - (from.t + last.t) / 2) ? p : a, from);
+  const speed = (a, b) => { const p = xy(a), q = xy(b), d = b.t - a.t; return [(q[0] - p[0]) / d, (q[1] - p[1]) / d]; };
+  let v = [0, 0], doubt = 0.8, steady = false;
+  if (near.length >= 4 && last.t - from.t >= 120 && mid !== from && mid !== last) {
+    const a = speed(from, mid), b = speed(mid, last), all = speed(from, last), pace = Math.hypot(...all), change = Math.hypot(b[0] - a[0], b[1] - a[1]) / 2;
+    let path = 0;
+    for (let i = 1; i < near.length; i++) path += Math.max(0, metres(near[i - 1], near[i]) - 8);
+    steady = pace < 4 && change <= Math.max(0.25, pace * 0.5) && path <= Math.max(120, pace * (last.t - from.t) * 1.6);
+    if (steady) { v = pace * (last.t - from.t) < 30 ? [0, 0] : all; doubt = 0.1 + 0.25 * pace + change; }
+  }
+  const x = v[0] * age, y = v[1] * age;
+  return { lat: last.lat + y / 111195, lon: last.lon + x / k, radius: noise + doubt * age + 0.15 * Math.max(0, age - 1800), moved: Math.hypot(x, y), steady };
+}
+function circle(g) {
+  const k = 111195 * Math.cos(rad(g.lat)), ring = [];
+  for (let i = 0; i <= 64; i++) ring.push([g.lon + g.radius * Math.cos(i * Math.PI / 32) / k, g.lat + g.radius * Math.sin(i * Math.PI / 32) / 111195]);
+  return ring;
+}
+const about = m => far(m < 1000 ? Math.round(m / 10) * 10 : m);
+function sayGuess(way) {
+  const last = way[way.length - 1], g = guess(way, Date.now() / 1000), features = [];
+  $('guess').hidden = !g;
+  if (g) {
+    $('gtext').textContent = `Cerca nel cerchio: raggio ${about(g.radius)}`;
+    $('gmore').textContent = !g.steady ? 'Direzione non chiara, il cerchio è intorno all\'ultimo punto.'
+      : g.moved < 1 ? 'Era quasi ferma, il cerchio è intorno all\'ultimo punto.'
+      : `Stima: ${about(g.moved)} verso ${wind(bearing(last, g))} dall'ultimo punto.`;
+    if (me) $('gmore').textContent += ` Da te: ${about(metres(me, g))} verso ${wind(bearing(me, g))}.`;
+    $('gcentre').hidden = g.moved < 1;
+    $('gcoord').textContent = g.lat.toFixed(5) + ', ' + g.lon.toFixed(5);
+    features.push({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [circle(g)] } });
+    if (g.moved >= 1) features.push(line([[last.lon, last.lat], [g.lon, g.lat]]));
+  }
+  if (map.getSource('guess')) map.getSource('guess').setData({ type: 'FeatureCollection', features });
+}
+
 function draw() {
   const way = outing(), last = way[way.length - 1];
   if (map.getSource('track')) map.getSource('track').setData(line(way.map(p => [p.lon, p.lat])));
   if (last) {
     boardPin.setLngLat([last.lon, last.lat]).addTo(map);
-    if (!framed) { framed = true; frame(way); }
   }
-  say(way);
+  say(way);                          // the panel may grow, so the map is fitted after it
+  if (last && !framed) { framed = true; frame(way); }
 }
 function say(way = outing()) {
   const last = way[way.length - 1], net = online ? '' : ' · connessione in corso…';
   const sign = alive && (!last || alive.t > last.t) && Date.now() / 1000 - alive.t < 86400;
   $('alive').textContent = sign ? `Telefono acceso ma senza GPS, segnale ${ago(Math.max(0, Date.now() / 1000 - alive.t))}${alive.batt >= 0 ? `, batteria ${Math.round(alive.batt)}%` : ''}` : '';
+  sayGuess(way);
   $('copy').disabled = !last;
   if (!last) { $('seen').textContent = loaded ? 'Nessuna posizione ricevuta' : 'Cerco la tavola…'; $('more').textContent = net.slice(3); return; }
   const age = Math.max(0, Date.now() / 1000 - last.t);
@@ -129,7 +182,7 @@ function say(way = outing()) {
   $('seen').className = age > 600 ? 'lost' : age > 180 ? 'late' : '';
   const when = new Date(last.t * 1000).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   $('more').textContent = [when, last.batt >= 0 && `batteria ${Math.round(last.batt)}%`, last.acc > 0 && `precisione ${Math.round(last.acc)} m`].filter(Boolean).join(' · ') + net;
-  $('drift').textContent = age < 1800 ? drift(way) : '';
+  $('drift').textContent = age < QUIET ? drift(way) : '';
   const c = last.lat.toFixed(5) + ', ' + last.lon.toFixed(5);
   $('coord').textContent = c;
   $('gmaps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c);
@@ -147,6 +200,9 @@ function frame(way = outing()) {
   if (!all.length) return;
   const b = new maplibregl.LngLatBounds();
   all.forEach(p => b.extend([p.lon, p.lat]));
+  const g = guess(way, Date.now() / 1000);
+  if (g) circle(g).forEach(c => b.extend(c));
+  map.resize();
   map.fitBounds(b, { padding: 50, maxZoom: 16, animate: false });
 }
 
@@ -214,10 +270,10 @@ $('base').onclick = () => {
   map.setLayoutProperty('sat', 'visibility', sat ? 'visible' : 'none');
   $('base').textContent = sat ? 'Mappa' : 'Satellite';
 };
-$('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText($('coord').textContent); $('copy').textContent = 'Copiate'; }
-  catch { getSelection().selectAllChildren($('coord')); $('copy').textContent = 'Tieni premuto e copia'; }
-  setTimeout(() => $('copy').textContent = 'Copia coordinate', 2000);
+for (const [button, from, name] of [['copy', 'coord', 'Copia coordinate'], ['gcopy', 'gcoord', 'Copia centro']]) $(button).onclick = async () => {
+  try { await navigator.clipboard.writeText($(from).textContent); $(button).textContent = 'Copiate'; }
+  catch { getSelection().selectAllChildren($(from)); $(button).textContent = 'Tieni premuto e copia'; }
+  setTimeout(() => $(button).textContent = name, 2000);
 };
 </script>
 </body>
