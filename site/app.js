@@ -1,5 +1,5 @@
 'use strict';
-const SETS = { daily: 'CellGPX', archive: 'MyTracks', google: 'Google My Maps', downloaded: 'Scaricati' };
+const SETS = { daily: 'CellGPX', archive: 'MyTracks', firebase: 'Firebase', google: 'Google My Maps', downloaded: 'Scaricati' };
 const WAYS = { foot: 'A piedi', bike: 'Bici', car: 'Auto', moto: 'Moto', water: 'Acqua', ski: 'Sci' };
 const DAYS = 30;                       // daily tracks shown by default
 const $ = (s, el = document) => el.querySelector(s);
@@ -25,7 +25,7 @@ const openGroups = new Set(store.get('open', []));
 
 /* ---------- visibility ---------- */
 const manyPlaces = t => /\/(Google сохранённые места|Закладки MAPS\.ME 2016-2020)\.gpx$/.test(t.file.normalize('NFC'));   // the places saved in Google Maps and MAPS.ME are a layer of their own, off at first
-const byDefault = t => (t.set === 'archive' && !manyPlaces(t)) || (t.set === 'daily' && t.date >= limit);
+const byDefault = t => (t.set === 'archive' && !manyPlaces(t)) || ((t.set === 'daily' || t.set === 'firebase') && t.date >= limit);
 const isOn = t => shown[t.id] ?? byDefault(t);
 function turn(list, on) {
   for (const t of list) if (byDefault(t) === on) delete shown[t.id]; else shown[t.id] = on;
@@ -37,7 +37,7 @@ const visible = t => solo ? solo.has(t.id) : isOn(t);
 let ways = new Set(store.get('ways', Object.keys(WAYS)).filter(w => WAYS[w]));   // the ticked ones
 const allWays = () => ways.size === Object.keys(WAYS).length;
 // Downloaded tracks were not travelled, so this filter leaves them alone.
-const wayOk = t => allWays() || t.set === 'downloaded' || Object.keys(t.by || {}).some(w => ways.has(w.split('-')[0]));
+const wayOk = t => allWays() || t.set === 'downloaded' || t.live || Object.keys(t.by || {}).some(w => ways.has(w.split('-')[0]));
 const kmOf = t => allWays() || !t.by ? t.km : Object.entries(t.by).reduce((s, [w, km]) => s + (ways.has(w.split('-')[0]) ? km : 0), 0);
 
 /* ---------- filters ---------- */
@@ -91,7 +91,9 @@ function setRaster(kind, def) {
 const fc = (features = []) => ({ type: 'FeatureCollection', features });
 const WIDTH = ['interpolate', ['linear'], ['zoom'], 6, 1.6, 12, 3.2, 16, 5];
 const lineLayers = () => Object.keys(SETS).map(s => 'lines-' + s);
-const lineColor = s => s === 'downloaded' ? css('--downloaded') : $('#color').value === 'year'
+const LIVE = '#e4002b';
+const lineColor = s => s === 'firebase' ? ['case', ['has', 'live'], LIVE, wayColor()] : s === 'downloaded' ? css('--downloaded') : wayColor();
+const wayColor = () => $('#color').value === 'year'
   ? ['case', ['has', 'year'], ['interpolate', ['linear'], ['get', 'year'], 2013, '#5b2a86', 2017, '#2563eb', 2020, '#0b9a75', 2023, '#e0a100', 2026, '#d92626'], '#777']
   : ['match', ['get', 'way'], ...Object.keys(WAYS).flatMap(w => [w, css('--' + w)]), css('--other')];
 
@@ -113,7 +115,7 @@ function addLayers() {
   heat('heat-wide', '#ffb300', 0.35, 3, 7, 16); heat('heat-core', '#c1121f', 0.1, 2, 5, 11);
   map.addLayer({ id: 'case-downloaded', type: 'line', source: 'downloaded', layout: { 'line-join': 'round', 'line-cap': 'round' },
     paint: { 'line-color': '#4a3b00', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.8, 12, 5, 16, 7], 'line-opacity': 0.75 } });
-  for (const s of ['downloaded', 'google', 'daily', 'archive']) map.addLayer({
+  for (const s of ['downloaded', 'google', 'daily', 'archive', 'firebase']) map.addLayer({
     id: 'lines-' + s, type: 'line', source: s, layout: { 'line-join': 'round', 'line-cap': 'round' },
     paint: { 'line-color': lineColor(s), 'line-width': WIDTH, 'line-opacity': 0.8 } });
   map.addSource('poi', { type: 'geojson', data: fc(), attribution: '© OpenStreetMap' });
@@ -138,7 +140,7 @@ function decode(str) {
 const getJSON = async url => { const r = await fetch(url, url.startsWith('data/') ? { cache: 'no-cache' } : {}); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); };
 function loadSet(s) {
   return loaded[s] ??= getJSON(`data/${s}.json`).then(lines => {
-    for (const t of tracks) if (t.set === s) {
+    for (const t of tracks) if (t.set === s && !t.live) {
       const parts = new Map();
       (lines[t.id] || []).forEach((l, i) => { const w = t.ways?.[i] || ''; parts.has(w) ? parts.get(w).push(l) : parts.set(w, [l]); });
       t.geo = [...parts].map(([way, list]) => ({ type: 'Feature', properties: { id: t.id, way, ...(t.date ? { year: +t.date.slice(0, 4) } : {}) },
@@ -152,7 +154,7 @@ const SIGNAL = [['S', 'Vodafone e TIM', '#5f9e6e'], ['V', 'Solo Vodafone', '#e02
 let extra = store.get('extra', []).filter(n => ['radio', 'heat'].includes(n)).slice(0, 1), radioData;      // one at a time
 const show = (id, on) => map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
 // The usual lines would cover these maps, so they step aside; a selected track stays.
-function drawExtra() { for (const id of ['case-downloaded', ...lineLayers()]) show(id, !extra.length); drawRadio(); drawHeat(); }
+function drawExtra() { for (const id of ['case-downloaded', ...lineLayers()]) show(id, !extra.length); drawRadio(); drawHeat(); draw(); }
 async function drawRadio() {
   const on = extra.includes('radio');
   if (on && !radioData) {
@@ -170,7 +172,7 @@ async function drawHeat() {
   if (!on) return;
   // All my dated tracks that pass the filters, also those not ticked in the list; planned routes have no date.
   await Promise.all(['daily', 'archive'].map(s => loadSet(s).catch(() => {})));
-  const list = filtered.filter(t => t.set !== 'downloaded' && t.date && t.geo && (!solo || solo.has(t.id))), key = [...ways, ...list.map(t => t.id)].join();
+  const list = filtered.filter(t => ['daily', 'archive'].includes(t.set) && t.date && t.geo && (!solo || solo.has(t.id))), key = [...ways, ...list.map(t => t.id)].join();
   if (drawn.heat !== key) { drawn.heat = key; map.getSource('heat').setData(fc(list.flatMap(t => t.geo.filter(f => allWays() || ways.has(f.properties.way))))); }
 }
 /* ---------- useful places of OpenStreetMap ---------- */
@@ -298,9 +300,10 @@ async function draw() {
   if (!mapReady) return;
   await Promise.all(Object.keys(SETS).map(async s => {
     if (filtered.some(t => t.set === s && visible(t))) try { await loadSet(s); } catch { return; }
-    const list = filtered.filter(t => t.set === s && t.geo && visible(t)), key = [...ways, ...list.map(t => t.id)].join();
-    if (drawn[s] !== key) { drawn[s] = key; map.getSource(s).setData(fc(list.flatMap(t => t.geo.filter(f => allWays() || s === 'downloaded' || ways.has(f.properties.way))))); }
+    const list = filtered.filter(t => t.set === s && t.geo && visible(t)), key = [...ways, ...list.map(t => t.id + (t.live ? ':' + t.pts.length : ''))].join();
+    if (drawn[s] !== key) { drawn[s] = key; map.getSource(s).setData(fc(list.flatMap(t => t.geo.filter(f => allWays() || s === 'downloaded' || f.properties.live || ways.has(f.properties.way))))); }
   }));
+  for (const t of tracks) if (t.pin) filtered.includes(t) && visible(t) && !extra.length ? t.pin.addTo(map) : t.pin.remove();
   if (extra.includes('heat')) drawHeat();
   // Points without a line, for example places of a Google map.
   const notes = filtered.filter(t => t.notes && visible(t) && (t.id === selected?.id || !t.km || F.noted.checked));
@@ -314,7 +317,8 @@ function tree(list) {
   const root = new Map();
   for (const t of list) {
     const path = [t.set];
-    if (t.date) path.push(t.date.slice(0, 4), t.date.slice(0, 7)); else if (t.year) path.push(t.year, 'Senza data'); else path.push(t.set === 'archive' ? 'Senza data' : t.group || t.file.split('/').slice(1, -1).join(' / ') || 'Senza data');
+    if (t.device) path.push(t.device);
+    else if (t.date) path.push(t.date.slice(0, 4), t.date.slice(0, 7)); else if (t.year) path.push(t.year, 'Senza data'); else path.push(t.set === 'archive' ? 'Senza data' : t.group || t.file.split('/').slice(1, -1).join(' / ') || 'Senza data');
     let node = root, key = '';
     path.forEach((p, i) => {
       key += '/' + p;
@@ -387,6 +391,10 @@ function showOnly(list) { solo = new Set(list.map(t => t.id)); update(); fit(lis
 /* ---------- one track ---------- */
 const inflate = a => { let v = 0; return a.map(d => v += d); };
 const chip = (way, text) => { const c = el('span', { textContent: text }); c.style.setProperty('--c', `var(--${way})`); return c; };
+function metaOf(t) {
+  const h = t.sec && t.sec < 86400 * 2 ? `${Math.floor(t.sec / 3600)} h ${String(Math.floor(t.sec % 3600 / 60)).padStart(2, '0')} min` : t.sec ? `${Math.round(t.sec / 86400)} giorni` : '';
+  return [t.date && longDay.format(day(t.date)), t.group, nf.format(t.km) + ' km', h, t.up ? `↗ ${nf0.format(t.up)} m` : '', SETS[t.set]].filter(Boolean).join(' · ');
+}
 async function select(t, move) {
   if (!mapReady) await mapLoad;
   selected = t; detail = null; hash(t ? 't=' + t.id : '');
@@ -395,18 +403,19 @@ async function select(t, move) {
   if (!solo && !visible(t)) turn([t], true); else solo?.add(t.id);
   const f = $('#card');
   $('h2', f).textContent = title(t);
-  const h = t.sec && t.sec < 86400 * 2 ? `${Math.floor(t.sec / 3600)} h ${String(Math.floor(t.sec % 3600 / 60)).padStart(2, '0')} min` : t.sec ? `${Math.round(t.sec / 86400)} giorni` : '';
-  $('.meta', f).textContent = [t.date && longDay.format(day(t.date)), t.group, nf.format(t.km) + ' km', h, t.up ? `↗ ${nf0.format(t.up)} m` : '', SETS[t.set]].filter(Boolean).join(' · ');
+  $('.meta', f).textContent = metaOf(t);
   $('.ways', f).replaceChildren(...Object.entries(t.by || {}).map(([w, km]) => { const [way, ferry] = w.split('-'); return chip(way, `${ferry ? 'Traghetto' : WAYS[way]} ${nf.format(km)} km`); }));
   $('.weather', f).hidden = true;
   $('#profile').replaceChildren();
   $('.text', f).replaceChildren(...(t.about ? [el('p', { textContent: t.about })] : []), ...(t.notes || []).map(n => {
     const b = el('button', { textContent: (n[3] ? n[3] + ' ' : '') + n[2] }); b.onclick = () => { map.easeTo({ center: [n[0], n[1]], zoom: Math.max(map.getZoom(), 14) }); say([n[0], n[1]], noteText(n[2], n[4])); }; return b; }));
-  $('[data-a=gpx]', f).href = t.gpx; $('[data-a=gpx]', f).setAttribute('download', t.file.split('/').pop());
+  for (const a of ['gpx', 'share']) $(`[data-a=${a}]`, f).hidden = !!t.live;      // a day still going has no file and no lasting address
+  if (!t.live) { $('[data-a=gpx]', f).href = t.gpx; $('[data-a=gpx]', f).setAttribute('download', t.file.split('/').pop()); }
   f.scrollTop = 0;
   if (move) fit([t]);
   update();
   try {
+    if (t.live) return follow(t);
     const segs = (await getJSON(`data/t/${t.id}.json`)).map(s => ({ lat: inflate(s.lat), lon: inflate(s.lon), ele: s.ele && inflate(s.ele), t: s.t && inflate(s.t) }));
     if (selected !== t) return;
     detail = []; let km = 0;
@@ -419,6 +428,95 @@ async function select(t, move) {
     map.getSource('sel').setData(fc(segs.map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: s.lat.map((v, i) => [s.lon[i] / 1e5, v / 1e5]) } }))));
     profile(); weather(t);
   } catch { if (selected === t) toast('Dettagli non disponibili'); }
+}
+/* ---------- devices that write to Firebase: today's line, live ---------- */
+// The finished days arrive as GPX (scripts/firebase.py). Here are the days that have no file yet: today and, until the nightly build, yesterday.
+const DB = (location.hostname === 'localhost' && new URLSearchParams(location.search).get('fdb')) || 'https://replygpx-default-rtdb.europe-west1.firebasedatabase.app';
+const romeDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }), dayOf = t => romeDay.format(t * 1000);
+const PAUSE = 3 * 3600;                // a longer silence starts a new line, as in the files
+const agoText = s => s < 60 ? 'meno di un minuto fa' : s < 3600 ? `${Math.floor(s / 60)} min fa` : `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min fa`;
+const gone = (a, b) => Math.hypot((b.lat - a.lat) * 110.54, (b.lon - a.lon) * 111.32 * Math.cos(a.lat * Math.PI / 180));
+let devices = [];
+function listen(d) {
+  d.stream?.close(); d.heard = Date.now();
+  d.stream = new EventSource(`${DB}/${d.path}.json?orderBy=${encodeURIComponent('"$key"')}&startAt=${encodeURIComponent(`"${Math.floor(Date.now() / 1000) - 2 * 86400}"`)}`);
+  const put = (key, v) => {
+    const t = Number(key), p = v && { t, lat: Number(v.lat), lon: Number(v.lon), acc: Number(v.acc), batt: Number(v.batt), spd: Number(v.spd) };
+    if (!t) return;
+    if (p && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180 && (p.lat || p.lon) && !(p.lat === 45 && p.lon === 10)) d.points.set(t, p); else d.points.delete(t);
+  };
+  const take = whole => e => {
+    d.heard = Date.now();
+    const { path, data } = JSON.parse(e.data), key = path.split('/')[1];
+    if (key) put(key, data); else { if (whole) d.points.clear(); for (const k in data || {}) put(k, data[k]); }
+    liveDays(d);
+  };
+  d.stream.addEventListener('put', take(true)); d.stream.addEventListener('patch', take(false));
+  d.stream.addEventListener('keep-alive', () => { d.heard = Date.now(); });
+}
+function liveDays(d) {
+  const days = new Map(), today = dayOf(Date.now() / 1000), first = dayOf(Date.now() / 1000 - 86400);
+  for (const p of [...d.points.values()].sort((a, b) => a.t - b.t)) { const k = dayOf(p.t); if (k >= first && !d.saved.has(k)) days.has(k) ? days.get(k).push(p) : days.set(k, [p]); }
+  for (const t of tracks.filter(t => t.live === d)) if (!days.has(t.date)) {
+    t.pin?.remove(); tracks.splice(tracks.indexOf(t), 1); byId.delete(t.id); bySet.firebase.splice(bySet.firebase.indexOf(t), 1); if (selected === t) select(null);
+  }
+  for (const [date, pts] of [...days].sort()) {
+    let t = tracks.find(t => t.live === d && t.date === date);
+    if (!t) {
+      t = { set: 'firebase', device: d.name, live: d, date, file: '', ways: [] };
+      tracks.unshift(t); (bySet.firebase ??= []).unshift(t);
+    }
+    byId.delete(t.id); t.id = date === today ? `live-${d.id}` : `live-${d.id}-${date}`; byId.set(t.id, t);      // today's tick stays from one day to the next
+    t.name = d.name + (date === today ? ', oggi' : ''); t.find = plain([t.name, 'firebase', date, longDay.format(day(date))].join(' '));
+    t.pts = pts; t.segs = []; t.km = 0;
+    pts.forEach((p, i) => { const q = pts[i - 1]; if (!q || p.t - q.t > PAUSE) t.segs.push([p]); else { t.segs[t.segs.length - 1].push(p); t.km += gone(q, p); } });
+    t.sec = pts[pts.length - 1].t - pts[0].t;
+    t.box = [Math.min(...pts.map(p => p.lon)), Math.min(...pts.map(p => p.lat)), Math.max(...pts.map(p => p.lon)), Math.max(...pts.map(p => p.lat))];
+    t.geo = [{ type: 'Feature', properties: { id: t.id, live: 1, year: +date.slice(0, 4) }, geometry: { type: 'MultiLineString', coordinates: t.segs.filter(s => s.length > 1).map(s => s.map(p => [p.lon, p.lat])) } }];
+    if (date === today) livePin(t, d); else { t.pin?.remove(); t.pin = null; }
+    if (selected === t) { $('#card h2').textContent = title(t); $('#card .meta').textContent = metaOf(t); follow(t); }
+  }
+  update();
+}
+function livePin(t, d) {
+  const last = t.pts[t.pts.length - 1];
+  if (!t.pin) {
+    const b = el('button', { className: 'live' }, el('i'), el('span')); b.setAttribute('aria-label', d.name + ', ultima posizione');
+    b.onclick = e => { e.stopPropagation(); sayLive(t, d); };
+    t.pin = new maplibregl.Marker({ element: b });
+  }
+  t.pin.setLngLat([last.lon, last.lat]); age(t, d);
+}
+function age(t, d) {
+  const s = Math.max(0, Date.now() / 1000 - t.pts[t.pts.length - 1].t), e = t.pin.getElement();
+  $('span', e).textContent = `${d.name}, ${agoText(s)}`; e.classList.toggle('old', s > 600);
+}
+function sayLive(t, d) {
+  const p = t.pts[t.pts.length - 1], c = el('div', {}, el('strong', { textContent: d.name })), row = (...x) => c.append(el('div', {}, ...x));
+  row(`${clock(p)}, ${agoText(Math.max(0, Date.now() / 1000 - p.t))}`);
+  const more = [p.spd >= 0 && `${nf.format(p.spd * 3.6)} km/h`, p.batt >= 0 && `batteria ${Math.round(p.batt)}%`, p.acc > 0 && `precisione ${Math.round(p.acc)} m`].filter(Boolean).join(' · ');
+  if (more) row(more);
+  row(el('a', { href: `https://www.google.com/maps?q=${p.lat.toFixed(6)},${p.lon.toFixed(6)}`, target: '_blank', rel: 'noopener', textContent: 'Apri in Google Maps' }));
+  if (d.page) row(el('a', { href: d.page, textContent: 'Pagina di ricerca' }));
+  const b = el('button', { className: 'link', textContent: 'Percorso di oggi' }); b.onclick = () => select(t, true); row(b);
+  say([p.lon, p.lat], c);
+}
+// The selected live line with its points, drawn again after every new point.
+function follow(t) {
+  detail = []; let km = 0;
+  t.segs.forEach((s, k) => s.forEach((p, i) => { if (i) km += gone(s[i - 1], p); detail.push({ lat: p.lat, lon: p.lon, t: p.t, km, k }); }));
+  map.getSource('sel').setData(fc(t.segs.filter(s => s.length > 1).map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: s.map(p => [p.lon, p.lat]) } }))));
+}
+async function startLive() {
+  try { devices = await getJSON('devices.json'); } catch { return; }
+  for (const d of devices) { d.points = new Map(); d.saved = new Set(tracks.filter(t => t.set === 'firebase' && t.device === d.name).map(t => t.date)); if (!document.hidden) listen(d); }
+  setInterval(() => {
+    if (document.hidden) return;
+    for (const d of devices) if (!d.stream || Date.now() - d.heard > 75000 || d.stream.readyState === 2) listen(d);
+    for (const t of tracks) if (t.pin) t.date === dayOf(Date.now() / 1000) ? age(t, t.live) : liveDays(t.live);
+  }, 15000);
+  // In the background the phone would keep the connection and spend battery.
+  document.addEventListener('visibilitychange', () => { for (const d of devices) if (document.hidden) { d.stream?.close(); d.stream = null; } else listen(d); });
 }
 /* ---------- weather of the day ---------- */
 const HOUR = 3600, isoDay = s => new Date(s * 1000).toISOString().slice(0, 10), weatherOf = new Map();
@@ -640,7 +738,7 @@ getJSON('data/index.json').then(async index => {
     t.find = plain([t.name, t.group, t.file, t.about, t.date, t.date && longDay.format(day(t.date)), ...(t.notes || []).map(n => n[2])].filter(Boolean).join(' '));
   }
   limit = new Date(Date.now() - DAYS * 864e5).toISOString().slice(0, 10);
-  addSaved(); update();
+  addSaved(); update(); startLive();
   window.listReady = performance.now();
   await mapLoad;
   if (!fromHash()) await draw();

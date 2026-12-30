@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SETS = {'daily': 'tracks', 'archive': 'my_archive', 'google': 'my_google_maps', 'downloaded': 'downloaded_tracks'}
+SETS = {'daily': 'tracks', 'archive': 'my_archive', 'firebase': 'firebase_tracks', 'google': 'my_google_maps', 'downloaded': 'downloaded_tracks'}
 OVERVIEW_M = 8            # simplification of the overview lines, metres
 FIRST_REAL_YEAR = 2013    # older timestamps in these files come from route editors, not from recordings; only 2007 has real ones
 AUTO_NOTE = re.compile(r'\s*(Sosta di|Brief Stop|Stop\b|Posizione corrente|Altezza|Altitude|Elevation|Tempo|Time from|'
@@ -268,6 +268,7 @@ def process(job):
             if times and set_name != 'downloaded':
                 t['date'] = datetime.fromtimestamp(min(times), timezone.utc).strftime('%Y-%m-%d')
         if began and began[0]: t['date'] = began[0]
+        if set_name == 'firebase' and rel.count('/') > 1: t['device'] = rel.split('/')[1]
         if 'date' not in t and (y := re.match(r'my_archive/(\d{4})/', rel)): t['year'] = y[1]
         if len(entries) > 1 or not path.lower().endswith('.gpx'): t['group'] = stem
         t['km'] = round(sum(metres(a, b) for s in segs for a, b in zip(s, s[1:])) / 1000, 1)
