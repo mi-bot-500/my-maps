@@ -496,7 +496,11 @@ function sayLive(t, d) {
   row(`${clock(p)}, ${agoText(Math.max(0, Date.now() / 1000 - p.t))}`);
   const more = [p.spd >= 0 && `${nf.format(p.spd * 3.6)} km/h`, p.ele !== undefined && `quota ${p.ele} m`, p.batt >= 0 && `batteria ${Math.round(p.batt)}%`, p.acc > 0 && `precisione ${Math.round(p.acc)} m`].filter(Boolean).join(' · ');
   if (more) row(more);
-  row(el('a', { href: `https://www.google.com/maps?q=${p.lat.toFixed(6)},${p.lon.toFixed(6)}`, target: '_blank', rel: 'noopener', textContent: 'Apri in Google Maps' }));
+  // Only the link: whoever gets it presses it and sees the point.
+  const share = el('button', { textContent: 'Condividi' }), copy = el('button', { textContent: 'Copia coordinate' });
+  share.onclick = () => send(mapsLink(p.lat, p.lon)); copy.onclick = () => clip(`${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}`);
+  c.append(el('div', { className: 'pair' }, share, copy));
+  row(el('a', { href: mapsLink(p.lat, p.lon), target: '_blank', rel: 'noopener', textContent: 'Apri in Google Maps' }));
   if (d.page) row(el('a', { href: d.page, textContent: 'Pagina di ricerca' }));
   const b = el('button', { className: 'link', textContent: 'Percorso di oggi' }); b.onclick = () => select(t, true); row(b);
   say([p.lon, p.lat], c);
@@ -646,6 +650,9 @@ map.on('moveend', () => {
 let toastTimer;
 function toast(text) { const t = $('#toast'); t.textContent = text; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200); }
 const clip = async text => { try { await navigator.clipboard.writeText(text); toast('Copiato'); } catch { prompt('Copia:', text); } };
+// The phone's own window with the people and programs; where there is none, the link is copied.
+const send = (url, title) => { if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share(title ? { title, url } : { url }).catch(e => { if (e.name !== 'AbortError') clip(url); }); else clip(url); };
+const mapsLink = (lat, lon) => `https://www.google.com/maps?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
 function side(open) { document.body.classList.toggle('closed', !open); if (innerWidth >= 768) store.set('side', open); }
 function hash(h) { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); }
 function fromHash() {
@@ -668,10 +675,7 @@ $('.actions').onclick = async e => {
   }
   if (a === 'fit') fit([t]);
   if (a === 'solo') showOnly([t]);
-  if (a === 'share') {
-    const url = `${location.origin}${location.pathname}#t=${t.id}`;
-    if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ title: title(t), url }).catch(() => {}); else clip(url);
-  }
+  if (a === 'share') send(`${location.origin}${location.pathname}#t=${t.id}`, title(t));
 };
 let typing;
 for (const i of Object.values(F)) i.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(update, i === F.q ? 150 : 0); });
@@ -719,7 +723,7 @@ function addSaved() {
 }
 legend();
 const place = el('button', { className: 'link', textContent: 'Condividi il centro della mappa' });
-place.onclick = () => { const c = map.getCenter(), url = `https://www.google.com/maps?q=${c.lat.toFixed(6)},${c.lng.toFixed(6)}`; if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ url }).catch(() => {}); else clip(url); };
+place.onclick = () => { const c = map.getCenter(); send(mapsLink(c.lat, c.lng)); };
 panel.append(el('hr'), place);
 
 let tx = 0, ty = 0;                    // swipe from the left edge opens the list, swipe left closes it

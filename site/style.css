@@ -111,3 +111,5 @@ body.closed .maplibregl-ctrl-bottom-left { left:0 }
 .live i { flex:none; width:18px; height:18px; margin:0 6px 0 -9px; border-radius:50%; background:#e4002b; border:3px solid #fff; box-shadow:0 1px 5px rgba(0,0,0,.5) }
 .live span { flex:none; padding:2px 7px; border-radius:6px; background:var(--bg); color:var(--text); font-size:12px; white-space:nowrap; box-shadow:0 1px 5px rgba(0,0,0,.3) }
 .live.old i { background:#6b7280 }
+.pair { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 }
+.pair button { flex:1 1 auto; min-height:40px; padding:0 10px }

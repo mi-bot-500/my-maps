@@ -58,6 +58,7 @@ button:focus-visible, .row a:focus-visible { outline: 3px solid #ffb000; outline
   <div id="coord"></div>
   <div class="row">
     <button id="locate">Dove sono io</button>
+    <button id="share">Condividi</button>
     <button id="copy">Copia coordinate</button>
     <a id="gmaps" target="_blank" rel="noopener">Google Maps</a>
     <button id="base">Satellite</button>
@@ -182,7 +183,7 @@ function say(way = outing()) {
   const sign = alive && (!last || alive.t > last.t) && Date.now() / 1000 - alive.t < 86400;
   $('alive').textContent = sign ? `Telefono acceso ma senza GPS, segnale ${ago(Math.max(0, Date.now() / 1000 - alive.t))}${alive.batt >= 0 ? `, batteria ${Math.round(alive.batt)}%` : ''}` : '';
   sayGuess(way); sayTouch(way);
-  $('copy').disabled = !last;
+  $('copy').disabled = $('share').disabled = !last;
   if (!last) { $('seen').textContent = loaded ? 'Nessuna posizione ricevuta' : 'Cerco la tavola…'; $('more').textContent = net.slice(3); return; }
   const age = Math.max(0, Date.now() / 1000 - last.t);
   $('seen').textContent = 'Tavola vista ' + ago(age);
@@ -350,6 +351,12 @@ $('base').onclick = () => {
   const sat = map.getLayoutProperty('sat', 'visibility') === 'none';
   map.setLayoutProperty('sat', 'visibility', sat ? 'visible' : 'none');
   $('base').textContent = sat ? 'Mappa' : 'Satellite';
+};
+// Only the link with the point: whoever gets it presses it and sees the place. Where the phone has no such window, the link is copied.
+$('share').onclick = async () => {
+  const url = 'https://www.google.com/maps?q=' + $('coord').textContent.replace(', ', ',');
+  if (navigator.share) try { return await navigator.share({ url }); } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); $('share').textContent = 'Link copiato'; setTimeout(() => $('share').textContent = 'Condividi', 2000); } catch { prompt('Link:', url); }
 };
 for (const [button, from, name] of [['copy', 'coord', 'Copia coordinate'], ['gcopy', 'gcoord', 'Copia centro']]) $(button).onclick = async () => {
   try { await navigator.clipboard.writeText($(from).textContent); $(button).textContent = 'Copiate'; }
