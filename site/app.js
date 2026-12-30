@@ -441,7 +441,7 @@ function listen(d) {
   d.stream?.close(); d.heard = Date.now();
   d.stream = new EventSource(`${DB}/${d.path}.json?orderBy=${encodeURIComponent('"$key"')}&startAt=${encodeURIComponent(`"${Math.floor(Date.now() / 1000) - 2 * 86400}"`)}`);
   const put = (key, v) => {
-    const t = Number(key), p = v && { t, lat: Number(v.lat), lon: Number(v.lon), acc: Number(v.acc), batt: Number(v.batt), spd: Number(v.spd) };
+    const t = Number(key), p = v && { t, lat: Number(v.lat), lon: Number(v.lon), acc: Number(v.acc), batt: Number(v.batt), spd: Number(v.spd), ele: typeof v.alt === 'number' ? Math.round(v.alt) : undefined };
     if (!t) return;
     if (p && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180 && (p.lat || p.lon) && !(p.lat === 45 && p.lon === 10)) d.points.set(t, p); else d.points.delete(t);
   };
@@ -494,7 +494,7 @@ function age(t, d) {
 function sayLive(t, d) {
   const p = t.pts[t.pts.length - 1], c = el('div', {}, el('strong', { textContent: d.name })), row = (...x) => c.append(el('div', {}, ...x));
   row(`${clock(p)}, ${agoText(Math.max(0, Date.now() / 1000 - p.t))}`);
-  const more = [p.spd >= 0 && `${nf.format(p.spd * 3.6)} km/h`, p.batt >= 0 && `batteria ${Math.round(p.batt)}%`, p.acc > 0 && `precisione ${Math.round(p.acc)} m`].filter(Boolean).join(' · ');
+  const more = [p.spd >= 0 && `${nf.format(p.spd * 3.6)} km/h`, p.ele !== undefined && `quota ${p.ele} m`, p.batt >= 0 && `batteria ${Math.round(p.batt)}%`, p.acc > 0 && `precisione ${Math.round(p.acc)} m`].filter(Boolean).join(' · ');
   if (more) row(more);
   row(el('a', { href: `https://www.google.com/maps?q=${p.lat.toFixed(6)},${p.lon.toFixed(6)}`, target: '_blank', rel: 'noopener', textContent: 'Apri in Google Maps' }));
   if (d.page) row(el('a', { href: d.page, textContent: 'Pagina di ricerca' }));
@@ -504,8 +504,9 @@ function sayLive(t, d) {
 // The selected live line with its points, drawn again after every new point.
 function follow(t) {
   detail = []; let km = 0;
-  t.segs.forEach((s, k) => s.forEach((p, i) => { if (i) km += gone(s[i - 1], p); detail.push({ lat: p.lat, lon: p.lon, t: p.t, km, k }); }));
+  t.segs.forEach((s, k) => s.forEach((p, i) => { if (i) km += gone(s[i - 1], p); detail.push({ lat: p.lat, lon: p.lon, ele: p.ele, t: p.t, km, k }); }));
   map.getSource('sel').setData(fc(t.segs.filter(s => s.length > 1).map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: s.map(p => [p.lon, p.lat]) } }))));
+  profile();
 }
 async function startLive() {
   try { devices = await getJSON('devices.json'); } catch { return; }

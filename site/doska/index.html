@@ -218,7 +218,7 @@ function put(key, v) {
   const t = Number(key);
   if (!t) return;
   const p = v && { lat: Number(v.lat), lon: Number(v.lon), acc: Number(v.acc), batt: Number(v.batt) };
-  if (p) for (const k of ['spd', 'lux', 'hpa', 'move', 'temp', 'sig']) if (typeof v[k] === 'number') p[k] = v[k];
+  if (p) for (const k of ['spd', 'alt', 'lux', 'hpa', 'move', 'temp', 'sig']) if (typeof v[k] === 'number') p[k] = v[k];
   if (p && typeof v.cell === 'string') p.cell = v.cell;
   if (p && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180) points.set(t, p); else points.delete(t);
 }
@@ -241,7 +241,7 @@ function listen() {
 const num = (v, d = 0) => v.toFixed(d).replace('.', ',');
 // Only what the phone has: a missing sensor sends nothing and is not shown.
 function readings(p) {
-  return [p.spd !== undefined && `velocità ${num(p.spd * 3.6, 1)} km/h`, p.move !== undefined && (p.move < 0.15 ? 'immobile' : p.move < 1 ? 'si muove poco' : 'scossa'),
+  return [p.spd !== undefined && `velocità ${num(p.spd * 3.6, 1)} km/h`, p.alt !== undefined && `quota ${Math.round(p.alt)} m`, p.move !== undefined && (p.move < 0.15 ? 'immobile' : p.move < 1 ? 'si muove poco' : 'scossa'),
     p.lux !== undefined && `luce ${Math.round(p.lux)} lux`, p.temp !== undefined && `telefono ${num(p.temp)}°`, p.hpa !== undefined && `pressione ${num(p.hpa, 1)} hPa`,
     p.cell && `cella ${p.cell}${p.sig !== undefined ? ` (${p.sig} dBm)` : ''}`].filter(Boolean);
 }

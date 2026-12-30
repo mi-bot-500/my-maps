@@ -30,8 +30,10 @@ def point(t, p):
     lat, lon = p.get('lat'), p.get('lon')
     if not all(isinstance(v, (int, float)) for v in (lat, lon)) or not (abs(lat) <= 90 and abs(lon) <= 180): return None
     if (lat, lon) in ((0, 0), (45, 10)): return None          # no position; trial points of the first day
-    more = ' '.join(f'{k}={quoteattr(str(v))}' for k, v in sorted(p.items()) if k not in ('lat', 'lon', 'k') and re.fullmatch(r'[a-z]\w*', k) and isinstance(v, (int, float, str)))
-    return (f'      <trkpt lat="{lat}" lon="{lon}"><time>{datetime.fromtimestamp(t, ROME).isoformat()}</time>'
+    more = ' '.join(f'{k}={quoteattr(str(v))}' for k, v in sorted(p.items()) if k not in ('lat', 'lon', 'alt', 'k') and re.fullmatch(r'[a-z]\w*', k) and isinstance(v, (int, float, str)))
+    alt = p.get('alt')
+    ele = f'<ele>{alt}</ele>' if isinstance(alt, (int, float)) else ''
+    return (f'      <trkpt lat="{lat}" lon="{lon}">{ele}<time>{datetime.fromtimestamp(t, ROME).isoformat()}</time>'
             + (f'<extensions><sensors {more}/></extensions>' if more else '') + '</trkpt>\n')
 
 
