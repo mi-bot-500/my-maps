@@ -46,9 +46,9 @@ button:focus-visible, .row a:focus-visible { outline: 3px solid #ffb000; outline
   #info.moving #body { overflow: hidden; padding-bottom: 0; } #info.small:not(.moving) #body { display: none; }
   #bar { display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; width: 100%; min-height: 26px; padding: 9px 0 6px; border: 0; border-radius: 0; background: none; touch-action: none; }
   #bar i { width: 44px; height: 5px; border-radius: 3px; background: #9fb0ba; }
-  #brief { display: none; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; } #info.small #brief { display: block; }
-  #brief.late { color: #9a4b00; } #brief.lost { color: #b00020; }
-  #brief span { display: inline-block; }
+  #brief { display: none; align-items: center; gap: 14px; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; } #info.small #brief { display: flex; }
+  #barrow { width: 54px; height: 54px; flex: none; }
+  #brief.words { font-size: 20px; } #brief.late { color: #9a4b00; } #brief.lost { color: #b00020; }
 }
 @media (min-width: 800px) { body { flex-direction: row-reverse; } #info { width: 380px; border-top: 0; border-right: 1px solid var(--line); overflow: auto; } }
 </style>
@@ -56,7 +56,7 @@ button:focus-visible, .row a:focus-visible { outline: 3px solid #ffb000; outline
 <body>
 <div id="map"></div>
 <section id="info">
-  <button id="bar" aria-controls="body" aria-expanded="true" aria-label="Riduci il pannello"><i></i><span id="brief"></span></button>
+  <button id="bar" aria-controls="body" aria-expanded="true" aria-label="Riduci il pannello"><i></i><span id="brief"><svg id="barrow" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4 45 48 27 38 9 48Z" fill="#e4002b"/></svg><b id="bdist"></b></span></button>
   <div id="body">
   <div id="seen" role="status">Cerco la tavola…</div>
   <div id="more"></div>
@@ -193,20 +193,13 @@ function draw() {
   say(way);                          // the panel may grow, so the map is fitted after it
   if (last && !framed) { framed = true; frame(way); }
 }
-// The folded panel: only how fast and which way it moves. The colour says that the point is old, as in the open one.
-function sayBrief(way, age) {
-  const last = way[way.length - 1], e = $('brief');
-  if (!last) { e.className = ''; e.textContent = loaded ? 'Nessuna posizione' : 'Cerco…'; return; }
-  let from = null;
-  for (let i = way.length - 2; i >= 0 && last.t - way[i].t <= 300 && !from; i--) if (metres(way[i], last) >= Math.max(20, last.acc || 0)) from = way[i];
-  const speed = last.spd !== undefined ? last.spd : from ? metres(from, last) / (last.t - from.t) : 0, still = speed < 0.5 && !from;
-  e.className = age > 600 ? 'lost' : age > 180 ? 'late' : '';
-  e.textContent = `${num(speed * 3.6)} km/h` + (still ? ' · immobile' : '');
-  if (from) {
-    const b = bearing(from, last), arrow = Object.assign(document.createElement('span'), { textContent: '↑' });
-    arrow.style.transform = `rotate(${Math.round(b)}deg)`; arrow.setAttribute('aria-hidden', 'true');
-    e.append(' · ', arrow, ' ' + wind(b));
-  }
+// The folded panel: only the arrow to the board and how far it is. The colour of the number says that the point is old.
+function sayBrief(last) {
+  const age = last ? Date.now() / 1000 - last.t : 0, both = me && last;
+  $('brief').className = !both ? 'words' : age > 600 ? 'lost' : age > 180 ? 'late' : '';
+  $('barrow').style.display = both ? '' : 'none';
+  $('bdist').textContent = both ? far(metres(me, last)) : last ? $('locate').textContent : loaded ? 'Nessuna posizione' : 'Cerco…';
+  if (both) $('barrow').style.transform = `rotate(${bearing(me, last) - (heading || 0)}deg)`;
 }
 function say(way = outing()) {
   const last = way[way.length - 1], net = online ? '' : ' · connessione in corso…';
@@ -214,7 +207,7 @@ function say(way = outing()) {
   $('alive').textContent = sign ? `Telefono acceso ma senza GPS, segnale ${ago(Math.max(0, Date.now() / 1000 - alive.t))}${alive.batt >= 0 ? `, batteria ${Math.round(alive.batt)}%` : ''}` : '';
   sayGuess(way); sayTouch(way);
   $('copy').disabled = $('share').disabled = !last;
-  sayBrief(way, last ? Date.now() / 1000 - last.t : 0);
+  sayBrief(last);
   if (!last) { $('seen').textContent = loaded ? 'Nessuna posizione ricevuta' : 'Cerco la tavola…'; $('more').textContent = net.slice(3); return; }
   const age = Math.max(0, Date.now() / 1000 - last.t);
   $('seen').textContent = 'Tavola vista ' + ago(age);
@@ -356,12 +349,12 @@ map.on('click', e => {
 });
 listen();
 
-let watching = false;
+let watching = false, refused = false;
 function locate() {
   if (watching) return frame();
   if (!navigator.geolocation) return void ($('locate').textContent = 'Posizione non disponibile');
   watching = true;
-  $('locate').textContent = 'Cerco la mia posizione…';
+  $('locate').textContent = 'Cerco la mia posizione…'; say();
   navigator.geolocation.watchPosition(p => {
     const first = !me;
     me = { lat: p.coords.latitude, lon: p.coords.longitude };
@@ -371,7 +364,7 @@ function locate() {
   }, e => {
     if (me) return;                    // keep the last known place
     $('locate').textContent = e.code === 1 ? 'Posizione non consentita' : 'Riprova: dove sono io';
-    watching = false;
+    watching = false; refused = true; say();
   }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
 }
 addEventListener('deviceorientationabsolute', e => { if (e.absolute && e.alpha !== null) { heading = (360 - e.alpha + (screen.orientation ? screen.orientation.angle : 0)) % 360; if (me) say(); } });
@@ -395,7 +388,8 @@ $('base').onclick = () => {
   };
   const long = () => info.classList.toggle('long', body.scrollHeight > body.clientHeight + 1);     // then a finger on the text scrolls it, and the bar moves the panel
   new ResizeObserver(() => { if (!info.classList.contains('moving')) long(); }).observe(body);
-  bar.onclick = () => fold(!info.classList.contains('small'));
+  // Without the own place there is no distance: the first tap on the folded bar asks for it.
+  bar.onclick = () => { const small = info.classList.contains('small'); if (small && !me && !watching && !refused) locate(); else fold(!small); };
   info.addEventListener('pointerdown', e => {
     dragged = false;
     if (!narrow.matches || !e.isPrimary || e.button || info.classList.contains('long') && !bar.contains(e.target)) return;
