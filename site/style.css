@@ -113,3 +113,10 @@ body.closed .maplibregl-ctrl-bottom-left { left:0 }
 .live.old i { background:#6b7280 }
 .pair { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 }
 .pair button { flex:1 1 auto; min-height:40px; padding:0 10px }
+#layers .wide { display:block; width:100%; min-height:40px; margin:6px 0 4px; border:1px solid var(--line); border-radius:8px; background:var(--soft) }
+#layers .wide:disabled { opacity:.5 }
+#layers .wide + small { display:block; max-width:230px; white-space:pre-line }
+.row2 { display:flex; align-items:center; gap:8px; min-height:36px }
+.row2 .name { flex:1; min-width:0; max-width:170px; text-align:left; overflow-wrap:anywhere }
+.row2 .icon { margin:0 -8px 0 0 }
+.row2 small { flex:1 0 auto }

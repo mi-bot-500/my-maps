@@ -8,6 +8,8 @@ const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('tracce.' + k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem('tracce.' + k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
+// Inside the CellGPX app: its bridge gives today's track straight from the phone, and offline.js keeps maps and tracks there.
+const APP = window.CellGPX;
 const dark = matchMedia('(prefers-color-scheme:dark)');
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const nf = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 });
@@ -61,6 +63,7 @@ const BASE = {
   'Topografica': { tiles: ['a', 'b', 'c'].map(s => `https://${s}.tile.opentopomap.org/{z}/{x}/{y}.png`), max: 17, by: '© OpenTopoMap, OpenStreetMap' },
   'Ciclabile': { tiles: ['a', 'b', 'c'].map(s => `https://${s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png`), max: 19, by: '© CyclOSM, OpenStreetMap' },
 };
+if (APP) BASE['Mappa offline'] = { vector: true };    // drawn by offline.js
 const marked = kind => ({ tiles: [`https://tile.waymarkedtrails.org/${kind}/{z}/{x}/{y}.png`], max: 18, by: '© Waymarked Trails' });
 const OVER = { 'Sentieri': marked('hiking'), 'Ciclovie': marked('cycling'), 'MTB': marked('mtb'), 'Piste da sci': marked('slopes') };
 let base = store.get('base', 'Google Rilievo'), over = store.get('over', []).filter(n => OVER[n]);
@@ -69,13 +72,14 @@ if (!BASE[base]) base = 'Google Rilievo';
 const view = store.get('view', null);
 const map = new maplibregl.Map({
   container: 'map', center: view?.c ?? [10.65, 45.7], zoom: view?.z ?? 8, maxZoom: 19, dragRotate: false, pitchWithRotate: false,
-  attributionControl: false, style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#dfe5de' } }] },
+  attributionControl: false, style: { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#dfe5de' } }] },
 });
 let mapReady = false;                  // the list works before the map is ready
 const mapLoad = new Promise(r => map.once('load', r));
 map.touchZoomRotate.disableRotation();
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), 'top-right');
+const locator = new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true });
+map.addControl(locator, 'top-right');
 map.addControl(new maplibregl.ScaleControl(), 'bottom-left');
 map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
 
@@ -83,7 +87,7 @@ function setRaster(kind, def) {
   if (!mapReady) return;
   if (map.getLayer(kind)) map.removeLayer(kind);
   if (map.getSource(kind)) map.removeSource(kind);
-  if (!def) return;
+  if (!def || def.vector) return;
   map.addSource(kind, { type: 'raster', tiles: def.tiles, tileSize: 256, maxzoom: def.max, attribution: def.by });
   const above = (kind === 'base' && map.getStyle().layers.find(l => /^(over|sky)-/.test(l.id))?.id) || 'radio';
   map.addLayer({ id: kind, type: 'raster', source: kind }, map.getLayer(above) ? above : undefined);
@@ -512,16 +516,27 @@ function follow(t) {
   map.getSource('sel').setData(fc(t.segs.filter(s => s.length > 1).map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: s.map(p => [p.lon, p.lat]) } }))));
   profile();
 }
+// The map runs on the phone that records: its points come from the app at once and without the network.
+function followPhone(d) {
+  d.phone = true; let last = 0;
+  const ask = () => {
+    if (document.hidden) return;
+    const list = JSON.parse(APP.points(last)); if (!list.length) return;
+    for (const [t, lat, lon, alt, acc, spd] of list) { d.points.set(t, { t, lat, lon, ele: alt == null ? undefined : Math.round(alt), acc: acc ?? undefined, spd: spd ?? undefined }); last = Math.max(last, t); }
+    liveDays(d);
+  };
+  ask(); setInterval(ask, 2000);
+}
 async function startLive() {
   try { devices = await getJSON('devices.json'); } catch { return; }
-  for (const d of devices) { d.points = new Map(); d.saved = new Set(tracks.filter(t => d.days ? t.set === d.days : t.set === 'firebase' && t.device === d.name).map(t => t.date)); if (!document.hidden) listen(d); }
+  for (const d of devices) { d.points = new Map(); d.saved = new Set(tracks.filter(t => d.days ? t.set === d.days : t.set === 'firebase' && t.device === d.name).map(t => t.date)); if (APP && d.days) followPhone(d); else if (!document.hidden) listen(d); }
   setInterval(() => {
     if (document.hidden) return;
-    for (const d of devices) if (!d.stream || Date.now() - d.heard > 75000 || d.stream.readyState === 2) listen(d);
+    for (const d of devices) if (!d.phone && (!d.stream || Date.now() - d.heard > 75000 || d.stream.readyState === 2)) listen(d);
     for (const t of tracks) if (t.pin) t.date === dayOf(Date.now() / 1000) ? age(t, t.live) : liveDays(t.live);
   }, 15000);
   // In the background the phone would keep the connection and spend battery.
-  document.addEventListener('visibilitychange', () => { for (const d of devices) if (document.hidden) { d.stream?.close(); d.stream = null; } else listen(d); });
+  document.addEventListener('visibilitychange', () => { for (const d of devices) if (!d.phone) if (document.hidden) { d.stream?.close(); d.stream = null; } else listen(d); });
 }
 /* ---------- weather of the day ---------- */
 const HOUR = 3600, isoDay = s => new Date(s * 1000).toISOString().slice(0, 10), weatherOf = new Map();
@@ -651,7 +666,7 @@ let toastTimer;
 function toast(text) { const t = $('#toast'); t.textContent = text; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200); }
 const clip = async text => { try { await navigator.clipboard.writeText(text); toast('Copiato'); } catch { prompt('Copia:', text); } };
 // The phone's own window with the people and programs; where there is none, the link is copied.
-const send = (url, title) => { if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share(title ? { title, url } : { url }).catch(e => { if (e.name !== 'AbortError') clip(url); }); else clip(url); };
+const send = (url, title) => { if (APP) return APP.share(title ? `${title}\n${url}` : url); if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share(title ? { title, url } : { url }).catch(e => { if (e.name !== 'AbortError') clip(url); }); else clip(url); };
 const mapsLink = (lat, lon) => `https://www.google.com/maps?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
 function side(open) { document.body.classList.toggle('closed', !open); if (innerWidth >= 768) store.set('side', open); }
 function hash(h) { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); }
@@ -665,6 +680,7 @@ $('#solo button').onclick = () => { solo = null; update(); };
 $('#card .icon').onclick = () => select(null);
 $('.actions').onclick = async e => {
   const a = e.target.dataset.a, t = selected;
+  if (a === 'gpx' && APP) { e.preventDefault(); APP.download(new URL(t.gpx, location).href, t.file.split('/').pop()); return; }
   if (a === 'gpx' && new URL(t.gpx, location).origin !== location.origin) {      // a file of another site would open instead of being saved
     e.preventDefault();
     try {
@@ -698,7 +714,7 @@ addEventListener('hashchange', fromHash);
 
 const panel = $('#layers div');
 $('#layers button').onclick = e => { panel.hidden = !panel.hidden; e.currentTarget.setAttribute('aria-expanded', !panel.hidden); };
-for (const name in BASE) { const i = el('input', { type: 'radio', name: 'base', checked: name === base }); i.onchange = () => { base = name; store.set('base', name); setRaster('base', BASE[name]); }; panel.append(el('label', {}, i, ' ' + name)); }
+for (const name in BASE) { const i = el('input', { type: 'radio', name: 'base', checked: name === base }); i.onchange = () => { base = name; store.set('base', name); setRaster('base', BASE[name]); window.baseChanged?.(); }; panel.append(el('label', {}, i, ' ' + name)); }
 const group = name => { const d = el('div', { className: 'group' }); panel.append(el('hr'), el('small', { textContent: name }), d); return d; };
 const tick = (where, on, name, change) => { const i = el('input', { type: 'checkbox', checked: on }); i.onchange = () => change(i.checked); where.append(el('label', {}, i, ' ' + name)); return i; };
 const toggled = (list, name, on) => on ? [...list, name] : list.filter(n => n !== name);
@@ -750,4 +766,5 @@ getJSON('data/index.json').then(async index => {
   window.ready = performance.now();
 }).catch(e => { console.error(e); $('#stats').textContent = 'Impossibile caricare le tracce. Ricarica la pagina.'; side(true); });
 
-if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register(APP ? 'sw.js?app' : 'sw.js');
+if (APP) for (const src of ['tiles.js', 'offline.js']) document.head.append(el('script', { src, async: false }));

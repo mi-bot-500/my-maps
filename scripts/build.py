@@ -359,6 +359,11 @@ def main():
     # A version in the address: after an update the browser must not join the new page with an old script from its cache.
     page = os.path.join(tmp, 'index.html')
     with open(page, encoding='utf-8') as f: html = f.read()
+    app = os.path.join(tmp, 'app.js')
+    with open(app, encoding='utf-8') as f: code = f.read()
+    for name in ('tiles.js', 'offline.js'):
+        with open(os.path.join(tmp, name), 'rb') as f: code = code.replace(f"'{name}'", f"'{name}?v={hashlib.sha1(f.read()).hexdigest()[:8]}'")
+    with open(app, 'w', encoding='utf-8') as f: f.write(code)
     for name in ('app.js', 'style.css'):
         with open(os.path.join(tmp, name), 'rb') as f: html = html.replace(f'"{name}"', f'"{name}?v={hashlib.sha1(f.read()).hexdigest()[:8]}"')
     with open(page, 'w', encoding='utf-8') as f: f.write(html)
@@ -390,6 +395,15 @@ def main():
     # Every day weighs the same, so a long stay does not outweigh the other days.
     dump('data/radio.json', {'cell': CELL, 'kx': KX, 'ky': KY, 'places': [[*k, len(d), *(round(100 * sum(c) / len(d)) for c in zip(*d))] for k, d in sorted(places.items())]})
     for k, v in lines.items(): dump(f'data/{k}.json', v)
+    # What the CellGPX app keeps on the phone: it fetches only the files whose sum has changed.
+    sums = {}
+    for folder, _, names in os.walk(os.path.join(tmp, 'data')):
+        for n in names:
+            p = os.path.join(folder, n)
+            with open(p, 'rb') as f: sums[os.path.relpath(p, tmp).replace(os.sep, '/')] = hashlib.sha1(f.read()).hexdigest()[:8]
+    for n, p in [('./', 'index.html')] + [(n, n) for n in ('app.js', 'style.css', 'tiles.js', 'offline.js', 'mappa.json', 'devices.json')]:
+        with open(os.path.join(tmp, p), 'rb') as f: sums[n] = hashlib.sha1(f.read()).hexdigest()[:8]
+    dump('data/files.json', dict(sorted(sums.items())))
     open(tmp + '/.built', 'w').close()
     if os.path.exists(out): shutil.rmtree(out)
     os.rename(tmp, out)
