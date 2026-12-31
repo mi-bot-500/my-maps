@@ -430,7 +430,7 @@ async function select(t, move) {
   } catch { if (selected === t) toast('Dettagli non disponibili'); }
 }
 /* ---------- devices that write to Firebase: today's line, live ---------- */
-// The finished days arrive as GPX (scripts/firebase.py). Here are the days that have no file yet: today and, until the nightly build, yesterday.
+// The finished days arrive as GPX (scripts/firebase.py), or, with "days" in devices.json, are already in another set. Here are the days that have no file yet: today and, until the nightly build, yesterday.
 const DB = (location.hostname === 'localhost' && new URLSearchParams(location.search).get('fdb')) || 'https://replygpx-default-rtdb.europe-west1.firebasedatabase.app';
 const romeDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }), dayOf = t => romeDay.format(t * 1000);
 const PAUSE = 3 * 3600;                // a longer silence starts a new line, as in the files
@@ -456,7 +456,7 @@ function listen(d) {
 }
 function liveDays(d) {
   const days = new Map(), today = dayOf(Date.now() / 1000), first = dayOf(Date.now() / 1000 - 86400);
-  for (const p of [...d.points.values()].sort((a, b) => a.t - b.t)) { const k = dayOf(p.t); if (k >= first && !d.saved.has(k)) days.has(k) ? days.get(k).push(p) : days.set(k, [p]); }
+  for (const p of [...d.points.values()].sort((a, b) => a.t - b.t)) { const k = dayOf(p.t); if (k >= first && (!d.saved.has(k) || (d.days && k === today))) days.has(k) ? days.get(k).push(p) : days.set(k, [p]); }
   for (const t of tracks.filter(t => t.live === d)) if (!days.has(t.date)) {
     t.pin?.remove(); tracks.splice(tracks.indexOf(t), 1); byId.delete(t.id); bySet.firebase.splice(bySet.firebase.indexOf(t), 1); if (selected === t) select(null);
   }
@@ -514,7 +514,7 @@ function follow(t) {
 }
 async function startLive() {
   try { devices = await getJSON('devices.json'); } catch { return; }
-  for (const d of devices) { d.points = new Map(); d.saved = new Set(tracks.filter(t => t.set === 'firebase' && t.device === d.name).map(t => t.date)); if (!document.hidden) listen(d); }
+  for (const d of devices) { d.points = new Map(); d.saved = new Set(tracks.filter(t => d.days ? t.set === d.days : t.set === 'firebase' && t.device === d.name).map(t => t.date)); if (!document.hidden) listen(d); }
   setInterval(() => {
     if (document.hidden) return;
     for (const d of devices) if (!d.stream || Date.now() - d.heard > 75000 || d.stream.readyState === 2) listen(d);

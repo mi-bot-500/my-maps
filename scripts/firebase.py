@@ -62,6 +62,7 @@ def main():
     today = datetime.now(ROME).replace(hour=0, minute=0, second=0, microsecond=0)
     failed = False
     for d in devices:
+        if 'days' in d: continue        # its days already come as full tracks: no second copy
         seen = state.setdefault(d['id'], {})
         try: raw = fetch(d['path'], int((today - timedelta(days=LATE)).timestamp()) if seen else None)
         except Exception as e: print(d['name'], '- not read:', e, file=sys.stderr); failed = True; continue
