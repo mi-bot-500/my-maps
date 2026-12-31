@@ -83,13 +83,28 @@ def note(lon, lat, name, *texts, icon=None):
     return [round(lon, 5), round(lat, 5), '\n'.join(parts), *([icon] if icon else [])] if parts else None
 
 
+class Own(str):
+    """A title typed on the map; it stands above the name of the file."""
+
+
+def waypoint(f, at):
+    """The note of a <wpt>. A mark written on the map (type "nota") is taken word for word."""
+    lon, lat, icon = float(at['lon']), float(at['lat']), ICONS.get((f.get('sym') or '').strip().lower())
+    if f.get('type') != 'nota': return note(lon, lat, f.get('name'), f.get('cmt'), f.get('desc'), icon=icon)
+    text = '\n'.join(x for x in (f.get('name'), f.get('desc')) if x)
+    return [round(lon, 5), round(lat, 5), text, *([icon] if icon else [])] if text else None
+
+
 def rescue(data):
     """A recording cut off in the middle or with a broken header: keeps every complete point."""
     text = re.sub(r'<(/?)[\w-]+:', r'<\1', data.decode('utf-8', 'replace'))
     text = re.sub(r'\s[\w-]+:([\w-]+=)', r' \1', text)
     find = lambda tag, t: ''.join(m[0] for m in re.finditer(rf'<{tag}\b[^>]*?/>|<{tag}\b.*?</{tag}>', t, re.S))
     segs = ''.join(f'<trkseg>{find("trkpt", t)}</trkseg>' for t in text.split('<trkseg')[1:])
-    return f'<gpx>{find("wpt", text)}<trk>{segs}</trk></gpx>'
+    typed = re.search(r'<mappa\b[^>]*/>', text)                               # title and comment typed on the map
+    typed = f'<metadata>{typed[0]}</metadata>' if typed else ''
+    first = re.search(r'<trk>.*?(?=<trkseg|</trk>)', text, re.S) if typed else None
+    return f'<gpx>{typed}{find("wpt", text)}<trk>{find("desc", first[0]) if first else ""}{segs}</trk></gpx>'
 
 
 class Seg(list):
@@ -107,6 +122,7 @@ def read_gpx(data):
     try: root = ET.fromstring(data)
     except ET.ParseError: root = ET.fromstring(rescue(data))
     segs, notes, about, kind = [], [], [], None
+    own = next((x.attrib for m in root if local(m.tag) == 'metadata' for x in m.iter() if local(x.tag) == 'mappa'), {})
     for el in root.iter():
         tag = local(el.tag)
         if tag in ('trk', 'rte'):
@@ -133,8 +149,7 @@ def read_gpx(data):
                 segs.append(Seg(seg)); segs[-1].kind = kind
         elif tag == 'wpt':
             f = {local(c.tag): c.text for c in el}
-            n = note(float(el.get('lon')), float(el.get('lat')), f.get('name'), f.get('cmt'), f.get('desc'),
-                     icon=ICONS.get((f.get('sym') or '').strip().lower()))
+            n = waypoint(f, el.attrib)
             url = next((c.get('href') for c in el if local(c.tag) == 'link'), None) or ''
             if n and url.startswith('https://maps.google.com/'): n += [None] * (4 - len(n)) + [url]
             if n and n not in notes: notes.append(n)
@@ -142,7 +157,11 @@ def read_gpx(data):
             for c in el:
                 if local(c.tag) in ('desc', 'cmt') and human(c.text):
                     about.append(human(c.text))
-    return [(None, segs, notes, '\n'.join(dict.fromkeys(about)))] if segs or notes else []
+    if own.get('comment') == 'desc':       # typed on the map: the <desc> of the first line, word for word
+        at = next((x for x in root if local(x.tag) == 'trk'), None)
+        if at is None: at = next(x for x in root if local(x.tag) == 'metadata')
+        about = [next((c.text or '' for c in at if local(c.tag) == 'desc'), '')]
+    return [(Own(own['title']) if own.get('title') else None, segs, notes, '\n'.join(dict.fromkeys(about)))] if segs or notes else []
 
 
 def read_kml(data):
@@ -267,6 +286,7 @@ def process(job):
             t['name'] = title if title and len(entries) > 1 else stem.replace('_', ' ')
             if times and set_name != 'downloaded':
                 t['date'] = datetime.fromtimestamp(min(times), timezone.utc).strftime('%Y-%m-%d')
+        if isinstance(title, Own): t['name'] = str(title)
         if began and began[0]: t['date'] = began[0]
         if set_name == 'firebase' and rel.count('/') > 1: t['device'] = rel.split('/')[1]
         if 'date' not in t and (y := re.match(r'my_archive/(\d{4})/', rel)): t['year'] = y[1]
@@ -361,7 +381,7 @@ def main():
     with open(page, encoding='utf-8') as f: html = f.read()
     app = os.path.join(tmp, 'app.js')
     with open(app, encoding='utf-8') as f: code = f.read()
-    for name in ('tiles.js', 'offline.js'):
+    for name in ('tiles.js', 'offline.js', 'edits.js'):
         with open(os.path.join(tmp, name), 'rb') as f: code = code.replace(f"'{name}'", f"'{name}?v={hashlib.sha1(f.read()).hexdigest()[:8]}'")
     with open(app, 'w', encoding='utf-8') as f: f.write(code)
     for name in ('app.js', 'style.css'):
@@ -387,7 +407,10 @@ def main():
         for rel, p in sources.items():
             q = os.path.join(tmp, 'src', rel); os.makedirs(os.path.dirname(q), exist_ok=True); os.symlink(os.path.abspath(p), q)
     tracks.sort(key=lambda t: (t.get('date', ''), t.get('time', ''), t['name']), reverse=True)
-    dump('data/index.json', {'built': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'tracks': tracks})
+    try:      # changes made on the map: the app forgets those that are in the files now
+        with open(os.path.join(ROOT, 'edits', 'log.json'), encoding='utf-8') as f: edits = json.load(f)
+    except FileNotFoundError: edits = {}
+    dump('data/index.json', {'built': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'tracks': tracks, 'edits': edits})
     # Places from OpenStreetMap, collected by poi.py. The list spares the page requests for squares that do not exist.
     poi = os.path.join(ROOT, 'poi'); squares = sorted(n[:-5] for n in os.listdir(poi) if n.endswith('.json')) if os.path.isdir(poi) else []
     dump('data/poi.json', squares)
@@ -401,7 +424,7 @@ def main():
         for n in names:
             p = os.path.join(folder, n)
             with open(p, 'rb') as f: sums[os.path.relpath(p, tmp).replace(os.sep, '/')] = hashlib.sha1(f.read()).hexdigest()[:8]
-    for n, p in [('./', 'index.html')] + [(n, n) for n in ('app.js', 'style.css', 'tiles.js', 'offline.js', 'mappa.json', 'devices.json')]:
+    for n, p in [('./', 'index.html')] + [(n, n) for n in ('app.js', 'style.css', 'tiles.js', 'offline.js', 'edits.js', 'mappa.json', 'devices.json')]:
         with open(os.path.join(tmp, p), 'rb') as f: sums[n] = hashlib.sha1(f.read()).hexdigest()[:8]
     dump('data/files.json', dict(sorted(sums.items())))
     open(tmp + '/.built', 'w').close()

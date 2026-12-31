@@ -259,7 +259,7 @@ setInterval(() => { if (!document.hidden) drawHead(); }, 2000);
 mapLoad.then(() => wait(0)).then(() => {
   map.addSource('head', { type: 'geojson', data: fc() });
   map.addLayer({ id: 'head', type: 'line', source: 'head', layout: { 'line-cap': 'round' }, paint: { 'line-color': LIVE, 'line-width': WIDTH, 'line-opacity': 0.8 } });
-  if (!location.hash) locator.trigger();
+  if (!location.hash && !window.sharedOpen && JSON.parse(APP.imports()).every(m => m.kept)) locator.trigger();      // a shared track is looked at first
   if (online) baseChanged(); else netChanged();
   Tiles.trim().catch(() => {}); navigator.storage?.persist?.();
 });

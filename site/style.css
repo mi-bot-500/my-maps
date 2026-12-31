@@ -120,3 +120,13 @@ body.closed .maplibregl-ctrl-bottom-left { left:0 }
 .row2 .name { flex:1; min-width:0; max-width:170px; text-align:left; overflow-wrap:anywhere }
 .row2 .icon { margin:0 -8px 0 0 }
 .row2 small { flex:1 0 auto }
+#edit { position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:min(480px, 100vw); max-height:100%; overflow:auto; padding:14px 16px calc(14px + env(safe-area-inset-bottom)); background:var(--bg); border-radius:14px 14px 0 0; box-shadow:var(--shadow); z-index:8 }
+#edit h2 { font-size:16px; margin-bottom:6px }
+#edit small { color:var(--dim) }
+#edit label { display:block; margin-top:8px; font-size:12px; color:var(--dim) }
+#edit input, #edit textarea { display:block; width:100%; margin-top:3px; padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--text); font:16px/1.4 system-ui, sans-serif; resize:vertical }
+#edit .pair { margin:12px 0 0 }
+#edit .pair button { min-height:46px; border:1px solid var(--line); border-radius:8px; background:none }
+#edit .pair .main { background:var(--brand); color:#fff; border-color:var(--brand); flex-grow:2 }
+.maplibregl-ctrl-top-right .mark { display:block; clear:both; float:right; margin:10px 10px 0 0; pointer-events:auto }
+.link + .link { margin-left:14px }

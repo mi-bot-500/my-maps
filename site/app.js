@@ -18,7 +18,8 @@ const monthName = new Intl.DateTimeFormat('it-IT', { month: 'long', timeZone: 'U
 const longDay = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const day = d => new Date(d + 'T00:00:00Z');
 
-let tracks = [], byId = new Map(), limit = '';
+let tracks = [], byId = new Map(), limit = '', editsDone = {};
+const findOf = t => plain([t.name, t.group, t.file, t.about, t.date, t.date && longDay.format(day(t.date)), ...(t.notes || []).map(n => n[2])].filter(Boolean).join(' '));
 let shown = store.get('shown', {});    // id -> true/false, only where it differs from the default
 let solo = null;                       // Set of ids: a temporary view, not saved
 let selected = null, detail = null, bySet = {}, filtered = [];
@@ -144,7 +145,7 @@ function decode(str) {
 const getJSON = async url => { const r = await fetch(url, url.startsWith('data/') ? { cache: 'no-cache' } : {}); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); };
 function loadSet(s) {
   return loaded[s] ??= getJSON(`data/${s}.json`).then(lines => {
-    for (const t of tracks) if (t.set === s && !t.live) {
+    for (const t of tracks) if (t.set === s && !t.live && !t.local) {
       const parts = new Map();
       (lines[t.id] || []).forEach((l, i) => { const w = t.ways?.[i] || ''; parts.has(w) ? parts.get(w).push(l) : parts.set(w, [l]); });
       t.geo = [...parts].map(([way, list]) => ({ type: 'Feature', properties: { id: t.id, way, ...(t.date ? { year: +t.date.slice(0, 4) } : {}) },
@@ -310,9 +311,9 @@ async function draw() {
   for (const t of tracks) if (t.pin) filtered.includes(t) && visible(t) && !extra.length ? t.pin.addTo(map) : t.pin.remove();
   if (extra.includes('heat')) drawHeat();
   // Points without a line, for example places of a Google map.
-  const notes = filtered.filter(t => t.notes && visible(t) && (t.id === selected?.id || !t.km || F.noted.checked));
+  const notes = filtered.filter(t => t.notes && visible(t) && (t.id === selected?.id || !t.km || F.noted.checked || t.live));
   if (selected?.notes && !notes.includes(selected)) notes.push(selected);
-  map.getSource('notes').setData(fc(notes.flatMap(t => t.notes.map(n => ({ type: 'Feature', properties: { text: n[2], ...(n[3] ? { icon: n[3] } : {}), ...(n[4] ? { url: n[4] } : {}) }, geometry: { type: 'Point', coordinates: [n[0], n[1]] } })))));
+  map.getSource('notes').setData(fc(notes.flatMap(t => t.notes.map(n => ({ type: 'Feature', properties: { id: t.id, text: n[2], ...(n[3] ? { icon: n[3] } : {}), ...(n[4] ? { url: n[4] } : {}) }, geometry: { type: 'Point', coordinates: [n[0], n[1]] } })))));
 }
 
 /* ---------- list ---------- */
@@ -412,15 +413,16 @@ async function select(t, move) {
   $('.weather', f).hidden = true;
   $('#profile').replaceChildren();
   $('.text', f).replaceChildren(...(t.about ? [el('p', { textContent: t.about })] : []), ...(t.notes || []).map(n => {
-    const b = el('button', { textContent: (n[3] ? n[3] + ' ' : '') + n[2] }); b.onclick = () => { map.easeTo({ center: [n[0], n[1]], zoom: Math.max(map.getZoom(), 14) }); say([n[0], n[1]], noteText(n[2], n[4])); }; return b; }));
-  for (const a of ['gpx', 'share']) $(`[data-a=${a}]`, f).hidden = !!t.live;      // a day still going has no file and no lasting address
+    const b = el('button', { textContent: (n[3] ? n[3] + ' ' : '') + n[2] }); b.onclick = () => { map.easeTo({ center: [n[0], n[1]], zoom: Math.max(map.getZoom(), 14) }); say([n[0], n[1]], noteText(n[2], n[4], t, n)); }; return b; }));
+  for (const a of ['gpx', 'share']) $(`[data-a=${a}]`, f).hidden = !!t.live || !!t.local;      // a day still going has no file and no lasting address
+  window.cardMore?.(t);
   if (!t.live) { $('[data-a=gpx]', f).href = t.gpx; $('[data-a=gpx]', f).setAttribute('download', t.file.split('/').pop()); }
   f.scrollTop = 0;
   if (move) fit([t]);
   update();
   try {
     if (t.live) return follow(t);
-    const segs = (await getJSON(`data/t/${t.id}.json`)).map(s => ({ lat: inflate(s.lat), lon: inflate(s.lon), ele: s.ele && inflate(s.ele), t: s.t && inflate(s.t) }));
+    const segs = t.local || (await getJSON(`data/t/${t.id}.json`)).map(s => ({ lat: inflate(s.lat), lon: inflate(s.lon), ele: s.ele && inflate(s.ele), t: s.t && inflate(s.t) }));
     if (selected !== t) return;
     detail = []; let km = 0;
     segs.forEach((s, k) => s.lat.forEach((_, i) => {
@@ -472,7 +474,7 @@ function liveDays(d) {
     }
     byId.delete(t.id); t.id = date === today ? `live-${d.id}` : `live-${d.id}-${date}`; byId.set(t.id, t);      // today's tick stays from one day to the next
     t.name = d.name + (date === today ? ', oggi' : ''); t.find = plain([t.name, 'firebase', date, longDay.format(day(date))].join(' '));
-    t.pts = pts; t.segs = []; t.km = 0;
+    t.pts = pts; window.dayNotes?.(t); t.segs = []; t.km = 0;
     pts.forEach((p, i) => { const q = pts[i - 1]; if (!q || p.t - q.t > PAUSE) t.segs.push([p]); else { t.segs[t.segs.length - 1].push(p); t.km += gone(q, p); } });
     t.sec = pts[pts.length - 1].t - pts[0].t;
     t.box = [Math.min(...pts.map(p => p.lon)), Math.min(...pts.map(p => p.lat)), Math.max(...pts.map(p => p.lon)), Math.max(...pts.map(p => p.lat))];
@@ -608,7 +610,12 @@ function profile() {
   $('#profile').replaceChildren(svg);
 }
 let popup;
-const noteText = (text, url) => url ? el('div', {}, el('div', { textContent: text }), el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Google Maps' })) : text;
+const noteText = (text, url, t, n) => {
+  const c = el('div', {}, el('div', { textContent: text }));
+  if (url) c.append(el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Google Maps' }));
+  if (t && n) window.noteMore?.(c, t, n);             // edits.js
+  return c;
+};
 function say(at, content, opts = {}) {
   popup?.remove();
   const box = el('div', { className: 'pop' }); box.append(content);
@@ -619,7 +626,7 @@ const about = p => [clock(p), p.ele !== undefined ? p.ele + ' m' : '', nf.format
 function point(p, copy) {
   map.getSource('dot').setData(fc([{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } }]));
   const c = el('div', {}, about(p));
-  if (copy) { const b = el('button', { className: 'link', textContent: 'Copia coordinate' }); b.style.display = 'block'; b.onclick = () => clip(`lat="${p.lat.toFixed(5)}" lon="${p.lon.toFixed(5)}"`); c.append(b); }
+  if (copy) { const b = el('button', { className: 'link', textContent: 'Copia coordinate' }); b.style.display = 'block'; b.onclick = () => clip(`lat="${p.lat.toFixed(5)}" lon="${p.lon.toFixed(5)}"`); c.append(b); window.pointMore?.(c, p); }
   say([p.lon, p.lat], c, { closeButton: !!copy });
 }
 function nearest(ll) {
@@ -634,7 +641,7 @@ const around = (p, r) => [[p.x - r, p.y - r], [p.x + r, p.y + r]];
 map.on('click', e => {
   if (!mapReady) return;
   const n = map.queryRenderedFeatures(around(e.point, 8), { layers: ['notes', 'icons'] })[0];
-  if (n) return say(n.geometry.coordinates, noteText(n.properties.text, n.properties.url));
+  if (n) { const t = byId.get(n.properties.id); return say(n.geometry.coordinates, noteText(n.properties.text, n.properties.url, t, t?.notes?.find(x => x[2] === n.properties.text && gone({ lon: x[0], lat: x[1] }, { lon: n.geometry.coordinates[0], lat: n.geometry.coordinates[1] }) < 0.05))); }
   const place = map.queryRenderedFeatures(around(e.point, 4), { layers: poiLayers() })[0];
   if (place) return sayPoi(place);
   if (detail && map.queryRenderedFeatures(around(e.point, 6), { layers: ['sel'] }).length) return point(nearest(e.lngLat), true);
@@ -756,9 +763,10 @@ getJSON('data/index.json').then(async index => {
   tracks = index.tracks; byId = new Map(tracks.map(t => [t.id, t]));
   for (const t of tracks) {
     (bySet[t.set] ??= []).push(t);
-    t.find = plain([t.name, t.group, t.file, t.about, t.date, t.date && longDay.format(day(t.date)), ...(t.notes || []).map(n => n[2])].filter(Boolean).join(' '));
+    t.find = findOf(t);
   }
   limit = new Date(Date.now() - DAYS * 864e5).toISOString().slice(0, 10);
+  editsDone = index.edits || {}; window.listLoaded = true; window.mergeEdits?.();
   addSaved(); update(); startLive();
   window.listReady = performance.now();
   await mapLoad;
@@ -767,4 +775,4 @@ getJSON('data/index.json').then(async index => {
 }).catch(e => { console.error(e); $('#stats').textContent = 'Impossibile caricare le tracce. Ricarica la pagina.'; side(true); });
 
 if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register(APP ? 'sw.js?app' : 'sw.js');
-if (APP) for (const src of ['tiles.js', 'offline.js']) document.head.append(el('script', { src, async: false }));
+if (APP) for (const src of ['tiles.js', 'offline.js', 'edits.js']) document.head.append(el('script', { src, async: false }));

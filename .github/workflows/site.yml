@@ -29,14 +29,18 @@ jobs:
       - name: Days of the Firebase devices
         continue-on-error: true
         run: python3 scripts/firebase.py
+      - name: Changes made on the map in CellGPX
+        continue-on-error: true
+        run: python3 scripts/edits.py
       - name: Keep them in the repository
         continue-on-error: true
         run: |
-          git add firebase_tracks
+          git add -A firebase_tracks tracks my_archive downloaded_tracks
+          [ -d edits ] && git add -A edits
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -qm 'Save the days of the Firebase devices'
+          git commit -qm 'Save the days of the Firebase devices and the changes made on the map'
           for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
           exit 1
       - run: python3 scripts/build.py --raw-base "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}"
