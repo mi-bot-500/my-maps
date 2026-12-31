@@ -223,7 +223,7 @@ async function renderOffline() {
   const n = plan([screenBox()]).size14, all = await Tiles.areas(), seen = (await Tiles.entries('seenInfo')).reduce((s, [, v]) => s + v[0], 0) + APP.oldMapBytes();
   areaButton.disabled = !!job || n > MAX14 || !online;
   offInfo.textContent = [job ? '' : n > MAX14 ? 'Ingrandisci la mappa per scaricare la zona' : `Mappa, rilievo, sentieri, ciclovie, MTB e piste: circa ${mb(8e6 + n * AVERAGE)}`,
-    tracksLeft ? `Tracce: ancora ${tracksLeft} da salvare` : tracksLeft === 0 ? 'Tracce: tutte sul telefono' : ''].filter(Boolean).join('\n');
+    tracksLeft ? `Tracce: ancora ${tracksLeft} da salvare` : tracksLeft === 0 ? 'Tracce: tutte sul telefono' : '', window.unsent?.() || ''].filter(Boolean).join('\n');
   offList.replaceChildren(...all.sort((a, b) => b.id - a.id).map(a => {
     const mine = job?.area.id === a.id, go = el('button', { className: 'link name', textContent: a.name }), end = el('button', { className: 'icon', textContent: '✕' });
     go.onclick = () => { panel.hidden = true; map.fitBounds(a.box, { padding: 30 }); };
@@ -259,7 +259,7 @@ setInterval(() => { if (!document.hidden) drawHead(); }, 2000);
 mapLoad.then(() => wait(0)).then(() => {
   map.addSource('head', { type: 'geojson', data: fc() });
   map.addLayer({ id: 'head', type: 'line', source: 'head', layout: { 'line-cap': 'round' }, paint: { 'line-color': LIVE, 'line-width': WIDTH, 'line-opacity': 0.8 } });
-  if (!location.hash && !window.sharedOpen && JSON.parse(APP.imports()).every(m => m.kept)) locator.trigger();      // a shared track is looked at first
+  if (!location.hash && !window.sharedOpen && (!APP.imports || JSON.parse(APP.imports()).every(m => m.kept))) locator.trigger();      // a shared track is looked at first
   if (online) baseChanged(); else netChanged();
   Tiles.trim().catch(() => {}); navigator.storage?.persist?.();
 });

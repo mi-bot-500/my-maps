@@ -56,13 +56,28 @@ function edit(t, e) { e.file = t.live ? `tracks/track-${t.date}.gpx` : t.file; i
 /* ---------- the window for typing ---------- */
 const sheet = el('section', { id: 'edit', hidden: true }); sheet.setAttribute('role', 'dialog'); document.body.append(sheet);
 let closeSheet = () => {};
-function ask(head, info, fields, ok, more) {
-  closeSheet();
+// What is being typed survives a call, another program or a restart of the page.
+const draft = { get: k => store.get('draft', {})[k], set(k, v) { store.set('draft', v ? { [k]: v } : {}); } };
+// The Back key of the phone: first the typing window, then the menu, the card and the list. False: nothing was open.
+window.goBack = () => {
+  if (!sheet.hidden) $('.pair button', sheet).click();
+  else if (!panel.hidden) $('#layers button').click();
+  else if (popup?.isOpen()) popup.remove();
+  else if (!$('#card').hidden) select(null);
+  else if (!document.body.classList.contains('closed') && innerWidth < 768) side(false);
+  else return false;
+  return true;
+};
+function ask(head, info, fields, ok, more, key) {
+  closeSheet(); const kept = key && draft.get(key);
   const inputs = fields.map(([label, value, rows]) => { const i = el(rows ? 'textarea' : 'input', { value: value || '' }); if (rows) i.rows = rows; i.autocapitalize = 'sentences'; return [label, i]; });
+  if (kept) inputs.forEach(([, i], n) => { i.value = kept[n] ?? i.value; });
+  if (key) for (const [, i] of inputs) i.oninput = () => draft.set(key, inputs.map(([, i]) => i.value));
   const yes = el('button', { className: 'main', textContent: 'Salva' }), no = el('button', { textContent: 'Annulla' });
   const dirty = () => inputs.some(([, i], n) => i.value !== (fields[n][1] || ''));
-  const close = () => { sheet.hidden = true; closeSheet = () => {}; };
-  closeSheet = close;
+  const close = () => { sheet.hidden = true; closeSheet = () => {}; if (key) draft.set(key); };
+  const leave = () => { sheet.hidden = true; closeSheet = () => {}; };
+  closeSheet = leave;
   no.onclick = () => { if (!dirty() || confirm('Chiudere senza salvare?')) close(); };
   yes.onclick = () => { if (ok(...inputs.map(([, i]) => typedText(i.value))) !== false) close(); };
   sheet.setAttribute('aria-label', head);
@@ -80,7 +95,7 @@ editButton.onclick = ev => {
     name = name.replace(/\n/g, ' '); const e = { op: 'card' };
     if (name !== (t.name || '')) e.name = name; if (about !== (t.about || '')) e.about = about;
     return 'name' in e || 'about' in e ? edit(t, e) : true;
-  });
+  }, null, 'card ' + t.file);
 };
 dropButton.onclick = ev => {
   ev.stopPropagation(); const t = selected;
@@ -104,7 +119,7 @@ window.noteMore = (c, t, n) => {
     ask('Modifica nota', placeText({ lon: n[0], lat: n[1] }), [['Testo', n[2], 4]], text => {
       if (!text) { toast('Il testo è vuoto. Per togliere la nota premi Elimina'); return false; }
       return text === n[2] || send(text);
-    }, close => { const d = el('button', { textContent: 'Elimina' }); d.onclick = () => { if (confirm('Eliminare questa nota?') && send('')) close(); }; return d; });
+    }, close => { const d = el('button', { textContent: 'Elimina' }); d.onclick = () => { if (confirm('Eliminare questa nota?') && send('')) close(); }; return d; }, `note ${t.file || t.date} ${n[0]} ${n[1]}`);
   };
 };
 const now = () => { const d = new Date(), z = -d.getTimezoneOffset(), p = v => String(v).padStart(2, '0'); return new Date(d - -z * 60000).toISOString().slice(0, 19) + (z < 0 ? '-' : '+') + p(Math.floor(Math.abs(z) / 60)) + ':' + p(Math.abs(z) % 60); };
@@ -114,7 +129,7 @@ window.pointMore = (c, p) => {
   b.onclick = () => { popup?.remove(); ask('Nuova nota', placeText(p), [['Testo', '', 4]], text => {
     if (!text) { toast('Scrivi o detta il testo'); return false; }
     return edit(t, { op: 'add', lon: r5(p.lon), lat: r5(p.lat), ...(p.ele !== undefined ? { ele: p.ele } : {}), ...(p.t ? { time: new Date(p.t * 1000).toISOString().slice(0, 19) + 'Z' } : {}), text });
-  }); };
+  }, null, `new ${t.file || t.date} ${p.lat} ${p.lon}`); };
 };
 
 /* ---------- a mark where I am ---------- */
@@ -128,16 +143,23 @@ function whereNow() {
 }
 const markButton = el('button', { className: 'fab mark', textContent: '📍' }); markButton.setAttribute('aria-label', 'Segna qui');
 map.addControl({ onAdd: () => markButton, onRemove: () => markButton.remove() }, 'top-right');
-markButton.onclick = () => {
-  const p = whereNow();
-  if (!p) return toast('Posizione non ancora trovata');
+let asking = false;
+markButton.onclick = async () => {
+  if (asking) return;
+  let p = whereNow();
+  if (!p) {                            // no recording and no blue dot: ask the phone itself
+    asking = true; toast('Cerco la posizione…');
+    p = await new Promise(ok => navigator.geolocation.getCurrentPosition(({ coords: c, timestamp }) => ok({ lat: c.latitude, lon: c.longitude, acc: c.accuracy, ele: c.altitude ?? undefined, at: timestamp }), () => ok(null), { enableHighAccuracy: true, timeout: 20000, maximumAge: 10000 }));
+    asking = false;
+  }
+  if (!p) return toast('Posizione non trovata: riprova all’aperto');
   const time = now(), old = Math.round((Date.now() - p.at) / 60000);
   ask('Segna qui', [placeText(p), p.acc ? `± ${Math.round(p.acc)} m` : '', old > 1 ? `${old} min fa` : ''].filter(Boolean).join(' · '), [['Nota', '', 4]], text => {
     text ||= 'Segno delle ' + time.slice(11, 16);
     const e = { op: 'add', file: `tracks/track-${time.slice(0, 10)}.gpx`, lon: r5(p.lon), lat: r5(p.lat), ...(p.ele != null ? { ele: Math.round(p.ele) } : {}), time, text };
     if (!save(e)) return false;
     const t = tracks.find(t => t.live?.phone && t.date === e.file.slice(13, 23)); if (t) changed(t); else drawLoose();
-  });
+  }, null, 'mark');
 };
 // Marks of a day without a line on the map yet.
 function drawLoose() {
@@ -158,16 +180,16 @@ function readShared(text) {
   const ok = p => Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180 && (p.lat || p.lon);
   const pt = p => { const ele = parseFloat(one(p, 'ele')), t = Date.parse(one(p, 'time')) / 1000; return { lat: +p.getAttribute('lat'), lon: +p.getAttribute('lon'), ...(isFinite(ele) ? { ele: Math.round(ele) } : {}), ...(t ? { t } : {}) }; };
   const place = s => { const [lon, lat, ele] = s.split(',').map(Number); return { lat, lon, ...(ele ? { ele: Math.round(ele) } : {}) }; };
-  const lines = [...[...all(d, 'trkseg'), ...all(d, 'rte')].map(s => [...all(s, 'trkpt'), ...all(s, 'rtept')].map(pt)), ...all(d, 'LineString').map(l => (one(l, 'coordinates') || '').split(/\s+/).filter(Boolean).map(place))].map(l => l.filter(ok)).filter(l => l.length > 1);
+  const lines = [...[...all(d, 'trkseg'), ...all(d, 'rte')].map(s => [...all(s, 'trkpt'), ...all(s, 'rtept')].map(pt)), ...all(d, 'LineString').map(l => (one(l, 'coordinates') || '').split(/\s+/).filter(Boolean).map(place)), ...all(d, 'Track').map(l => all(l, 'coord').map(c => place(c.textContent.trim().replace(/\s+/g, ','))))].map(l => l.filter(ok)).filter(l => l.length > 1);
   const notes = [...all(d, 'wpt').map(w => [pt(w), [...new Set(['name', 'cmt', 'desc'].map(x => one(w, x)).filter(Boolean))].join('\n')]), ...all(d, 'Placemark').filter(m => all(m, 'Point').length).map(m => [place(one(all(m, 'Point')[0], 'coordinates') || ''), [one(m, 'name'), one(m, 'description')].filter(Boolean).join('\n')])]
     .filter(([p, x]) => ok(p) && x).map(([p, x]) => [r5(p.lon), r5(p.lat), x]);
-  return { lines, notes, about: d.documentElement.localName === 'kml' ? [...all(d, 'LineString').map(l => l.closest('Placemark'))].filter(Boolean).map(m => one(m, 'description')).filter(Boolean).join('\n') : '' };
+  return { broken: all(d, 'parsererror').length > 0, lines, notes, about: d.documentElement.localName === 'kml' ? [...all(d, 'LineString').map(l => l.closest('Placemark'))].filter(Boolean).map(m => one(m, 'description')).filter(Boolean).join('\n') : '' };
 }
-// KML has no place for later changes, so such a track is kept as GPX from the start.
+// KML has no place for later changes, and a cut off file cannot be changed: such a track is written as a new GPX.
 const esc = s => typedText(String(s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const asGpx = (name, { lines, notes, about }) => '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="CellGPX" xmlns="http://www.topografix.com/GPX/1/1">\n'
   + notes.map(([lon, lat, x]) => { const [first, ...rest] = x.split('\n'); return `  <wpt lat="${lat}" lon="${lon}"><name>${esc(first)}</name>${rest.length ? `<desc>${esc(rest.join('\n'))}</desc>` : ''}</wpt>\n`; }).join('')
-  + (lines.length ? `  <trk><name>${esc(name)}</name>${about ? `<desc>${esc(about)}</desc>` : ''}\n${lines.map(l => `    <trkseg>\n${l.map(p => `      <trkpt lat="${p.lat}" lon="${p.lon}">${p.ele !== undefined ? `<ele>${p.ele}</ele>` : ''}</trkpt>\n`).join('')}    </trkseg>\n`).join('')}  </trk>\n` : '') + '</gpx>\n';
+  + (lines.length ? `  <trk><name>${esc(name)}</name>${about ? `<desc>${esc(about)}</desc>` : ''}\n${lines.map(l => `    <trkseg>\n${l.map(p => `      <trkpt lat="${p.lat}" lon="${p.lon}">${p.ele !== undefined ? `<ele>${p.ele}</ele>` : ''}${p.t ? `<time>${new Date(p.t * 1000).toISOString().slice(0, 19)}Z</time>` : ''}</trkpt>\n`).join('')}    </trkseg>\n`).join('')}  </trk>\n` : '') + '</gpx>\n';
 const COLUMN = (l, k, scale) => l.map(p => (p[k] ?? NaN) * scale);
 async function takeImports() {
   let last = null, note = '';
@@ -184,8 +206,8 @@ async function takeImports() {
     let name = m.name;
     if (!m.kept) {
       const stem = m.name.normalize('NFC').replace(/\.(gpx|kml)$/i, '').replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').replace(/^[. ]+/, '').slice(0, 90).trim() || 'Traccia';
-      for (let i = 1; ; i++) { name = `${stem}${i > 1 ? ' ' + i : ''}.gpx`; if (!tracks.some(t => t.file.toLowerCase() === (SHARED + name).toLowerCase())) break; }
-      if (!APP.keepImport(m.id, name, /\.kml$/i.test(m.name) ? asGpx(stem, got) : '')) { note = 'Non salvato'; continue; }
+      for (let i = 1; ; i++) { name = `${stem}${i > 1 ? ' ' + i : ''}.gpx`; if (![...tracks, ...edits].some(t => t.file.toLowerCase() === (SHARED + name).toLowerCase())) break; }      // also not a name whose removal is on its way
+      if (!APP.keepImport(m.id, name, /\.kml$/i.test(m.name) || got.broken ? asGpx(stem, got) : '')) { note = 'Non salvato'; continue; }
     }
     t = { id: await trackId(SHARED + name), set: 'downloaded', importId: m.id, file: SHARED + name, name: name.replace(/\.\w+$/, '').replaceAll('_', ' '), km: Math.round(km * 10) / 10, box, ...(up ? { up: Math.round(up) } : {}), ...(got.notes.length ? { notes: got.notes } : {}), ...(got.about ? { about: got.about } : {}),
       local: got.lines.map(l => ({ lat: COLUMN(l, 'lat', 1e5), lon: COLUMN(l, 'lon', 1e5), ...(l.some(p => p.ele !== undefined) ? { ele: l.map(p => p.ele) } : {}) })) };
@@ -201,8 +223,24 @@ let taking = Promise.resolve();
 window.newImports = () => { if (window.listLoaded) taking = taking.then(takeImports).catch(e => console.error(e)); };
 
 /* ---------- the screen stays on while the map is open ---------- */
+// A map forgotten on a table must not empty the battery: without a touch and without moving the screen may go out after half an hour.
 {
-  const on = store.get('awake', true); APP.keepOn(on);
-  panel.append(el('hr')); tick(panel, on, 'Schermo sempre acceso', v => { store.set('awake', v); APP.keepOn(v); });
+  const QUIET = 30 * 60000; let on = store.get('awake', true), used = Date.now(), spot = null, now = null;
+  const tell = v => { if (v !== now) { now = v; APP.keepOn(v); } };
+  const look = () => {
+    const p = whereNow(); if (p && (!spot || gone(spot, p) > 0.1)) { spot = p; used = Date.now(); }
+    tell(on && Date.now() - used < QUIET);
+  };
+  panel.append(el('hr')); tick(panel, on, 'Schermo sempre acceso', v => { on = v; store.set('awake', v); used = Date.now(); look(); });
+  for (const e of ['touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => { used = Date.now(); tell(on); }, { passive: true, capture: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { used = Date.now(); now = null; look(); } });
+  setInterval(() => { if (!document.hidden) look(); }, 30000); look();
+  window.quietTest = ms => { used = Date.now() - ms; spot = whereNow(); look(); return now; };
 }
+// The map stays in memory when another program is used: after some hours it takes the new tracks.
+{
+  const born = Date.now();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - born > 3 * 3600e3 && sheet.hidden && !job) location.reload(); });
+}
+window.unsent = () => { const n = APP.unsent?.() || 0; return n ? `Da inviare a GitHub: ${n}` : ''; };
 if (window.listLoaded) { mergeEdits(); update(); newImports(); } else { const w = setInterval(() => { if (window.listLoaded) { clearInterval(w); newImports(); } }, 200); }

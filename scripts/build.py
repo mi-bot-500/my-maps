@@ -409,7 +409,7 @@ def main():
     tracks.sort(key=lambda t: (t.get('date', ''), t.get('time', ''), t['name']), reverse=True)
     try:      # changes made on the map: the app forgets those that are in the files now
         with open(os.path.join(ROOT, 'edits', 'log.json'), encoding='utf-8') as f: edits = json.load(f)
-    except FileNotFoundError: edits = {}
+    except (FileNotFoundError, ValueError): edits = {}
     dump('data/index.json', {'built': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'tracks': tracks, 'edits': edits})
     # Places from OpenStreetMap, collected by poi.py. The list spares the page requests for squares that do not exist.
     poi = os.path.join(ROOT, 'poi'); squares = sorted(n[:-5] for n in os.listdir(poi) if n.endswith('.json')) if os.path.isdir(poi) else []

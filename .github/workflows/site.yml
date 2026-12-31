@@ -41,7 +41,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -qm 'Save the days of the Firebase devices and the changes made on the map'
-          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
           exit 1
       - run: python3 scripts/build.py --raw-base "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}"
       - uses: actions/upload-pages-artifact@v5

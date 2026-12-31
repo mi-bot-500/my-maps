@@ -9,7 +9,7 @@ The app uploads one small file per change, edits/<id>.json:
 A change is applied once and then its file goes away; edits/log.json remembers the ids, the page tells them to the app.
 A change of a file that has not arrived yet (today's track) waits. The points of a track are never touched.
 """
-import glob, json, os, re, sys, time
+import glob, hashlib, json, os, re, sys, time
 import xml.parsers.expat as expat
 from xml.sax.saxutils import escape, quoteattr
 
@@ -19,7 +19,7 @@ import build
 ROOT = os.environ.get('EDITS_ROOT', build.ROOT)
 SHARED = 'downloaded_tracks/Dal telefono/'
 ALLOWED = re.compile(r'(tracks|my_archive|firebase_tracks|downloaded_tracks)/(?!.*(^|/)\.\.?(/|$)).+\.gpx', re.I)
-WAIT_DAYS, KEEP_LOG = 7, 500
+WAIT_DAYS, KEEP_LOG, KEEP_DAYS = 7, 2000, 30
 
 
 class Node:
@@ -122,6 +122,9 @@ def texts(g, text):
 
 def add(data, e):
     g = Gpx(data); lat, lon = float(e['lat']), float(e['lon'])
+    for w in g.kids(g.root, 'wpt'):                       # already here
+        old = build.waypoint({build.local(k.tag): k.text for k in w.kids}, w.attrs)
+        if old and old[:3] == [round(lon, 5), round(lat, 5), valid(e['text'])]: return data
     if not (abs(lat) <= 90 and abs(lon) <= 180): raise ValueError('bad place')
     ele = f'<{g.ns}ele>{float(e["ele"]):.0f}</{g.ns}ele>' if e.get('ele') is not None else ''
     when = g.el('time', e['time']) if re.fullmatch(r'[\dT:+.Z-]{16,35}', e.get('time') or '') else ''
@@ -179,11 +182,46 @@ def apply(e):
     return True
 
 
+def blob(path):
+    with open(path, 'rb') as f: b = f.read()
+    return hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()
+
+
+def read(path):
+    try:
+        with open(path, encoding='utf-8') as f: v = json.load(f)
+        return v if isinstance(v, dict) else {}
+    except (FileNotFoundError, ValueError): return {}
+
+
+def write(path, v):
+    with open(path + '.tmp', 'w', encoding='utf-8') as f: json.dump(v, f, ensure_ascii=False, indent=0)
+    os.replace(path + '.tmp', path)
+
+
+def remember(days, e):
+    """The phone may send a day again, longer and without what was typed here: the changes of the last days are kept."""
+    if not e['file'].startswith('tracks/') or not os.path.isfile(os.path.join(ROOT, e['file'])): return
+    d = days.setdefault(e['file'], {'edits': []})
+    if all(x['id'] != e['id'] for x in d['edits']): d['edits'].append(e)
+    d['sha'] = blob(os.path.join(ROOT, e['file']))
+
+
+def restore(days):
+    for file, d in list(days.items()):
+        path = os.path.join(ROOT, file)
+        if max(int(e['id']) for e in d['edits']) / 1000 < time.time() - KEEP_DAYS * 86400: del days[file]; continue
+        if not os.path.isfile(path) or blob(path) == d.get('sha'): continue
+        for e in d['edits']:
+            try: apply(e)
+            except ValueError as x: print('again', e['id'], x)
+        d['sha'] = blob(path); print('written again', file)
+
+
 def main():
     folder = os.path.join(ROOT, 'edits'); memory = os.path.join(folder, 'log.json')
-    try:
-        with open(memory, encoding='utf-8') as f: log = json.load(f)
-    except FileNotFoundError: log = {}
+    log, kept = read(memory), os.path.join(folder, 'days.json')
+    days = read(kept); before = json.dumps(days); restore(days)
     for path in sorted(glob.glob(os.path.join(glob.escape(folder), '[0-9]*.json'))):
         n = os.path.basename(path)[:-5]
         if n not in log:
@@ -191,14 +229,15 @@ def main():
                 with open(path, encoding='utf-8') as f: e = json.load(f)
                 e['id'] = n
                 if not apply(e): print('waits', n); continue
-                log[n] = ''
+                log[n] = ''; remember(days, e)
             except Exception as x:
                 log[n] = f'{type(x).__name__}: {x}'[:200]
                 os.makedirs(folder + '/rifiutate', exist_ok=True); os.replace(path, f'{folder}/rifiutate/{n}.json')     # the text is not lost
             print('done', n, log[n])
         if os.path.exists(path): os.remove(path)
     if log:
-        with open(memory, 'w', encoding='utf-8') as f: json.dump(dict(sorted(log.items())[-KEEP_LOG:]), f, indent=0)
+        write(memory, dict(sorted(log.items())[-KEEP_LOG:]))
+    if json.dumps(days) != before: write(kept, days)
 
 
 if __name__ == '__main__':

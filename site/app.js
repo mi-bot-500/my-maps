@@ -775,4 +775,5 @@ getJSON('data/index.json').then(async index => {
 }).catch(e => { console.error(e); $('#stats').textContent = 'Impossibile caricare le tracce. Ricarica la pagina.'; side(true); });
 
 if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register(APP ? 'sw.js?app' : 'sw.js');
-if (APP) for (const src of ['tiles.js', 'offline.js', 'edits.js']) document.head.append(el('script', { src, async: false }));
+if (APP) for (const src of ['tiles.js', 'offline.js', ...(APP.edits ? ['edits.js'] : [])])      // CellGPX 1.5 has no edits
+  document.head.append(el('script', { src, async: false }));
