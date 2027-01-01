@@ -445,7 +445,7 @@ const gone = (a, b) => Math.hypot((b.lat - a.lat) * 110.54, (b.lon - a.lon) * 11
 let devices = [];
 function listen(d) {
   d.stream?.close(); d.heard = Date.now();
-  d.stream = new EventSource(`${DB}/${d.path}.json?orderBy=${encodeURIComponent('"$key"')}&startAt=${encodeURIComponent(`"${Math.floor(Date.now() / 1000) - 2 * 86400}"`)}`);
+  d.stream = new EventSource(`${DB}/${d.path}.json?orderBy=${encodeURIComponent('"$key"')}&startAt=${encodeURIComponent(`"${Math.floor(Date.now() / 1000) - (d.back || 2) * 86400}"`)}`);
   const put = (key, v) => {
     const t = Number(key), p = v && { t, lat: Number(v.lat), lon: Number(v.lon), acc: Number(v.acc), batt: Number(v.batt), spd: Number(v.spd), ele: typeof v.alt === 'number' ? Math.round(v.alt) : undefined };
     if (!t) return;
@@ -461,7 +461,7 @@ function listen(d) {
   d.stream.addEventListener('keep-alive', () => { d.heard = Date.now(); });
 }
 function liveDays(d) {
-  const days = new Map(), today = dayOf(Date.now() / 1000), first = dayOf(Date.now() / 1000 - 86400);
+  const days = new Map(), today = dayOf(Date.now() / 1000), first = dayOf(Date.now() / 1000 - ((d.back || 2) - 1) * 86400);
   for (const p of [...d.points.values()].sort((a, b) => a.t - b.t)) { const k = dayOf(p.t); if (k >= first && (!d.saved.has(k) || (d.days && k === today))) days.has(k) ? days.get(k).push(p) : days.set(k, [p]); }
   for (const t of tracks.filter(t => t.live === d)) if (!days.has(t.date)) {
     t.pin?.remove(); tracks.splice(tracks.indexOf(t), 1); byId.delete(t.id); bySet.firebase.splice(bySet.firebase.indexOf(t), 1); if (selected === t) select(null);
@@ -529,8 +529,18 @@ function followPhone(d) {
   };
   ask(); setInterval(ask, 2000);
 }
+// Mayachok_M: only whoever has the key sees it. The link of the app (#m=key) leaves it in this browser, nothing of it is in the page or on GitHub.
+function closedDevices() {
+  const given = /^#m=([\w-]{0,64})$/.exec(location.hash);
+  try {
+    if (given) { if (given[1]) localStorage.setItem('closed-m', given[1]); else localStorage.removeItem('closed-m'); history.replaceState(null, '', location.pathname + location.search); }
+    const key = localStorage.getItem('closed-m');
+    return key ? [{ id: 'm', name: 'M', path: `m/${key}/p`, back: 7 }] : [];
+  } catch { return []; }
+}
 async function startLive() {
   try { devices = await getJSON('devices.json'); } catch { return; }
+  devices.push(...closedDevices());
   for (const d of devices) { d.points = new Map(); d.saved = new Set(tracks.filter(t => d.days ? t.set === d.days : t.set === 'firebase' && t.device === d.name).map(t => t.date)); if (APP && d.days) followPhone(d); else if (!document.hidden) listen(d); }
   setInterval(() => {
     if (document.hidden) return;
